@@ -41,6 +41,8 @@ for sub in ('svg', 'png'):
     (OUT / sub).mkdir(exist_ok=True)
 
 NAVY, TEAL, DEEP, FOAM, WHITE = '#0B1C2C', '#4FD1C5', '#278681', '#EAF4F4', '#FFFFFF'
+# the far flipper is in shade: deep teal on dark, and a darker or paler tone where the body is deep teal, navy or white
+SHADE_LIGHT, SHADE_BADGE_DARK, SHADE_BADGE_LIGHT = '#1B5E5B', '#1F5560', '#A8D7D4'
 
 # ---------- path helpers ----------
 def f(v): return ('%.2f' % v).rstrip('0').rstrip('.')
@@ -170,6 +172,12 @@ def humpback(seed=3):
     for c in polys: out = union(out, to(c))
     return out, flipper
 BODY, FLIPPER = humpback()
+# the flipper on the far side: further back, swept back and a little smaller, mostly hidden behind the body
+FLIPPER_ROOT = humpback_parts()[4]; FAR_SHIFT = (11, -3); FAR_ROOT = (FLIPPER_ROOT[0] + FAR_SHIFT[0], FLIPPER_ROOT[1] + FAR_SHIFT[1])
+_a = math.radians(-17); _s = 0.88
+FAR_FLIPPER = tf(FLIPPER, (_s * math.cos(_a), _s * math.sin(_a), -_s * math.sin(_a), _s * math.cos(_a),
+                           FAR_ROOT[0] - _s * (FLIPPER_ROOT[0] * math.cos(_a) - FLIPPER_ROOT[1] * math.sin(_a)),
+                           FAR_ROOT[1] - _s * (FLIPPER_ROOT[0] * math.sin(_a) + FLIPPER_ROOT[1] * math.cos(_a))))
 _b = BODY.bounds; XM = (_b[0] + _b[2]) / 2; YC = (_b[1] + _b[3]) / 2
 
 def bend(p, cx, cy, R, theta0):
@@ -184,12 +192,13 @@ def gapped(body, flipper, gap=2.4):
     band.convertConicsToQuads()
     return minus(flipper, union(body, band))
 def pod(R, scale):
-    """Three whales nose to tail round (100, 100): returns [(body, flipper)] x 3."""
+    """Three whales nose to tail round (100, 100): returns [(body, near flipper, far flipper)] x 3."""
     m = (scale, 0, 0, scale, XM * (1 - scale), YC * (1 - scale)); out = []
     for k in range(3):
         th = math.radians(-90 + 120 * k)
-        b = bend(tf(BODY, m), 100, 100, R, th); fl = bend(tf(FLIPPER, m), 100, 100, R, th)
-        out.append((b, gapped(b, fl)))
+        b = bend(tf(BODY, m), 100, 100, R, th); fl = gapped(b, bend(tf(FLIPPER, m), 100, 100, R, th))
+        far = gapped(union(b, fl), bend(tf(FAR_FLIPPER, m), 100, 100, R, th))
+        out.append((b, fl, far))
     return out
 def drawn_ring(R, th, seed=7, n=360):
     """A hand-drawn rim: shape and thickness wobble a little and join up without a step."""
@@ -208,21 +217,21 @@ def disc(r):
 
 POD3 = pod(63, 0.57); POD1 = pod(71, 0.64); POD2 = pod(66, 0.6)
 RING = drawn_ring(92, 7.5); DISC = disc(96)
-def whales(p, body, flip):
-    return ''.join(f'<path fill="{flip}" d="{d(fl)}"/><path fill="{body}" d="{d(b)}"/>' for b, fl in p)
+def whales(p, body, flip, far):
+    return ''.join(f'<path fill="{far}" d="{d(ff)}"/><path fill="{flip}" d="{d(fl)}"/><path fill="{body}" d="{d(b)}"/>' for b, fl, ff in p)
 def solid(p):
     s = pathops.Path()
-    for b, fl in p: s = union(union(s, b), fl)
+    for b, fl, ff in p: s = union(union(union(s, b), fl), ff)
     return s
 # each version in colour on dark, colour on light, and one colour (navy or white)
 MARKS = {
-    'p3': {'dark': f'<path fill="{TEAL}" d="{d(RING)}"/>' + whales(POD3, TEAL, FOAM),
-           'light': f'<path fill="{TEAL}" d="{d(RING)}"/>' + whales(POD3, DEEP, TEAL),
+    'p3': {'dark': f'<path fill="{TEAL}" d="{d(RING)}"/>' + whales(POD3, TEAL, FOAM, DEEP),
+           'light': f'<path fill="{TEAL}" d="{d(RING)}"/>' + whales(POD3, DEEP, TEAL, SHADE_LIGHT),
            'mono': lambda c: f'<path fill="{c}" d="{d(union(RING, solid(POD3)))}"/>'},
-    'p1': {'dark': whales(POD1, TEAL, FOAM), 'light': whales(POD1, DEEP, TEAL),
+    'p1': {'dark': whales(POD1, TEAL, FOAM, DEEP), 'light': whales(POD1, DEEP, TEAL, SHADE_LIGHT),
            'mono': lambda c: f'<path fill="{c}" d="{d(solid(POD1))}"/>'},
-    'p2': {'dark': f'<path fill="{TEAL}" d="{d(DISC)}"/>' + whales(POD2, NAVY, NAVY),
-           'light': f'<path fill="{DEEP}" d="{d(DISC)}"/>' + whales(POD2, WHITE, WHITE),
+    'p2': {'dark': f'<path fill="{TEAL}" d="{d(DISC)}"/>' + whales(POD2, NAVY, NAVY, SHADE_BADGE_DARK),
+           'light': f'<path fill="{DEEP}" d="{d(DISC)}"/>' + whales(POD2, WHITE, WHITE, SHADE_BADGE_LIGHT),
            'mono': lambda c: f'<path fill="{c}" d="{d(minus(DISC, solid(POD2)))}"/>'},   # whales cut out of the disc
 }
 def mark(key, variant):

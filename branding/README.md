@@ -1,6 +1,7 @@
 # Humpback network branding
 
-Logos for the Humpback network: three humpback whales swimming nose to tail in a circle,
+Logos for the Humpback network: three humpback whales swimming nose to tail in a circle, each
+with its long near flipper out and the far one just showing behind the body,
 a pod passing things along. It is kept apart from the Humpback server's fin-and-waves mark
 on purpose: the network is the protocol, not one server.
 

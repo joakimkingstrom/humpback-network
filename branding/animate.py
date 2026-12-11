@@ -11,7 +11,7 @@ humpbacks cruise: no darting or leaping.
 
 Every movement repeats a whole number of times per lap, so the loop is
 seamless. The SVGs animate with SMIL (it plays in browsers, also as <img>), and
-show a still instead when the viewer has turned on reduce motion. The GIF
+show the static logo instead when the viewer has turned on reduce motion. The GIF
 previews are drawn from the same motion.
 
 Run from the repo root:  python3 branding/animate.py
@@ -59,12 +59,7 @@ def simplify_ring(poly, tol=0.025):
 
 BODY = [simplify_ring(c) for c in flatten(g['BODY'])]       # body and flukes, side view, head left
 NEAR = flatten(g['FLIPPER'])                                 # the near flipper (not morphed, only turned)
-def turned(polys, a, c, shift=(0, 0)):
-    ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-    return [[(c[0] + (x - c[0]) * ca - (y - c[1]) * sa + shift[0], c[1] + (x - c[0]) * sa + (y - c[1]) * ca + shift[1]) for x, y in p] for p in polys]
-FAR_SHIFT = (11, -3)   # the far flipper: further back, swept back, a little smaller, mostly behind the body
-FAR = [[(FROOT[0] + FAR_SHIFT[0] + (x - FROOT[0]) * 0.88, FROOT[1] + FAR_SHIFT[1] + (y - FROOT[1]) * 0.88) for x, y in p] for p in turned(NEAR, -17, FROOT)]
-FAR_ROOT = (FROOT[0] + FAR_SHIFT[0], FROOT[1] + FAR_SHIFT[1])
+FAR = flatten(g['FAR_FLIPPER']); FAR_ROOT = g['FAR_ROOT']                # the far-side flipper, as in the logos
 
 # ---------- the tail stroke: a smooth bend growing along the stock ----------
 X0, XE = 92.0, RX + 4      # the bend starts mid-body and is fullest at the fluke root
@@ -97,7 +92,7 @@ def poly_d(polys, fn):
     return ''.join('M' + 'L'.join(f'{f(px)} {f(py)}' for px, py in (fn(x, y) for x, y in p)) + 'Z' for p in polys)
 
 def whale(key, k, cols, uid, t=None):
-    """One whale: defs and drawing. t=None animates (SMIL); a number draws that moment (seconds)."""
+    """One whale: defs and drawing. t=None animates (SMIL); a number draws that moment (seconds); 'rest' the logo's pose."""
     R, sc = PODS[key]; put, (ox, oy) = placer(R, sc, k)
     body_c, near_c, far_c = cols
     off_s = k * STROKE / 3; off_f = k * SWEEP / 3           # the three whales are a third of a beat apart
@@ -116,11 +111,14 @@ def whale(key, k, cols, uid, t=None):
         bob = f'<animateTransform attributeName="transform" type="translate" dur="{f(STROKE)}s" begin="{f(-off_s)}s" repeatCount="indefinite" values="{rv}"/>'
         gattr = ''
     else:
-        u = (t + off_s) / STROKE % 1; v = (t + off_f) / SWEEP % 1
-        body = f'<path id="{B}" d="{poly_d([tail_bend(p, stroke_D(u)) for p in BODY], put)}"/>'
-        near = f'<path id="{N}" d="{near_d}" transform="rotate({f(sweep(v))} {f(nroot[0])} {f(nroot[1])})"/>'
-        far = f'<path id="{F}" d="{far_d}" transform="rotate({f(sweep_far(v))} {f(froot[0])} {f(froot[1])})"/>'
-        bob = ''; gattr = f' transform="translate({f(ox * rise(u))} {f(oy * rise(u))})"'
+        if t == 'rest': D = h = a_n = a_f = 0.0   # the pose of the static logo
+        else:
+            u = (t + off_s) / STROKE % 1; v = (t + off_f) / SWEEP % 1
+            D, h, a_n, a_f = stroke_D(u), rise(u), sweep(v), sweep_far(v)
+        body = f'<path id="{B}" d="{poly_d([tail_bend(p, D) for p in BODY], put)}"/>'
+        near = f'<path id="{N}" d="{near_d}" transform="rotate({f(a_n)} {f(nroot[0])} {f(nroot[1])})"/>'
+        far = f'<path id="{F}" d="{far_d}" transform="rotate({f(a_f)} {f(froot[0])} {f(froot[1])})"/>'
+        bob = ''; gattr = f' transform="translate({f(ox * h)} {f(oy * h)})"'
     cut = f'stroke="black" stroke-width="{f(GAP * 2)}" stroke-linejoin="round"'
     defs = (f'{body}{near}{far}'
             f'<mask id="{MN}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="300" height="300"><rect x="-50" y="-50" width="300" height="300" fill="white"/><use href="#{B}" fill="black" {cut}/></mask>'
@@ -131,8 +129,8 @@ def whale(key, k, cols, uid, t=None):
 
 COLS = {   # body, near flipper, far flipper (in shade, so a touch darker or paler)
     ('p3', 'dark'): (TEAL, FOAM, DEEP), ('p1', 'dark'): (TEAL, FOAM, DEEP),
-    ('p3', 'light'): (DEEP, TEAL, '#1B5E5B'), ('p1', 'light'): (DEEP, TEAL, '#1B5E5B'),
-    ('p2', 'dark'): (NAVY, NAVY, '#1F5560'), ('p2', 'light'): (WHITE, WHITE, '#A8D7D4'),
+    ('p3', 'light'): (DEEP, TEAL, g['SHADE_LIGHT']), ('p1', 'light'): (DEEP, TEAL, g['SHADE_LIGHT']),
+    ('p2', 'dark'): (NAVY, NAVY, g['SHADE_BADGE_DARK']), ('p2', 'light'): (WHITE, WHITE, g['SHADE_BADGE_LIGHT']),
 }
 def backdrop(key, variant):
     if key == 'p3': return f'<path fill="{TEAL if variant in ("dark", "light") else (NAVY if variant == "navy" else WHITE)}" d="{d(RING)}"/>'
@@ -151,7 +149,7 @@ def pod(key, variant, uid, t=None):
         lap = f'<animateTransform attributeName="transform" type="rotate" from="0 100 100" to="-360 100 100" dur="{f(LAP)}s" repeatCount="indefinite"/>'
         group = f'<g>{lap}{draws}</g>'
     else:
-        group = f'<g transform="rotate({f(-360 * t / LAP)} 100 100)">{draws}</g>'
+        group = f'<g transform="rotate({f(0 if t == "rest" else -360 * t / LAP)} 100 100)">{draws}</g>'
     if knock:
         return (f'<defs>{defs}<mask id="{uid}k" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">'
                 f'<rect width="200" height="200" fill="white"/>{group}</mask></defs><path fill="{ink}" mask="url(#{uid}k)" d="{d(DISC)}"/>')
@@ -161,7 +159,7 @@ def svg_animated(key, variant):
     bx = BOX[key]; uid = f'hb{key}{variant[0]}'
     style = '<style>.still{display:none}@media (prefers-reduced-motion:reduce){.moving{display:none}.still{display:inline}}</style>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{" ".join(f(v) for v in bx)}" role="img" aria-labelledby="t"><title id="t">Humpback network</title>{style}'
-            f'<g class="moving">{pod(key, variant, uid)}</g><g class="still">{pod(key, variant, uid + "s", 0.0)}</g></svg>\n')
+            f'<g class="moving">{pod(key, variant, uid)}</g><g class="still">{pod(key, variant, uid + "s", "rest")}</g></svg>\n')
 
 def svg_frame(key, variant, t, bg):
     bx = BOX[key]
