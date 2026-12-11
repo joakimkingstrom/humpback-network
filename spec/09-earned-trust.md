@@ -1,7 +1,6 @@
 # 9. Earned trust
 
-*In use for answers and checks. Using what servers agree on, and catching a server that
-tells different servers different things, are still to come.*
+*In use. Catching a server that tells different servers different things is still to come.*
 
 A server of the [open network](08-open-network.md) is believed about nothing. This page is
 how one comes to have **standing**: by giving answers that keep turning out to be what the
@@ -76,6 +75,8 @@ pack's `from` isn't its key id, a claim is from another bucket, out of order or 
 - **Keeps it apart.** These answers are used for nothing. The reference server keeps the
   answers of five servers at most for one key.
 - **Asks again rarely:** the same bucket of the same server once a week at most.
+- **Judges for free where it can:** when its own lookups reach a key first, the answers it
+  holds for that key are judged by what it found, with no extra request.
 
 ## Checks
 
@@ -110,9 +111,33 @@ since. A run of them isn't: at three mismatches that are more than a tenth of wh
 
 Being stopped by one server says nothing to the others: each judges by its own checks.
 
+## Agreement
+
+An answer may be used without the server asking the source itself when **three servers
+with standing give it alike, from unrelated networks**:
+
+- *alike*: the answers are the *same* as each other by [page 5](05-metadata.md), not
+  merely *near*;
+- *unrelated networks*: the servers' addresses resolve into different ranges, a /16 for
+  IPv4 and a /32 for IPv6. A thousand servers at one hosting company count as one. A
+  server whose address can't be resolved doesn't count.
+
+Three is the reference server's figure; a server may ask for more, never fewer than two.
+
+What a server does with an agreed answer is its own business. The reference server is
+cautious with it:
+
+- it is only ever for what an album's tags hold (genres, dates, labels, release types),
+  never for titles;
+- it is offered to the admin for review unless the admin chooses to have blanks filled
+  with it, and it never replaces what is there;
+- the agreeing servers' answers stay subject to the daily checks, so an agreed answer
+  that is wrong is found like any other and counts against each server that gave it;
+- the source's own answer takes its place the moment the server has it;
+- when a server that agreed loses its standing or is stopped, the agreement is worked
+  out again without it.
+
 ## Still to come
 
-- **Agreement:** using an answer without checking it when several servers with standing,
-  on unrelated networks, give the same one.
 - **Different stories:** servers passing on the hashes of the packs they got, so one that
   tells different servers different things is caught by its own signatures.
