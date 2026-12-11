@@ -61,8 +61,11 @@ to send as `after` for the following page, or `null` when there is no more.
 | `404` | The server isn't taking part |
 | `429` with `Retry-After` | No place this round, or the answering server has given all it gives the open network today |
 
-**Places.** A bucket's pages asked in the round of a meeting are part of that exchange:
-up to two pages follow a meeting without taking another place. A server that hasn't met
+**Places.** Bucket requests in the round of a meeting are part of that exchange: up to
+four follow a meeting without taking another place. An asking server takes about two
+pages' worth of answers (400) a meeting: several small buckets from a small server, or
+part of one big bucket from a big one, which it goes on with (`after`) at its next
+meeting with that server. A server that hasn't met
 this round takes a place for its first page, by the same rules as a meeting.
 
 The asking server must refuse a page when the signature isn't the answering server's, the
@@ -75,7 +78,8 @@ pack's `from` isn't its key id, a claim is from another bucket, out of order or 
   The rest of the page is dropped.
 - **Keeps it apart.** These answers are used for nothing. The reference server keeps the
   answers of five servers at most for one key.
-- **Asks again rarely:** the same bucket of the same server once a week at most.
+- **Asks again rarely:** the same bucket of the same server once a week at most, once it
+  has had all of it. A bucket whose page was refused is left for as long.
 - **Judges for free where it can:** when its own lookups reach a key first, the answers it
   holds for that key are judged by what it found, with no extra request.
 
