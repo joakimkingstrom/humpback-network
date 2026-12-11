@@ -227,8 +227,21 @@ A server doesn't take another's word blindly.
 |---|---|
 | `country` | The code is the same |
 | `members` | The same people, each with the same `current` |
-| `release` | Title, artist, type, first release date, label and tracks are the same, and at least half the genres given are still there (genres are votes, and drift) |
+| `release` | Title, artist, label and each track's title are the same *text* (below); the type is the same; the first release date is the same or one says more of it than the other (`1997` and `1997-05-21`); the tracks are as many, with the same numbers; and at least half the genres given are still there (genres are votes, and drift) |
 | `cover` | `cover` and `work` are the same, and the artist named is among those the source lists |
+
+**The same text.** Sources are tidied all the time: an apostrophe added, an umlaut put
+right, a typo fixed. A claim made before such an edit isn't a false one. Two texts are the
+same when they are equal, or:
+
+1. fold both: Unicode NFKD, case-folded, keeping only letters and digits (no accents,
+   punctuation or spaces);
+2. the folded texts are equal; or
+3. they are within a few single-letter edits of each other (a letter added, dropped or
+   changed, or two neighbouring letters swapped): one for a folded text of 8 letters or more, a twentieth of the longer one's
+   length when that is more. Shorter texts must be equal once folded.
+
+A text against no text is never the same. A server may be stricter than this, never looser.
 
 ## Using it
 
