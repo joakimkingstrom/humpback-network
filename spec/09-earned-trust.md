@@ -76,8 +76,10 @@ pack's `from` isn't its key id, a claim is from another bucket, out of order or 
 
 - **Keeps only what it wants:** answers to keys it would otherwise ask the source about.
   The rest of the page is dropped.
-- **Keeps it apart.** These answers are used for nothing. The reference server keeps the
-  answers of five servers at most for one key.
+- **Keeps it apart.** These answers are used for nothing. A server should cap how many
+  servers' answers it keeps for one key (the reference server: eight). When a key's places
+  are all taken, a server with standing takes the place of one without, so a crowd of new
+  servers can't shut out the answers that count.
 - **Asks again rarely:** the same bucket of the same server once a week at most, once it
   has had all of it. A bucket whose page was refused is left for as long.
 - **Judges for free where it can:** when its own lookups reach a key first, the answers it
@@ -105,8 +107,10 @@ cost weeks and real lookups, so a thousand new servers have none between them.
 
 An answer that is only *near* (a spelling, an accent, a date's exactness) is never held
 against a server. One that doesn't match at all may still be an honest edit at the source
-since. A run of them isn't: at three mismatches that are more than a tenth of what was checked, the server is
-**stopped**:
+since. A run of them isn't. A server is **stopped** at three mismatches that are more
+than a tenth of what was checked, or at five mismatches within fourteen days however many
+of its answers matched before: a long good record doesn't buy a run of lies. Stopped
+means:
 
 - what it gave is taken out;
 - it is no neighbour, and isn't taken up again when another server tells of it;
@@ -128,6 +132,14 @@ with standing give it alike, from unrelated networks**:
   server whose address can't be resolved doesn't count.
 
 Three is the reference server's figure; a server may ask for more, never fewer than two.
+
+**Where servers with standing differ, nothing is agreed.** If any server with standing
+gives an answer to the key that is *different* from the others' (not merely *near*), the
+key has no agreed answer, whichever side is bigger. The server asks the source itself, as
+it would have without the network. So three servers that earned standing and then lie
+together can't outvote the honest ones; the most a server with standing can do by lying
+is make others look things up themselves, until its own answers are checked and it is
+stopped.
 
 What a server does with an agreed answer is its own business. The reference server is
 cautious with it:
@@ -194,6 +206,30 @@ Twenty at most, the newest first, from the last fourteen days.
 
 A doubt raised by an honest edit at the source is no accusation: the hearer's own check
 decides, and *near* is never held against anyone.
+
+## Three attacks
+
+What the rules above are for. The reference server's trial script
+(`backend/scripts/open_network_trial.py`) runs all three between real servers.
+
+- **A burst of new servers** that all say the same wrong thing. None has standing, so
+  their answers are agreed by nobody however many they are and however long they're held;
+  they aren't in the network's figures ([page 10](10-census.md)); and they can't fill the
+  places kept for a key against servers with standing. Their answers are checked like any
+  others, and each is stopped at its third mismatch.
+- **A server that earns standing, then lies.** While it stands, whatever it says
+  differently from the others with standing is agreed by nobody. Five mismatches in
+  fourteen days stop it, whatever its record.
+- **A server that tells different servers different things.** Each server judges what it
+  was itself told, against the source. The servers it lied to stop it; the ones it told
+  the truth have nothing against it, and nothing wrong from it either.
+
+Not covered: a server that surrounds a new one so that it never hears of honest servers
+(the new one then agrees on nothing, and looks everything up itself, which is where it
+started); and enough servers earning standing honestly over weeks, on unrelated networks,
+to then lie alike about a key no honest server with standing holds an answer to. The
+second is why the reference server only offers agreed answers for review, and fills blanks
+only with what is established.
 
 ## Still to come
 
