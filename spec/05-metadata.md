@@ -230,9 +230,18 @@ A server doesn't take another's word blindly.
 | `release` | Title, artist, label and each track's title are the same *text* (below); the type is the same; the first release date is the same or one says more of it than the other (`1997` and `1997-05-21`); the tracks are as many, with the same numbers; and at least half the genres given are still there (genres are votes, and drift) |
 | `cover` | `cover` and `work` are the same, and the artist named is among those the source lists |
 
-**The same text.** Sources are tidied all the time: an apostrophe added, an umlaut put
-right, a typo fixed. A claim made before such an edit isn't a false one. Two texts are the
-same when they are equal, or:
+A check has three outcomes, not two:
+
+- **same:** the rows above hold to the letter (genres aside);
+- **near:** they hold only by the looser reading below. The claim isn't right, so the
+  checking server uses the source's own answer; but it must not count it towards stopping
+  the server that gave it, and needn't count it in that server's favour either;
+- **different:** a mismatch.
+
+**Near.** Sources are tidied all the time: an apostrophe added, an umlaut put right, a
+typo fixed, a date made exact. A claim made before such an edit isn't a lie. A date is
+near when one says more of it than the other. Two texts are near when they aren't equal,
+and:
 
 1. fold both: Unicode NFKD, case-folded, keeping only letters and digits (no accents,
    punctuation or spaces);
@@ -241,7 +250,7 @@ same when they are equal, or:
    changed, or two neighbouring letters swapped): one for a folded text of 8 letters or more, a twentieth of the longer one's
    length when that is more. Shorter texts must be equal once folded.
 
-A text against no text is never the same. A server may be stricter than this, never looser.
+A text against no text is never near. A server may be stricter than this, never looser.
 
 ## Using it
 

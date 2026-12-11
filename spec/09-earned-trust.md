@@ -88,7 +88,7 @@ then judged by it, by the rules for a match on [page 5](05-metadata.md), and let
 
 A server has standing with another once:
 
-- fifty of its answers have matched the source,
+- fifty of its answers have matched the source (*same*, not *near*: [page 5](05-metadata.md)),
 - the first of them at least twenty-one days ago,
 - and it hasn't been stopped.
 
@@ -97,8 +97,9 @@ cost weeks and real lookups, so a thousand new servers have none between them.
 
 ## Stopping
 
-An answer that doesn't match may be an honest edit at the source since. A run of them
-isn't: at three mismatches that are more than a tenth of what was checked, the server is
+An answer that is only *near* (a spelling, an accent, a date's exactness) is never held
+against a server. One that doesn't match at all may still be an honest edit at the source
+since. A run of them isn't: at three mismatches that are more than a tenth of what was checked, the server is
 **stopped**:
 
 - what it gave is taken out;
