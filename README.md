@@ -1,1 +1,64 @@
-# humpback-network
+# The Humpback network
+
+How Humpback music servers talk to each other, written down so that other software can
+take part.
+
+[Humpback](https://gethumpback.app) is a self-hosted music server. Two servers can be paired
+by their admins and then share what they have looked up (metadata from MusicBrainz, so each
+thing is looked up once between them) and, between friends, let named people play from each
+other's libraries. There is no central service: no directory, no accounts anywhere but on
+your own server, nothing the network stops working without.
+
+This repository holds the specification, worked examples and a small checker. It is for
+anyone writing a server, a plug-in or a tool that speaks the same protocol.
+
+## Status: draft 0.1
+
+This describes what Humpback does today, between servers whose admins have paired them. It
+is a draft: nothing here is frozen, and parts will change before the network opens to
+servers that haven't been paired. Each page says what is in use and what is only planned.
+
+| Page | What | State |
+|---|---|---|
+| [1. Servers and keys](spec/01-servers-and-keys.md) | A server's key, its id, and what it says of itself | In use |
+| [2. Pairing](spec/02-pairing.md) | Invite links, ending a pairing, changing a key | In use |
+| [3. Signed requests](spec/03-signed-requests.md) | How every request between servers is signed and checked | In use |
+| [4. Limits](spec/04-limits.md) | Requests an hour, "busy, try later" | In use |
+| [5. Metadata](spec/05-metadata.md) | Claims, signed packs, summaries, passing on, checks | In use |
+| [6. Rounds](spec/06-rounds.md) | How news spreads through a large network | Planned; rules settled, not yet on the wire |
+| [7. Shared libraries](spec/07-shared-libraries.md) | Playing from a friend's library | In use; page still to be written |
+
+## Examples
+
+[`examples/vectors.json`](examples/vectors.json) has test keys, two signed requests with
+their signature bases, a signed pack, a pack passed on, a summary and a key change.
+[`examples/verify.py`](examples/verify.py) checks all of them with only the `cryptography`
+package:
+
+```sh
+pip install cryptography
+python examples/verify.py
+```
+
+An implementation that builds the same signature bases and accepts the same signatures
+reads and signs as this specification says.
+
+## Principles
+
+- **Self-hosted, with no centre.** Nothing here needs a service anyone else runs.
+- **A server proves who it is with its key,** never with an address or a certificate.
+- **Whoever asked the source vouches for the answer.** Metadata travels in packs signed by
+  the server that looked it up, and keeps that signature however many servers pass it on.
+- **Nobody is believed blindly.** What comes from another server is read strictly and
+  checked against the source at random.
+- **Music is never copied between servers.** Libraries are shared with named people, as
+  streams, and only between servers whose admins paired them.
+- **Each server looks after itself.** Limits are enforced by the server they protect.
+
+## Conventions
+
+- JSON, UTF-8. Times are ISO 8601 with a time zone. Keys and signatures are standard base64
+  (with padding). Hashes are SHA-256, in lower-case hex.
+- "Must", "should" and "may" mean what they usually mean in specifications.
+- All paths are relative to a server's address, which may include a path of its own
+  (`https://example.org/music`). Signatures cover the path without it.

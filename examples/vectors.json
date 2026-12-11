@@ -1,0 +1,74 @@
+{
+  "note": "Test keys. Never use them for a real server.",
+  "a": {
+    "private_seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+    "key_id": "56475aa75463474c0285df5dbf2bcab7"
+  },
+  "b": {
+    "private_seed_hex": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "key": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc=",
+    "key_id": "24f6ed6acbfe1009c030d7ca567c33ca"
+  },
+  "request": {
+    "method": "POST",
+    "path": "/federation/claims",
+    "query": "",
+    "body": "{\"keys\": [\"country/a74b1b7f-71a5-4011-9441-d0b5e4122711\"], \"held\": 7}",
+    "headers": {
+      "humpback-to": "24f6ed6acbfe1009c030d7ca567c33ca",
+      "content-digest": "sha-256=:CVZgv20lL+hLyWUVBoQNj8jVF50GpwoFxRjIptnOWec=:",
+      "signature-input": "hb=(\"@method\" \"@path\" \"@query\" \"content-digest\" \"humpback-to\");created=1796990400;nonce=\"bm9uY2UtZm9yLXRoZS1leGFtcGxl\";keyid=\"56475aa75463474c0285df5dbf2bcab7\";alg=\"ed25519\";tag=\"humpback\"",
+      "signature": "hb=:kmuCnGKKEfim1OgsjXHDx4mDJxTgnO5pTJdATahdW+TIeR8M6XwYx5nsixi1PSWfU7A5sciMI9tTwLPW5PUeDg==:"
+    },
+    "signature_base": "\"@method\": POST\n\"@path\": /federation/claims\n\"@query\": ?\n\"content-digest\": sha-256=:CVZgv20lL+hLyWUVBoQNj8jVF50GpwoFxRjIptnOWec=:\n\"humpback-to\": 24f6ed6acbfe1009c030d7ca567c33ca\n\"@signature-params\": (\"@method\" \"@path\" \"@query\" \"content-digest\" \"humpback-to\");created=1796990400;nonce=\"bm9uY2UtZm9yLXRoZS1leGFtcGxl\";keyid=\"56475aa75463474c0285df5dbf2bcab7\";alg=\"ed25519\";tag=\"humpback\""
+  },
+  "request_for_a_person": {
+    "method": "GET",
+    "path": "/federation/hello",
+    "query": "",
+    "body": "",
+    "headers": {
+      "humpback-to": "24f6ed6acbfe1009c030d7ca567c33ca",
+      "humpback-on-behalf-of": "anna",
+      "signature-input": "hb=(\"@method\" \"@path\" \"@query\" \"humpback-to\" \"humpback-on-behalf-of\");created=1796990400;nonce=\"bm9uY2UtZm9yLXRoZS1leGFtcGxl\";keyid=\"56475aa75463474c0285df5dbf2bcab7\";alg=\"ed25519\";tag=\"humpback\"",
+      "signature": "hb=:7rYOQ3F1ZjfkSrmRyHw/TIfJf8YgLJcC6iKaCQbXX5WANeUlBHDFv6/w97sUcxgy7HR+yPzP/cyg9Tux/ObmAQ==:"
+    },
+    "signature_base": "\"@method\": GET\n\"@path\": /federation/hello\n\"@query\": ?\n\"humpback-to\": 24f6ed6acbfe1009c030d7ca567c33ca\n\"humpback-on-behalf-of\": anna\n\"@signature-params\": (\"@method\" \"@path\" \"@query\" \"humpback-to\" \"humpback-on-behalf-of\");created=1796990400;nonce=\"bm9uY2UtZm9yLXRoZS1leGFtcGxl\";keyid=\"56475aa75463474c0285df5dbf2bcab7\";alg=\"ed25519\";tag=\"humpback\""
+  },
+  "pack": {
+    "pack": "{\"claims\":[{\"asked\":\"https://musicbrainz.org/ws/2/artist/a74b1b7f-71a5-4011-9441-d0b5e4122711\",\"fetched\":\"2026-11-30T09:00:00+00:00\",\"key\":\"country/a74b1b7f-71a5-4011-9441-d0b5e4122711\",\"raw\":null,\"value\":{\"code\":\"GB\"}}],\"from\":\"24f6ed6acbfe1009c030d7ca567c33ca\",\"made\":\"2026-12-01T10:00:00+00:00\"}",
+    "signature": "V1kHNYcqdDY/ED1S7io1L6riB/j5r4j+1w7RiyGmMN8t3Nlc0eqtX5HsGahmBN0sclu7MxFvnBPxBASInJerDw==",
+    "hash": "0ccaa0f2e46d10e5dc7e9138c704b2e23f8d3e478b90e9ce3453a2c504cf0942",
+    "maker_key": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+  },
+  "vouch": {
+    "vouch": "{\"from\":\"56475aa75463474c0285df5dbf2bcab7\",\"held\":{\"0ccaa0f2e46d10e5dc7e9138c704b2e23f8d3e478b90e9ce3453a2c504cf0942\":\"2026-12-02T08:00:00+00:00\"},\"made\":\"2026-12-11T10:00:00+00:00\"}",
+    "vouch_signature": "OLOyX0XAH9lDen9De9IrqIZcw1kz0S/9Rqvf3xO1+u5VTdFYGA3ODWIweqchibSQuw3ffQmmlbZQnbDypkBtDg==",
+    "signer_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+  },
+  "summary": {
+    "keys": [
+      "country/a74b1b7f-71a5-4011-9441-d0b5e4122711",
+      "release/22222222-2222-4222-8222-222222222222",
+      "members/a74b1b7f-71a5-4011-9441-d0b5e4122711"
+    ],
+    "hashes": 7,
+    "bits": "ACAAAQAAAAAAAACAIAAAAAAAAAAAAgIAQIAAABAAQAAAAAAAAABBBAAAAAAAAAAAgAECBAAAAAgACAAAAAAACA==",
+    "not_held": "country/99999999-9999-4999-8999-999999999999",
+    "places_of_first_key": [
+      459,
+      314,
+      169,
+      24,
+      391,
+      246,
+      101
+    ]
+  },
+  "key_change": {
+    "old_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+    "new_key": "JUO5L/EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0=",
+    "proof": "Doa8CY3gjDFGEGL6gVo3aE0wC61hd4fRCUwhBjMgZmWIA5u9qaS0vZSWSO5suYhM2cjEQH4OBByJYJswPU9DDg=="
+  }
+}
