@@ -93,4 +93,8 @@ A server needs one address to start from: one its admin gives it, or a paired se
 takes part. A published list to start from is planned.
 
 Leaving is turning it off: `open` goes from `supports`, `meet` answers `404`, and the
-server forgets the others. They let it go after three rounds unanswered.
+server asks nothing of the others. They let it go after three rounds unanswered. Whether
+it keeps what it learnt of them is its own business: one that means to come back may keep
+the list and, when it does, try each server afresh (checking it as it would a server newly
+told of, if it had been let go). The reference server keeps the list until its admin
+chooses to forget it.
