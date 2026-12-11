@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/svg/humpback-network-lockup-dark.svg">
+    <img src="branding/svg/humpback-network-lockup-light.svg" alt="Humpback network" width="420">
+  </picture>
+</p>
+
 # The Humpback network
 
 How Humpback music servers talk to each other, written down so that other software can
@@ -74,7 +81,8 @@ purpose, as long as you say where it came from. The code and data in [`examples/
 are under the [MIT licence](examples/LICENSE).
 The logos in [`branding/`](branding/) are not: they are under their own
 [brand licence](branding/LICENSE), which lets anyone use them for the Humpback network but not
-for anything else.
+for anything else. Software that takes part may show them to say so: see
+[`branding/README.md`](branding/README.md) for the marks and which to use where.
 
 Neither puts any condition on software that implements the protocol. Humpback itself is
 under the GNU AGPL; a server written from this text doesn't have to be.
