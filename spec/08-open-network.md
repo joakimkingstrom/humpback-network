@@ -93,7 +93,8 @@ A server needs one address to start from: one its admin gives it, or a paired se
 takes part. A published list to start from is planned.
 
 The answer to a meeting may also carry `doubts`: answers the answering server's own checks
-found wrong ([page 9](09-earned-trust.md)). A server that doesn't know the field ignores it.
+found wrong ([page 9](09-earned-trust.md)), and `census`: the answering server's record of
+itself ([page 10](10-census.md)). A server that doesn't know a field ignores it.
 
 Leaving is turning it off: `open` goes from `supports`, `meet` answers `404`, and the
 server asks nothing of the others. They let it go after three rounds unanswered. Whether
