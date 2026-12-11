@@ -16,6 +16,22 @@ thing is looked up once between them) and, between friends, let named people pla
 other's libraries. There is no central service: no directory, no accounts anywhere but on
 your own server, nothing the network stops working without.
 
+**What it's for.**
+
+- **Going easy on the sources.** Sources like MusicBrainz and fanart.tv are kept going by
+  their communities, and every music server leans on them. On the network they stay what
+  they are, the source of truth: every answer began at one of them and is checked against
+  it. What they're spared is handing the same answer to every server that asks. A thing is
+  looked up once, and then travels from server to server.
+- **Making a music server of your own easier to keep.** What one server has looked up,
+  the next needn't. A new library fills in faster, a server asks less and waits less, and
+  the work one self-hoster's server has done is there for the rest.
+- **Making something good to listen with, together.** People who run their own music
+  servers, helping each other to a way of listening that is theirs: a library that's
+  yours, with what a streaming service gives you besides (knowing what's out there,
+  what's on near you, what you're missing) coming from each other, not from a company
+  that decides what gets heard and what an artist is paid for it.
+
 This repository holds the specification, worked examples and a small checker. It is for
 anyone writing a server, a plug-in or a tool that speaks the same protocol.
 
