@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "humpback-names",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // The service answers at names.humpback.network. Deploying adds that one DNS record.
+  "routes": [{ "pattern": "names.humpback.network", "custom_domain": true }],
+  "vars": {
+    // The domain names are given out under, and its zone id (Cloudflare's dashboard, the
+    // domain's Overview page, bottom right). The id isn't a secret.
+    "ZONE": "humpback.network",
+    "ZONE_ID": "PUT-THE-ZONE-ID-HERE",
+    // How many servers may hold a name. A free zone made after September 2024 holds 200 DNS
+    // records; a name takes one or two, and a third for a few minutes at a time.
+    "MAX_NAMES": "80",
+    // How many new names one calling address may take in a day.
+    "NEW_A_DAY": "3"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "humpback-names",
+      "database_id": "PUT-THE-DATABASE-ID-HERE",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Once a day: forgotten certificate proofs and old nonces are cleared away.
+  "triggers": { "crons": ["17 4 * * *"] }
+  // Two secrets, set with `wrangler secret put`: DNS_TOKEN and ADMIN_TOKEN (see README.md).
+}
