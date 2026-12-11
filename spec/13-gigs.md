@@ -1,0 +1,92 @@
+# 13. Gigs
+
+*In use, between servers of the open network. Agreement about a gig, and a way to report
+a wrong one, are still to come.*
+
+Upcoming gigs that people chose to share, passed between servers.
+
+A gig here is something a person typed in, or took from a calendar that is theirs to
+share. It is **not** a gig service's listing: those come under their services' terms, and
+none of the ones Humpback asks allows passing listings on. Software that takes part must
+not put such listings in its record.
+
+## A server's record
+
+A server gathers the gigs its people share into one record and signs it:
+
+```json
+{
+  "from": "56475aa75463474c0285df5dbf2bcab7",
+  "gigs": [
+    {
+      "acts": [
+        {"mbid": "a74b1b7f-71a5-4011-9441-d0b5e4122711", "name": "Radiohead"},
+        {"name": "The Support"}
+      ],
+      "city": "Stockholm",
+      "country": "SE",
+      "date": "2027-03-04",
+      "id": "0b7c0e6de9a44f0c8f1e7f6d2a0c9e11",
+      "lat": 59.317,
+      "lon": 18.074,
+      "name": "Radiohead, The Support",
+      "time": "20:00",
+      "venue": "Debaser"
+    }
+  ],
+  "made": "2026-12-11T21:00:00+00:00"
+}
+```
+
+| Field | | What |
+|---|---|---|
+| `id` | Always | 8 to 32 hex characters, the same for the same gig each time the record is made |
+| `date` | Always | The day it starts, `YYYY-MM-DD`, at the venue |
+| `name` | Always | Up to 300 characters |
+| `acts` | Always | 1 to 30, the headliner first. `name`, and `mbid` (the artist's MusicBrainz ID) when known |
+| `time` | | `HH:MM`, at the venue |
+| `end` | | The last day, for one that runs over several |
+| `festival` | | `true` for a festival |
+| `venue`, `city` | | Up to 200 characters each |
+| `country` | | Two capital letters |
+| `lat`, `lon` | | Where it is. Without them a reader can't tell how far it is, and may leave it out |
+| `url` | | An `http` or `https` link about it |
+
+- At most 200 gigs: the soonest. Gigs that are over are left out.
+- **Nothing of who shared it**: no person's name, and nothing of where anybody is.
+- The record is JSON with sorted keys and no spaces. The signature is Ed25519, by the
+  server's key, over `humpback-gigs:` followed by the record's bytes.
+
+It is given at a meeting ([page 8](08-open-network.md)), beside the census record, as
+`"gigs": {"record": …, "signature": …}`. `null` means the server shares none: a reader
+lets go of what it held from it.
+
+A reader must refuse a record that isn't signed by the server that gave it, that doesn't
+read as above, or whose time has no time zone or is more than five minutes ahead. It
+keeps the newest record a server.
+
+## What a gig is worth
+
+A gig somebody typed in can't be checked against a source, as a release can. It is only
+ever the word of the server that signed it.
+
+- Gigs are shown only from servers with [standing](09-earned-trust.md), from records no
+  older than a week, and marked as shared by another server.
+- The same gig told of by several servers (the same day, first act and venue) is shown
+  once.
+- A gig from another server is **not passed on**: a server's record holds only what its
+  own people shared.
+
+## Who sees what
+
+Which gigs are near a person, and by artists they listen to, is worked out on that
+person's own server from the records it holds. Nothing is asked of anybody, so no server
+learns where anyone is or what they listen to.
+
+## Each person's choice
+
+In Humpback each person chooses what they share: source by source (gigs they add
+themselves; gigs from their calendar links) and gig by gig, the gig's own choice winning.
+Nothing is shared until they say so. The server's admin has a switch over all of it, and
+each person can choose not to be shown other servers' gigs. Other software needn't offer
+the same choices, but must not share a person's gigs without their say.

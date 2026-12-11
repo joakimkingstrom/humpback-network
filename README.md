@@ -39,6 +39,7 @@ servers that haven't been paired. Each page says what is in use and what is only
 | [10. The network's figures](spec/10-census.md) | Each server's signed record of itself, and counting different tracks without lists | In use, as each server's own view |
 | [11. Names](spec/11-names.md) | A name under `humpback.network` for a server that asks, and its own https certificate | Written, not yet running |
 | [12. The network's map](spec/12-map.md) | A shared map of sound, each server's signed record of its library's shape, and gaps | In use, as each server's own view |
+| [13. Gigs](spec/13-gigs.md) | Gigs people chose to share, in each server's signed record | In use |
 
 ## Examples
 
