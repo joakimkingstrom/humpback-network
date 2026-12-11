@@ -69,17 +69,18 @@ A server that would sooner not be counted leaves `census` out. That changes noth
 
 ## Adding up
 
-A server adds up its own record and those of the servers it has **itself met**: found at
-their address, with their key. Records older than thirty days aren't counted.
+A record is a server's word about itself, and a sketch can be made up to look like a
+million tracks. So a server adds up its own record and those of servers that have
+**earned standing with it** ([page 9](09-earned-trust.md)); records older than thirty
+days aren't counted. A burst of new servers counts for nothing, as with metadata.
 
-Records are not passed on, so a server can't be counted that nobody has found at an
-address. The figures are *as seen from one server*: two servers may show somewhat
-different totals, and one that has just joined sees a part. A server showing them should
-say so.
+The figures are *as seen from one server*: two servers may show somewhat different
+totals, and one that has just joined sees itself and how many records are waiting. A
+server showing them should say so.
 
 ## Still to come
 
 - Passing records on, so every server ends up with every other's. A record is signed, so
-  it can be; what's missing is a rule for which unmet servers to count, so that made-up
-  ones can't inflate the figures.
+  it can be; what's missing is a rule for which servers to count when the counting server has
+  met none of them itself.
 - An observer that takes part and feeds a public page.
