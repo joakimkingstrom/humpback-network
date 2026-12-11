@@ -71,6 +71,9 @@ The specification and everything else written here is under
 [Creative Commons Attribution 4.0](LICENSE): use it, change it and build on it, for any
 purpose, as long as you say where it came from. The code and data in [`examples/`](examples/)
 are under the [MIT licence](examples/LICENSE).
+The logos in [`branding/`](branding/) are not: they are under their own
+[brand licence](branding/LICENSE), which lets anyone use them for the Humpback network but not
+for anything else.
 
 Neither puts any condition on software that implements the protocol. Humpback itself is
 under the GNU AGPL; a server written from this text doesn't have to be.
