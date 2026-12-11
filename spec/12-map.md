@@ -1,0 +1,114 @@
+# 12. The network's map
+
+*In use, as each server's own view. Asking what would fill a gap, and making a new world
+from the network's records, are still to come.*
+
+What kinds of music the network has much of, and which of them one library has little of,
+found by sound, with nobody saying what is in their library.
+
+Servers share **counts, never tracks**: each says what share of its albums falls in each
+part of a map every server has. A gap is worked out at home.
+
+## The world
+
+One small file every server has, [`world/world-1.json`](../world/world-1.json). It holds a
+way to shrink a track's numbers, and 1,024 **cells**: places in the space of sound.
+
+The numbers are a track's CLAP embedding for the whole track, from the model named in the
+file (`laion/clap-htsat-unfused`, Apache 2.0): 512 numbers, the mean of the model's
+embeddings of each ten seconds.
+
+| Field | What |
+|---|---|
+| `format` | `1` |
+| `model` | The model the numbers come from. Numbers from another model can't be placed |
+| `dims`, `cells` | `64` and `1024` |
+| `mean` | 512 16-bit floats: what to subtract |
+| `axes` | 64 × 512 16-bit floats: the directions to keep |
+| `low`, `high` | 64 32-bit floats each: the range of each direction |
+| `centres` | 1,024 × 64 bytes: each cell's centre |
+| `where` | 1,024 × 2 unsigned 16-bit numbers: where the cell sits on the map, across and down |
+| `names` | 1,024 strings: the narrow genres found in the cell |
+| `regions`, `region_names` | A byte for each cell, and the regions' names: cells grouped, so a map can be zoomed |
+| `made_from` | How many servers' and tracks' analysis it was made from. Informational |
+
+Arrays are base64 of little-endian numbers, row after row.
+
+**A world's id** is the first 16 hex characters of the SHA-256 of the file's text (without
+the newline at its end). Shapes measured in different worlds can't be compared.
+
+## Placing a track
+
+1. Scale the track's 512 numbers to length 1.
+2. Subtract `mean`, and multiply by `axes`: 64 numbers.
+3. For each, `round((value - low) / (high - low) * 255)`, kept between 0 and 255.
+4. The track's cell is the one whose centre is nearest (the smallest sum of squared
+   differences; the lower cell number when two are equally near).
+
+## A server's record
+
+Once a day at most, a server that takes part in [the open network](08-open-network.md)
+may make a record of its library's shape and sign it:
+
+```json
+{
+  "albums": 7412,
+  "from": "56475aa75463474c0285df5dbf2bcab7",
+  "made": "2026-12-11T21:00:00+00:00",
+  "shares": "AAAxAAAA…",
+  "world": "f7db56be413ce4af"
+}
+```
+
+- **`shares`** is one unsigned 16-bit number a cell, base64. They add up to exactly 65,535.
+- **An album counts once.** Each of an album's tracks carries an equal part of it, to the
+  cell the track falls in; a track with no album counts as one. A forty-track box set
+  weighs what a single does.
+- **`albums`** is how many albums were counted. A library with fewer than 50 makes no
+  record: its shape would say too much about what is in it.
+- The record is JSON with sorted keys and no spaces. The signature is Ed25519, by the
+  server's key, over `humpback-map:` followed by the record's bytes.
+
+It is given at a meeting, beside the census record ([page 10](10-census.md)), as
+`"map": {"record": …, "signature": …}`, or `null` when the server's admin has said no.
+
+A reader must refuse a record that isn't signed by the server that gave it, whose shares
+don't add up, that says fewer than 50 albums, or whose time has no time zone or is more
+than five minutes ahead.
+
+## The world's share of a cell
+
+**The middle value** (the median) of that cell's share across the records a server holds
+from servers with [standing](09-earned-trust.md) there, of the same world, no older than
+thirty days. Not the sum:
+
+- a few servers can't make a cell look full, whatever they say of themselves,
+- a library of a million albums weighs what one of a thousand does.
+
+A server keeps at most a thousand records. That many give the world's shares as well as
+all of them would, so what a server holds doesn't grow with the network.
+
+Fewer than three records make no world to compare with.
+
+## Gaps
+
+A cell is a gap for a library when the world's share of it is at least twice the library's
+and at least half of what an even spread would give a cell. Which gaps a library has is
+worked out on its own server and is nobody else's business: nothing of it is sent.
+
+## What a record tells
+
+What kinds of music a library has much of, to about a thousandth of the map. Not which
+albums, artists or tracks, and not how many tracks. It is as public as the census record:
+any server that meets this one gets it.
+
+## Still to come
+
+- **What would fill a gap.** Asked only when somebody wants to know: "what do you have in
+  cell 417?", answered with a few albums' ids by servers whose admins allow it.
+- **A world that learns.** The first world was made from one library, so it has many cells
+  where that library has much and few elsewhere. A later one is to be made from the
+  network's records: crowded cells split, empty ones merged. Each server then places its
+  tracks again and makes a new record.
+- **Names.** The cells' names come from one library's style tags; a later world should
+  name them from the sources' genres.
