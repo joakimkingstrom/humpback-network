@@ -5,10 +5,11 @@ a wrong one, are still to come.*
 
 Upcoming gigs that people chose to share, passed between servers.
 
-A gig here is something a person typed in, or took from a calendar that is theirs to
-share. It is **not** a gig service's listing: those come under their services' terms, and
-none of the ones Humpback asks allows passing listings on. Software that takes part must
-not put such listings in its record.
+A gig here is whatever a person chose to share: one they typed in, one from a calendar,
+or one a gig service found for them. The protocol doesn't say where a gig came from and
+puts no rule on it. Listings from a gig service come under that service's terms, which
+often don't allow passing them on; whether to share those is for the person sharing and
+the server's admin to answer for, and software should tell them so where they choose.
 
 ## A server's record
 
@@ -86,7 +87,7 @@ learns where anyone is or what they listen to.
 ## Each person's choice
 
 In Humpback each person chooses what they share: source by source (gigs they add
-themselves; gigs from their calendar links) and gig by gig, the gig's own choice winning.
-Nothing is shared until they say so. The server's admin has a switch over all of it, and
+themselves, gigs from their calendar links, gigs a service found) and gig by gig, the
+gig's own choice winning. Nothing is shared until they say so. The server's admin has a switch over all of it, and
 each person can choose not to be shown other servers' gigs. Other software needn't offer
 the same choices, but must not share a person's gigs without their say.
