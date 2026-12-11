@@ -59,7 +59,7 @@ to send as `after` for the following page, or `null` when there is no more.
 | `401` | Not signed as it should be |
 | `403` | The answering server has stopped the asking one (below) |
 | `404` | The server isn't taking part |
-| `429` with `Retry-After` | No place this round |
+| `429` with `Retry-After` | No place this round, or the answering server has given all it gives the open network today |
 
 **Places.** A bucket's pages asked in the round of a meeting are part of that exchange:
 up to two pages follow a meeting without taking another place. A server that hasn't met
