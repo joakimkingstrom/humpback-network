@@ -69,10 +69,10 @@ may make a record of its library's shape and sign it:
 - The record is JSON with sorted keys and no spaces. The signature is Ed25519, by the
   server's key, over `humpback-map:` followed by the record's bytes.
 
-It is given at a meeting, beside the census record ([page 10](10-census.md)), as
-`"map": {"record": …, "signature": …}`, or `null` when the server's admin has said no.
+It is given to servers that meet this one and passed on by them as it was signed
+([page 14](14-records.md)), as kind `map`. A server whose admin has said no gives none.
 
-A reader must refuse a record that isn't signed by the server that gave it, whose shares
+A reader must refuse a record that isn't signed by the server named in `from`, whose shares
 don't add up, that says fewer than 50 albums, or whose time has no time zone or is more
 than five minutes ahead.
 
@@ -100,7 +100,7 @@ worked out on its own server and is nobody else's business: nothing of it is sen
 
 What kinds of music a library has much of, to about a thousandth of the map. Not which
 albums, artists or tracks, and not how many tracks. It is as public as the census record:
-any server that meets this one gets it.
+any server of the network may come to hold it.
 
 ## Still to come
 

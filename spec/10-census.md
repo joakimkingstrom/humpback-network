@@ -55,15 +55,11 @@ A register above 55 can't come from a hash: a record with one is refused.
 
 ## Giving and taking
 
-The answer to a meeting ([page 8](08-open-network.md)) may carry the answering server's
-own record:
+A server gives its record to servers that meet it, and they pass it on as it was signed
+([page 14](14-records.md)), as kind `census`.
 
-```json
-"census": { "record": "<the record's text>", "signature": "<base64>" }
-```
-
-The asking server keeps it when the signature is the answering server's, `from` is its
-key id, and it reads as a record. It keeps one record a server, the newest.
+A server keeps a record when the signature is by the server named in `from`, whose key
+it knows, and it reads as a record. It keeps one record a server, the newest.
 
 A server that would sooner not be counted leaves `census` out. That changes nothing else.
 

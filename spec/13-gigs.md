@@ -58,11 +58,15 @@ A server gathers the gigs its people share into one record and signs it:
 - The record is JSON with sorted keys and no spaces. The signature is Ed25519, by the
   server's key, over `humpback-gigs:` followed by the record's bytes.
 
-It is given at a meeting ([page 8](08-open-network.md)), beside the census record, as
-`"gigs": {"record": …, "signature": …}`. `null` means the server shares none: a reader
-lets go of what it held from it.
+It is given to servers that meet this one and passed on by them as it was signed
+([page 14](14-records.md)), as kind `gigs`: so a gig reaches the network in a few rounds,
+not one meeting at a time.
 
-A reader must refuse a record that isn't signed by the server that gave it, that doesn't
+- A server signs its record again only when what's shared has changed, or once a day.
+- A server that stops sharing signs a record with **no gigs**, which takes the place of
+  the last one wherever that had got to.
+
+A reader must refuse a record that isn't signed by the server named in `from`, that doesn't
 read as above, or whose time has no time zone or is more than five minutes ahead. It
 keeps the newest record a server.
 
@@ -75,8 +79,9 @@ ever the word of the server that signed it.
   older than a week, and marked as shared by another server.
 - The same gig told of by several servers (the same day, first act and venue) is shown
   once.
-- A gig from another server is **not passed on**: a server's record holds only what its
-  own people shared.
+- A gig from another server is never put in a server's **own** record: that holds only
+  what its own people shared. The other server's record is passed on whole, under that
+  server's signature ([page 14](14-records.md)).
 
 ## Who sees what
 
