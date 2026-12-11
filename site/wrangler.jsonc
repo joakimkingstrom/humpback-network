@@ -1,0 +1,11 @@
+// The network's site as a Cloudflare Worker that only serves static files: Astro's build
+// in dist/. (Deployed by ../.github/workflows/site.yml.)
+{
+  "name": "humpback-network",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true
+}

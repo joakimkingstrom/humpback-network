@@ -1,0 +1,21 @@
+/* The network's colours (branding: teal on navy, deep teal on light). */
+:root {
+	--sl-color-accent-low: #123c40;
+	--sl-color-accent: #4fd1c5;
+	--sl-color-accent-high: #b6ece6;
+	--sl-color-bg: #0b1c2c;
+	--sl-color-bg-nav: #0b1c2c;
+	--sl-color-bg-sidebar: #0b1c2c;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d5efec;
+	--sl-color-accent: #1f6f6b;
+	--sl-color-accent-high: #134a4b;
+	--sl-color-bg: #ffffff;
+	--sl-color-bg-nav: #ffffff;
+	--sl-color-bg-sidebar: #ffffff;
+}
+.site-title img {
+	height: 2rem;
+	width: auto;
+}

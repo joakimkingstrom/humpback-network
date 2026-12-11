@@ -1,0 +1,48 @@
+name: Site
+
+# Builds the network's site from the specification (site/) and puts it on Cloudflare
+# Workers, when the specification or the site changes on main, and by hand.
+#
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (a token with "Workers Scripts: Edit")
+# and CLOUDFLARE_ACCOUNT_ID. The names service (names/) is not deployed from here.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "spec/**"
+      - "README.md"
+      - "site/**"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: Put it on Cloudflare
+        # (Pinned to a commit: this step is handed the Cloudflare token.)
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          workingDirectory: site
+          command: deploy

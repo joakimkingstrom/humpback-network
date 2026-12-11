@@ -55,6 +55,15 @@ python examples/verify.py
 An implementation that builds the same signature bases and accepts the same signatures
 reads and signs as this specification says.
 
+## The site
+
+[humpback.network](https://humpback.network) is this specification as a site. It is made
+from these files on every change (`site/`): nothing is written twice.
+
+```sh
+cd site && npm install && npm run dev
+```
+
 ## Principles
 
 - **Self-hosted, with no centre.** Nothing here needs a service anyone else runs.
