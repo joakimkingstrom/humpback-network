@@ -161,7 +161,8 @@ A server also gives what it took from other servers, once it has had it for a wh
 time matters: it is how long that server's own checks had to catch a wrong answer.
 
 The asking server says how many days it wants (`held`, in the summary's query and the
-claims request; 0 or absent means "only your own"). With `held`, the summary also covers
+claims request; 0 or absent means "only your own"). Humpback asks for 30 days unless its
+admin chooses otherwise. With `held`, the summary also covers
 what can be passed on, and the claims answer may carry three more fields:
 
 ```json

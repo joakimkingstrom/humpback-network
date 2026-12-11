@@ -62,3 +62,13 @@ reads and signs as this specification says.
 - "Must", "should" and "may" mean what they usually mean in specifications.
 - All paths are relative to a server's address, which may include a path of its own
   (`https://example.org/music`). Signatures cover the path without it.
+
+## Licence
+
+The specification and everything else written here is under
+[Creative Commons Attribution 4.0](LICENSE): use it, change it and build on it, for any
+purpose, as long as you say where it came from. The code and data in [`examples/`](examples/)
+are under the [MIT licence](examples/LICENSE).
+
+Neither puts any condition on software that implements the protocol. Humpback itself is
+under the GNU AGPL; a server written from this text doesn't have to be.
