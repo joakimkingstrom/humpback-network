@@ -70,5 +70,28 @@
     "old_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
     "new_key": "JUO5L/EJVRFHatyDadtt3JM2ZaEZeN2hQE7hBmypVZ0=",
     "proof": "Doa8CY3gjDFGEGL6gVo3aE0wC61hd4fRCUwhBjMgZmWIA5u9qaS0vZSWSO5suYhM2cjEQH4OBByJYJswPU9DDg=="
+  },
+  "meet": {
+    "method": "POST",
+    "path": "/federation/open/meet",
+    "query": "",
+    "body": "{\"name\": \"Anna's music\", \"address\": \"https://music.example.org\", \"key\": \"A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=\"}",
+    "headers": {
+      "humpback-to": "24f6ed6acbfe1009c030d7ca567c33ca",
+      "content-digest": "sha-256=:P2MGIdcmY8aot6rpOyrGBDqd3NLWD+7Ag4KP6/SKf68=:",
+      "signature-input": "hb=(\"@method\" \"@path\" \"@query\" \"content-digest\" \"humpback-to\");created=1796990400;nonce=\"bm9uY2UtZm9yLWEtbWVldGluZw\";keyid=\"56475aa75463474c0285df5dbf2bcab7\";alg=\"ed25519\";tag=\"humpback\"",
+      "signature": "hb=:n/x5hOXa2t1VWqxUWREE4v770dJh7/9455sN1g8cPEavPw5uL8ATMm/Sta2vOdfEKZs3OrNKllzlBgHYGuMCAw==:"
+    },
+    "signature_base": "\"@method\": POST\n\"@path\": /federation/open/meet\n\"@query\": ?\n\"content-digest\": sha-256=:P2MGIdcmY8aot6rpOyrGBDqd3NLWD+7Ag4KP6/SKf68=:\n\"humpback-to\": 24f6ed6acbfe1009c030d7ca567c33ca\n\"@signature-params\": (\"@method\" \"@path\" \"@query\" \"content-digest\" \"humpback-to\");created=1796990400;nonce=\"bm9uY2UtZm9yLWEtbWVldGluZw\";keyid=\"56475aa75463474c0285df5dbf2bcab7\";alg=\"ed25519\";tag=\"humpback\"",
+    "answer": {
+      "name": "Ben's music",
+      "key_id": "24f6ed6acbfe1009c030d7ca567c33ca",
+      "servers": [
+        {
+          "address": "https://third.example",
+          "key_id": "9f86d081884c7d659a2feaa0c55ad015"
+        }
+      ]
+    }
   }
 }

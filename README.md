@@ -25,13 +25,15 @@ servers that haven't been paired. Each page says what is in use and what is only
 | [3. Signed requests](spec/03-signed-requests.md) | How every request between servers is signed and checked | In use |
 | [4. Limits](spec/04-limits.md) | Requests an hour, "busy, try later" | In use |
 | [5. Metadata](spec/05-metadata.md) | Claims, signed packs, summaries, passing on, checks | In use |
-| [6. Rounds](spec/06-rounds.md) | How news spreads through a large network | Planned; rules settled, not yet on the wire |
+| [6. Rounds](spec/06-rounds.md) | How news spreads through a large network | The rules; in use for finding servers (page 8) |
 | [7. Shared libraries](spec/07-shared-libraries.md) | Playing from a friend's library | In use; page still to be written |
+| [8. The open network](spec/08-open-network.md) | Servers finding each other without being paired | In use for finding each other; nothing else travels yet |
 
 ## Examples
 
 [`examples/vectors.json`](examples/vectors.json) has test keys, two signed requests with
-their signature bases, a signed pack, a pack passed on, a summary and a key change.
+their signature bases, a meeting on the open network, a signed pack, a pack passed on, a
+summary and a key change.
 [`examples/verify.py`](examples/verify.py) checks all of them with only the `cryptography`
 package:
 
