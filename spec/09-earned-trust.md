@@ -1,6 +1,7 @@
 # 9. Earned trust
 
-*In use. Catching a server that tells different servers different things is still to come.*
+*In use. Proving from two signed packs alone that a server told two servers different
+things is still to come.*
 
 A server of the [open network](08-open-network.md) is believed about nothing. This page is
 how one comes to have **standing**: by giving answers that keep turning out to be what the
@@ -137,7 +138,62 @@ cautious with it:
 - when a server that agreed loses its standing or is stopped, the agreement is worked
   out again without it.
 
+## More servers, more time, more sure
+
+An agreed answer becomes **established** when:
+
+- five servers with standing, on unrelated networks, give it alike;
+- each of those five answers has been held by the judging server for thirty days; and
+- none of them is doubted (below).
+
+Those days are time in which the judging server's checks, and every other server's,
+could have found the answer wrong and said so.
+
+**What counts as evidence** is a server having asked the source itself. A check is that
+too: what a server finds when it checks becomes its own answer, which it gives to others
+in its buckets like any other. A copy of another server's answer is nobody's evidence,
+which is why buckets hold only what a server fetched itself.
+
+"Held for thirty days" is measured from when the judging server first got that answer
+from that server, by its own clock. Getting the same answer again doesn't start the time
+over; a changed answer does. The `fetched` a claim states is not used for this: a server
+could state any date.
+
+The reference server puts an established answer in where a tag is blank, if its admin
+chose "fill blanks" for the network; an answer that is only agreed is offered for review
+whatever the rule.
+
+## Doubts
+
+A server whose own check found another server's answer wrong tells the servers it meets.
+The answer to a meeting ([page 8](08-open-network.md)) may carry:
+
+```json
+"doubts": [
+  { "key": "release/5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+    "maker": "<key id of the server whose answer didn't match>" }
+]
+```
+
+Twenty at most, the newest first, from the last fourteen days.
+
+- **First-hand only.** A server tells of mismatches its own checks found. It never passes
+  on a doubt it merely heard. So a doubt travels no faster than real lookups confirm it.
+- **Acted on, not believed.** A server hearing a doubt from a server with standing sets
+  that maker's answer to that key aside: it counts towards no agreement. It then asks the
+  source itself, ahead of its other checks, and judges the answer by what it finds. Nothing
+  counts against the maker on another server's word.
+- **From a server without standing, a doubt is ignored.**
+- A made-up doubt costs the hearer one lookup it would have made anyway, and changes
+  nothing else. A server should cap how many doubted answers it checks at a time (the
+  reference server: five a run).
+
+A doubt raised by an honest edit at the source is no accusation: the hearer's own check
+decides, and *near* is never held against anyone.
+
 ## Still to come
 
-- **Different stories:** servers passing on the hashes of the packs they got, so one that
-  tells different servers different things is caught by its own signatures.
+- **Different stories, proved:** two packs signed by one server that say different things
+  about the same key at the same `fetched` time are proof of lying that needs no lookup.
+  Passing such packs on is not specified yet. Until then each server's own checks catch
+  what it was told.
