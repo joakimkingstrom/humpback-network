@@ -43,13 +43,14 @@ fonts/      Bricolage Grotesque and Lexend, with their SIL OFL licences
 ## Animated
 
 In `animated/` the whales swim round the circle, one lap every 18 seconds. They swim like
-humpbacks: slow, big up-and-down beats of the tail flukes, a small rise and fall of the body
-with each beat, and the long flippers held out like wings, only sweeping a little. The loop
-is seamless.
+humpbacks, not dolphins: the tail bends up and down in big, slow strokes that grow smoothly
+along the tail stock into the flukes, the body rises and falls a little with each stroke, and
+the long flippers sweep slowly forward and back like wings, with the flipper on the far side
+showing a little behind the body. The loop is seamless.
 
-The SVGs use CSS animation, so they play in browsers when used as `<img>` or inline. They
-stand still if the viewer has asked their system to reduce motion. The GIFs (256 px) are
-for places that don't play SVG animation.
+The SVGs animate with SMIL, so they play in browsers both inline and as `<img>`. They show a
+still instead if the viewer has asked their system to reduce motion. The GIFs (256 px) are for
+places that don't play SVG animation.
 
 ## Colours
 

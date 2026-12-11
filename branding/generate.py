@@ -51,8 +51,17 @@ def to(pts):
 def d(p):
     pen = SVGPathPen(None); p.draw(pen)
     return re.sub(r'-?\d+\.\d+', lambda m: f(float(m.group())), pen.getCommands())
-def union(a, b): return pathops.op(a, b, pathops.PathOp.UNION)
-def minus(a, b): return pathops.op(a, b, pathops.PathOp.DIFFERENCE)
+def _op(a, b, kind):
+    try: return pathops.op(a, b, kind)
+    except pathops.PathOpsError:   # Skia occasionally gives up on near-coincident edges: nudge to a 1/64 grid and retry
+        def snap(p):
+            q = pathops.Path(); p.draw(TransformPen(q.getPen(), (1, 0, 0, 1, 0, 0)))
+            rp = RecordingPen(); q.draw(rp); out = pathops.Path(); pen = out.getPen()
+            for op, args in rp.value: getattr(pen, op)(*[(round(x * 64) / 64, round(y * 64) / 64) for x, y in args])
+            return pathops.simplify(out)
+        return pathops.op(snap(a), snap(b), kind)
+def union(a, b): return _op(a, b, pathops.PathOp.UNION)
+def minus(a, b): return _op(a, b, pathops.PathOp.DIFFERENCE)
 def tf(p, m):
     q = pathops.Path(); p.draw(TransformPen(q.getPen(), m)); return q
 def contours(p):
@@ -84,8 +93,10 @@ def humpback_parts(seed=3):
     """Body, flukes and flipper as separate shapes (the animations move them separately)."""
     spine = ((8, 98), (70, 92), (140, 94), (190, 100))
     def width(s):   # tapered snout, deep throat and chest, long thin tail stock
-        h = 20 * math.sin(math.pi / 2 * s / 0.3) ** 0.75 if s < 0.3 else 20 - 18.2 * ((s - 0.3) / 0.7) ** 1.1
-        h = max(h, 1.8); k = min(1, max(0, (s - 0.32) / 0.25)); k = k * k * (3 - 2 * k)
+        h = 20 * math.sin(math.pi / 2 * s / 0.3) ** 0.62 if s < 0.3 else 20 - 18.2 * ((s - 0.3) / 0.7) ** 1.1
+        if s > 0.5: h = max(h, 1.8)
+        if s > 0.97: h *= math.sqrt(max(0, 1 - ((s - 0.97) / 0.03) ** 2)) * 0.6 + 0.4   # rounds the end of the stock between the flukes
+        k = min(1, max(0, (s - 0.32) / 0.25)); k = k * k * (3 - 2 * k)
         return h * (0.78 + 0.12 * k), h * (1.22 - 0.12 * k)
     def hump(s): return 4.5 * math.exp(-((s - 0.64) / 0.03) ** 2)
     body = to(tube(spine, width, wob=0.75, seed=seed, bumps=hump))
@@ -95,13 +106,69 @@ def humpback_parts(seed=3):
     def knobs(s): return 3.0 * abs(math.sin(math.pi * 5 * s)) ** 0.6 if 0.12 < s < 0.88 else 0
     flipper = to(tube(fp, fw, n=200, wob=0.45, seed=seed + 2, bumps=knobs))
     ex, ey = cub(*spine, 1)
-    def lobe(k): return lambda s: ((k * (1 - s) ** 0.75 + 0.8) * 0.5, (k * (1 - s) ** 0.75 + 0.8) * 0.6)
-    fluke1 = to(tube(((ex - 6, ey), (ex + 4, ey - 6), (ex + 12, ey - 18), (ex + 18, ey - 32)), lobe(14), n=80, wob=0.25, seed=seed + 3))
-    fluke2 = to(tube(((ex - 6, ey), (ex + 5, ey + 4), (ex + 16, ey + 12), (ex + 26, ey + 22)), lobe(12), n=80, wob=0.25, seed=seed + 4))
-    return body, union(fluke1, fluke2), flipper, (ex - 6, ey), fp[0]
+    # the flukes grow out of the tail stock: each lobe starts as thin as the stock, inside it, and widens smoothly
+    def lobe(k, a=1.6):
+        def w(s):
+            h = a + (k - a) * math.sin(math.pi / 2 * s / 0.32) if s < 0.32 else 0.7 + (k - 0.7) * ((1 - s) / 0.68) ** 0.85
+            return h * 0.45, h * 0.55
+        return w
+    fluke1 = to(tube(((ex - 18, ey - 0.4), (ex - 4, ey - 1.5), (ex + 9, ey - 15), (ex + 18, ey - 32)), lobe(11.5), n=120, wob=0.25, seed=seed + 3))
+    fluke2 = to(tube(((ex - 18, ey + 0.4), (ex - 4, ey + 2), (ex + 13, ey + 11), (ex + 26, ey + 22)), lobe(10), n=120, wob=0.25, seed=seed + 4))
+    return body, union(fluke1, fluke2), flipper, (ex - 12, ey), fp[0]
+def flatten(p, step=0.6):
+    """A path's outlines as polygons (curves sampled about every `step` units)."""
+    rp = RecordingPen(); p.draw(rp); polys = []; cur = []
+    for op, a in rp.value:
+        if op == 'moveTo': cur = [a[0]]
+        elif op == 'lineTo': cur.append(a[0])
+        elif op == 'qCurveTo':
+            pts = list(a); p0 = cur[-1]
+            for i in range(len(pts) - 1):   # implied on-curve points between consecutive off-curve ones
+                c = pts[i]; e = pts[i + 1] if i == len(pts) - 2 else ((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2)
+                n = max(2, int(math.dist(p0, e) / step))
+                cur += [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * e[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * e[1]) for t in (j / n for j in range(1, n + 1))]
+                p0 = e
+        elif op == 'curveTo':
+            p0 = cur[-1]; n = max(2, int(math.dist(p0, a[2]) / step))
+            cur += [cub(p0, a[0], a[1], a[2], j / n) for j in range(1, n + 1)]
+        elif op in ('closePath', 'endPath'):
+            if len(cur) > 2: polys.append(cur)
+            cur = []
+    return polys
+def stroked(p, w):
+    s = union(p, pathops.Path()); s.stroke(w, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, 4); s.convertConicsToQuads(); return s
+def smooth_join(shape, r, x_from):
+    """Round off the inside corners (a morphological closing) where x > x_from: here, where the flukes meet the tail stock."""
+    grown = union(shape, stroked(shape, 2 * r))
+    closed = minus(grown, stroked(grown, 2 * r))
+    b = shape.bounds; box = to([(x_from, b[1] - 9), (b[2] + 9, b[1] - 9), (b[2] + 9, b[3] + 9), (x_from, b[3] + 9)])
+    out = pathops.Path()
+    for poly in flatten(union(shape, pathops.op(closed, box, pathops.PathOp.INTERSECTION))):
+        out = union(out, to(poly))
+    return out
+def resample(poly, step):
+    pts = poly + [poly[0]]; out = [pts[0]]; acc = 0.0
+    for a, b in zip(pts, pts[1:]):
+        L = math.dist(a, b); t = step - acc
+        while t <= L:
+            out.append((a[0] + (b[0] - a[0]) * t / L, a[1] + (b[1] - a[1]) * t / L)); t += step
+        acc = (acc + L) % step if L else acc
+    return out[:-1] if math.dist(out[-1], out[0]) < step / 2 else out
+def soften(poly, zone, passes=90):
+    """Smooth an outline where zone(x, y) > 0 (repeated neighbour averaging): rounds off hard corners there."""
+    pts = resample(poly, 0.4); n = len(pts); w = [zone(*p) for p in pts]
+    for _ in range(passes):
+        pts = [(p[0] + w[i] * ((pts[i - 1][0] + pts[(i + 1) % n][0]) / 2 - p[0]), p[1] + w[i] * ((pts[i - 1][1] + pts[(i + 1) % n][1]) / 2 - p[1])) for i, p in enumerate(pts)]
+    return pts
 def humpback(seed=3):
-    body, flukes, flipper, _, _ = humpback_parts(seed)
-    return union(body, flukes), flipper
+    body, flukes, flipper, (rx, ry), _ = humpback_parts(seed)
+    def zone(x, y):   # the join of the flukes and the stock, and the tip of the snout
+        j = max(0, 1 - math.hypot((x - rx - 3) / 20, (y - ry) / 10)); n = max(0, 1 - (x - 4) / 8)
+        return min(0.9, 1.4 * max(j, n))
+    polys = [soften(c, zone) for c in flatten(union(body, flukes))]
+    out = pathops.Path()
+    for c in polys: out = union(out, to(c))
+    return out, flipper
 BODY, FLIPPER = humpback()
 _b = BODY.bounds; XM = (_b[0] + _b[2]) / 2; YC = (_b[1] + _b[3]) / 2
 
