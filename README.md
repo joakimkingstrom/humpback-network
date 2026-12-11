@@ -4,7 +4,7 @@ How Humpback music servers talk to each other, written down so that other softwa
 take part.
 
 [Humpback](https://gethumpback.app) is a self-hosted music server. Two servers can be paired
-by their admins and then share what they have looked up (metadata from MusicBrainz, so each
+by their admins and then share what they have looked up (metadata from sources like MusicBrainz, so each
 thing is looked up once between them) and, between friends, let named people play from each
 other's libraries. There is no central service: no directory, no accounts anywhere but on
 your own server, nothing the network stops working without.
@@ -27,7 +27,8 @@ servers that haven't been paired. Each page says what is in use and what is only
 | [5. Metadata](spec/05-metadata.md) | Claims, signed packs, summaries, passing on, checks | In use |
 | [6. Rounds](spec/06-rounds.md) | How news spreads through a large network | The rules; in use for finding servers (page 8) |
 | [7. Shared libraries](spec/07-shared-libraries.md) | Playing from a friend's library | In use; page still to be written |
-| [8. The open network](spec/08-open-network.md) | Servers finding each other without being paired | In use for finding each other; nothing else travels yet |
+| [8. The open network](spec/08-open-network.md) | Servers finding each other without being paired | In use for finding each other |
+| [9. Earned trust](spec/09-earned-trust.md) | Answers by the bucket, checks, standing, stopping a server | In use; agreement between servers still to come |
 
 ## Examples
 

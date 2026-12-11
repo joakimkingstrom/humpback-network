@@ -3,7 +3,12 @@
 *In use between paired servers.*
 
 What one server has looked up at a source, another needn't. A server asks the servers it
-is paired with before it asks MusicBrainz, and gives what it has looked up itself.
+is paired with before it asks the source, and gives what it has looked up itself.
+
+A **source** is anywhere a server looks metadata up. Today every kind below comes from
+MusicBrainz; other sources (LRCLIB for lyrics, SecondHandSongs for covers and so on) get
+kinds of their own as they're added. Nothing about claims, packs or checks is particular
+to one source: a kind says which address it's asked at, and that's all.
 
 Taking another server's metadata is a choice its admin makes, server by server, and is off
 until then. Giving needs no switch: a paired server may always ask.
@@ -24,7 +29,7 @@ A **claim** is one answer of a source's, with where it came from.
 
 | Field | Meaning |
 |---|---|
-| `key` | `<kind>/<MusicBrainz ID>`: what the claim is about. |
+| `key` | `<kind>/<id>`: what the claim is about. The id is the source's own; for today's kinds, a MusicBrainz ID. |
 | `value` | What the source said, in the kind's shape (below). |
 | `asked` | The address the source was asked at. It must be exactly the address the kind has, so a claim can't point anywhere else. |
 | `fetched` | When the source was asked. Not in the future. |
