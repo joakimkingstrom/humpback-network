@@ -1,0 +1,135 @@
+# 15. The sound analysis
+
+Analysing a library takes days: every track is decoded and run through models that turn
+its sound into numbers. A server that has done it can give what it worked out to servers
+that hold the same recordings, so they have "sounds like", radios and levelling long
+before their own analyser gets there, or with no analyser at all.
+
+Unlike an answer from a source ([page 9](09-earned-trust.md)), an analysis can be checked
+at home: a server with an analyser hears the track itself sooner or later, and compares.
+
+## Models
+
+Numbers from different models can't be compared. So every set of numbers is named by
+the **kind** it is and the **model** that made it:
+
+| Kind | What it's for | Shape |
+|---|---|---|
+| `effnet_track` | What sounds alike | One row a track |
+| `clap` | Dials, and the map ([page 12](12-map.md)) | One row a track |
+
+A model's name is the analyser's own name for it (for example
+`discogs_track_embeddings-effnet-bs64-1`). Besides the models, an analysis has a
+**version**: a number raised whenever the measurements or styles would come out
+differently. A server may hold several models' numbers for a track; it goes by one of
+them for each kind, and that is the one it gives.
+
+## What's on offer
+
+A server that gives its analysis says so in its record of itself
+([page 10](10-census.md)), in one more field:
+
+```json
+"analysis": {
+  "version": 1,
+  "models": { "effnet_track": "<model>", "clap": "<model>" },
+  "tracks": 98211
+}
+```
+
+`tracks` is how many recordings it has analysed and can give. The field is left out by a
+server that gives none. Since records are passed on ([page 14](14-records.md)), a server
+learns which ways of analysing exist on the network, and how much there is of each,
+without asking anyone. Like everything in that record it is the server's word about
+itself, counted once the server has standing.
+
+## Asking
+
+```
+POST /federation/open/analysis
+```
+
+signed like a meeting, with the asker's key in the body (`key`). Three of these follow a
+meeting without taking another place in the round ([limits](04-limits.md)). What's given
+counts against the day's budget. A server that gives no analysis answers 404.
+
+Recordings are named by their **MusicBrainz recording ID**, and sorted into 256 buckets
+by the first byte of the SHA-256 of that ID (as text).
+
+**First, the list.** With `bucket` (0 to 255):
+
+```json
+{ "version": 1, "models": { … }, "items": [["<recording id>", 241.3], …] }
+```
+
+Each item is a recording of that bucket the server has analysed, and its length in
+seconds. At most 5,000.
+
+**Then, the analysis.** With `want`, up to 100 recording IDs, and `models`, the model the
+asker goes by for each kind (left out, or empty, by an asker that has none yet):
+
+```json
+{
+  "version": 1,
+  "models": { "effnet_track": "<model>", "clap": "<model>" },
+  "items": [
+    {
+      "id": "<recording id>",
+      "audio_id": "<what the giver knows the audio by>",
+      "seconds": 241.3,
+      "measures": { "loudness_lufs": -9.3, "tempo_bpm": 121.0, "key": "A minor", … },
+      "styles": [["Rock---Art Rock", 0.62], …],
+      "numbers": { "effnet_track": "<base64>", "clap": "<base64>" }
+    }
+  ]
+}
+```
+
+`numbers` are little-endian 16-bit floats, base64. A kind is left out when the asker
+named another model for it than the giver's.
+
+A server gives **only its own analysis of its own files**. What it was given by others
+isn't passed on, so a wrong analysis can't travel further than the server that made it.
+
+## Taking
+
+- **Of whom.** Only of a server with standing, whose record says it has an analysis by
+  the version and the `effnet_track` model the asker goes by. An asker with no analysis
+  of its own takes the first such server's way of analysing as its own from then on.
+- **Which recordings.** Those it holds, with a recording ID, that nothing has analysed
+  yet. One bucket of one server is asked for once a week at most.
+- **The same recording, not the same file.** Another master of a recording is taken as
+  that recording, when its length is within five seconds of the asker's own file. (The
+  `audio_id` tells two servers with the very same audio that it is the same.)
+- **Read strictly.** Only what was asked for is kept; numbers must be finite and of a
+  sensible size; a track with no `effnet_track` numbers isn't kept.
+
+**What asking gives away.** The list request names only a bucket. The second request
+names recordings: the server asked learns that the asker holds them and hasn't analysed
+them. That is the price of not fetching whole buckets of numbers that aren't needed.
+
+## Until the asker's own
+
+What's given stands in until the asker's own analyser has heard the track. Then:
+
+1. Its own analysis takes the place of what was given.
+2. The given `effnet_track` numbers are held up against its own for the track, among up
+   to 50 other tracks of its own. If hardly any of those (a tenth at most) are more like
+   the track than the given numbers are, the answer was **right**, and counts for the
+   giver as a checked answer does. If half or more are, the numbers were some other
+   music's: a **mismatch**, counted against the giver like a wrong answer from a source,
+   with the same rules for stopping a server ([page 9](09-earned-trust.md)). In between,
+   nothing is said either way.
+
+A server that is stopped has everything it gave taken out; those tracks wait for the
+asker's own analyser, or for another server.
+
+A server with no analyser can't check. It relies on the givers having standing, and on
+the servers with analysers that catch a giver out: a stopped server stops being asked by
+everyone who learns of the doubt.
+
+## Not yet
+
+- The numbers for every ten seconds of a track (what dials are drawn along a track by).
+- What people taught their dials, and the likeness rounds.
+- Agreement between several givers for servers with no analyser.

@@ -28,6 +28,7 @@ record of itself about once an hour:
 | `version` | What the server runs, as it says: free text, 40 characters at most |
 | `counts` | Its library's tracks, albums and artists, and `answers`: what it has looked up at sources itself |
 | `sketches` | One for each of tracks, albums and artists (below) |
+| `analysis` | Left out, or what sound analysis the server has to give: its version, its models and how many recordings ([page 15](15-analysis.md)) |
 
 The record is JSON text, signed like a pack ([page 5](05-metadata.md)) but over
 `humpback-census:` followed by the text. It carries counts and sketches only: no name, no
