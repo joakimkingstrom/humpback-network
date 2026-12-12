@@ -67,7 +67,32 @@ agreement changes, and marked as filled from the network. What a library came wi
 person put there, is never changed. When what's agreed falls away (a server is stopped),
 what was filled stays as it is.
 
+## How popular a track is
+
+A count of listeners, as a library got it from wherever it came from. It's in no file,
+so it travels the same way, with one difference: it's a number that moves, and servers
+got theirs at different times, so it's agreed **with a margin**.
+
+```
+POST /federation/open/popularity
+```
+
+signed and limited as above, with a `bucket`: the first byte of the SHA-256 of the
+recording's MusicBrainz ID. One follows a meeting.
+
+```json
+{ "items": [["<recording id>", 184200], …] }
+```
+
+At most 5,000 a bucket; only the server's own numbers, never one it took from the
+network. Taken as above (servers with standing, a bucket a week, eight servers a
+recording, only recordings the asker has no number for).
+
+**Agreeing**: each network's value is the middle of what its servers say. With the
+middle of those as the reference, the networks within a factor of two of it agree; when
+they are three or more, the number used is the middle of theirs. A server far off isn't
+counted, and can't move the result.
+
 ## Not yet
 
-- Track popularity: a number that moves, so it needs a margin, not equality.
 - A way to see, for one artist, who said what.
