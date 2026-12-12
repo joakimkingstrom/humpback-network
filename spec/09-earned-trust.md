@@ -247,3 +247,9 @@ only with what is established.
   about the same key at the same `fetched` time are proof of lying that needs no lookup.
   Passing such packs on is not specified yet. Until then each server's own checks catch
   what it was told.
+- **A long-standing server among those that agree:** requiring that one of the three has
+  had standing for months, so that servers set up together can't agree by themselves.
+  Left for a later draft: a young network would agree on nothing for its first months.
+- **A bigger number for what can never be checked:** similar artists, styles and moods
+  ([page 16](16-said.md)) and texts no source can be asked about have only agreement to
+  go on, so five networks instead of three is the likely figure. Left for a later draft.
