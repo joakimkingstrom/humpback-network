@@ -128,8 +128,18 @@ with standing give it alike, from unrelated networks**:
 - *alike*: the answers are the *same* as each other by [page 5](05-metadata.md), not
   merely *near*;
 - *unrelated networks*: the servers' addresses resolve into different ranges, a /16 for
-  IPv4 and a /32 for IPv6. A thousand servers at one hosting company count as one. A
-  server whose address can't be resolved doesn't count.
+  IPv4 and a /32 for IPv6, **and** they're under different names. A thousand servers at
+  one hosting company count as one, and so do `a.example.org` and `b.example.org`
+  wherever they're hosted (the name is the last two labels; under a name many people's
+  servers share, such as `humpback.network`, a dynamic-DNS name or `co.uk`, the label
+  before it is the owner's). Being related carries over: a server on one's network and
+  under another's name makes all three one. A server whose address can't be resolved
+  doesn't count.
+
+This is only what a server can see for itself. One person running servers on different
+networks under different names looks unrelated; what holds that back is the cost of
+standing, earned by each server by itself over weeks, and lost by each at its first
+mismatches.
 
 Three is the reference server's figure; a server may ask for more, never fewer than two.
 
