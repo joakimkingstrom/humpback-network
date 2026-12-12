@@ -1,0 +1,73 @@
+# 16. Similar artists, styles and moods
+
+Some of what's known about music has no source that can be asked again: which artists
+are like an artist, and the styles and moods of an artist or an album. A server has them
+from wherever its library came from, or not at all. There is nothing to check another
+server's word against.
+
+So these travel by **agreement**: servers say what they have, and a name is used only
+where several servers with standing say it. It isn't truth, and doesn't claim to be:
+"similar" and "melancholy" are opinions, and agreement shows that several libraries hold
+the same one.
+
+## What's said
+
+A key names a kind and a MusicBrainz ID; its value is a list of names.
+
+| Key | About | Value |
+|---|---|---|
+| `similar/<artist id>` | An artist | Names of similar artists, the most alike first |
+| `styles/<artist or release id>` | An artist or an album | Style names |
+| `moods/<artist or release id>` | An artist or an album | Mood names |
+
+At most 40 names a key, 120 characters a name. Names are compared with case and spacing
+set aside.
+
+## Asking
+
+```
+POST /federation/open/said
+```
+
+signed like a meeting, with the asker's key in the body (`key`) and a `bucket` (0 to
+255): the first byte of the SHA-256 of the key's text. One of these follows a meeting
+without taking another place in the round ([limits](04-limits.md)); what's given counts
+against the day's budget. A server that says nothing answers 404.
+
+```json
+{ "items": [["similar/<id>", ["Thom Yorke", "Blur"]], ["styles/<id>", ["Art Rock"]], …] }
+```
+
+Everything the server says in that bucket, at most 1,000 keys. The request names no
+artist or album, so nothing in it says what the asker holds.
+
+A server gives **only its own word**: what its library came with. What it filled in from
+other servers' agreement is never said on, so an agreement can't feed itself.
+
+## Taking
+
+- Only of a server with standing ([page 9](09-earned-trust.md)).
+- One bucket of one server once a week at most, the buckets with most use first.
+- Kept are only keys the asker has a use for: its artists and albums that have none of
+  that kind of their own. Eight servers' word a key at most.
+- What a server no longer says in a bucket is let go.
+
+## Agreeing
+
+A name counts for a key when servers with standing on **three unrelated networks** say
+it (networks as on [page 9](09-earned-trust.md)). Each name is counted by itself: three
+servers that share two of their five similar artists agree on those two. The agreed
+names are ordered by how many networks say them, then by where they stand in the lists.
+A name is spelt the way most of those servers spell it.
+
+## Using it
+
+An artist or album that has none of a kind gets the agreed names. It is kept up as the
+agreement changes, and marked as filled from the network. What a library came with, or a
+person put there, is never changed. When what's agreed falls away (a server is stopped),
+what was filled stays as it is.
+
+## Not yet
+
+- Track popularity: a number that moves, so it needs a margin, not equality.
+- A way to see, for one artist, who said what.

@@ -62,6 +62,7 @@ servers that haven't been paired. Each page says what is in use and what is only
 | [13. Gigs](spec/13-gigs.md) | Gigs people chose to share, in each server's signed record | In use |
 | [14. Records passed on](spec/14-records.md) | How the figures, the map and gigs travel: each server passes on the signed records it holds | In use |
 | [15. The sound analysis](spec/15-analysis.md) | Servers giving each other what they worked out about a recording's sound, by named models, checked at home | Built, not yet tried between real servers |
+| [16. Similar artists, styles and moods](spec/16-said.md) | What no source can be asked about, used only where several servers with standing say the same | Built, not yet tried between real servers |
 
 ## Examples
 
