@@ -31,6 +31,10 @@ your own server, nothing the network stops working without.
   yours, with what a streaming service gives you besides (knowing what's out there,
   what's on near you, what you're missing) coming from each other, not from a company
   that decides what gets heard and what an artist is paid for it.
+- **Sharing what the music sounds like.** Working out how a track sounds takes a
+  computer a while. Done once, it can be passed on, and so can what people have taught
+  their servers about sound, so that everyone's radios and playlists get better for it.
+  Between friends' libraries the analysis travels today; the rest is where this is going.
 
 This repository holds the specification, worked examples and a small checker. It is for
 anyone writing a server, a plug-in or a tool that speaks the same protocol.
