@@ -124,9 +124,14 @@ What's given stands in until the asker's own analyser has heard the track. Then:
 A server that is stopped has everything it gave taken out; those tracks wait for the
 asker's own analyser, or for another server.
 
-A server with no analyser can't check. It relies on the givers having standing, and on
-the servers with analysers that catch a giver out: a stopped server stops being asked by
-everyone who learns of the doubt.
+A server that has analysed nothing of its own can't check, so one giver isn't enough for
+it. It holds what each server gives apart, each under the giver's own key, and goes by
+nothing of it until servers with standing on three unrelated networks
+([page 9](09-earned-trust.md)) gave numbers alike for the track: a cosine of 0.9 or more
+between their numbers of the same model. It then uses the numbers most like the others'.
+The numbers needn't be the same to the letter: two masters of one recording differ a
+little. Once the server has analysed music of its own, one giver is enough again, since
+it can check.
 
 ## Not yet
 
