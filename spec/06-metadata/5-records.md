@@ -71,9 +71,13 @@ when there's no place this round or the day's budget is spent.
 
 ## What a server takes
 
-- Only records of servers it **knows**: ones it has found at their address, with their
-  key ([page 7](../07-humpback-network.md)). The record is checked against that key, so the
+- Records of servers it **knows**: ones it has found at their address, with their key
+  ([page 7](../07-humpback-network.md)). The record is checked against that key, so the
   server passing it on can't change it and can't make one up.
+- Figures (`census`) of a server it has **never met**, from a server with standing with
+  it: checked against the key the record carries ([page 10](../10-census.md#giving-and-taking)).
+  Listing them vouches for them ([page 10](../10-census.md#vouched-for)). A server may keep
+  only so many of these: the reference server keeps 5,000, letting the stalest go.
 - A record made later than the one it holds. One that came by way of others need not be
   fetched for every small step: the reference server asks for a passed-on census record only when
   it's twelve hours newer.
@@ -96,6 +100,6 @@ of, then the ones it is furthest behind on.
 ## What this doesn't do
 
 It doesn't reach strangers. A record gets to a server only by way of servers that trust
-its maker, and is used only by servers that trust its maker themselves. Showing a record
-on the word of several servers with standing, before its maker has earned it here, isn't
-part of the protocol yet.
+its maker, and is used only by servers that trust its maker themselves, with one exception:
+the figures, counted on the word of three servers with standing on unrelated networks
+([page 10](../10-census.md#vouched-for)). The map and gigs aren't shown that way.

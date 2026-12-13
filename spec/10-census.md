@@ -1,7 +1,7 @@
 # 10. The network's figures
 
-*In use, as each server's own view. Passing records on, and a public page fed by an
-observer, are still to come.*
+*In use, as each server's own view, with records passed on. A public page fed by an
+observer is still to come.*
 
 How many servers take part, and how many different tracks, albums and artists they hold
 between them, counted with no centre.
@@ -14,6 +14,7 @@ record of itself about once an hour:
 ```json
 {
   "from": "<its key id>",
+  "key": "<its public key>",
   "made": "2026-12-11T20:00:00+00:00",
   "version": "1.4.0",
   "counts": { "tracks": 101199, "albums": 7012, "artists": 2533, "answers": 6400 },
@@ -24,6 +25,7 @@ record of itself about once an hour:
 | Field | Meaning |
 |---|---|
 | `from` | The server's key id |
+| `key` | Its public key, base64: the key `from` is made from ([page 1](01-servers-and-keys.md)). So a server that has never met it can check the record. Records made before it was added leave it out |
 | `made` | When the record was made. Not in the future |
 | `version` | What the server runs, as it says: free text, 40 characters at most |
 | `counts` | Its library's tracks, albums and artists, and `answers`: what it has looked up at sources itself |
@@ -59,8 +61,12 @@ A register above 55 can't come from a hash: a record with one is refused.
 A server gives its record to servers that meet it, and they pass it on as it was signed
 ([page 6.5](06-metadata/5-records.md)), as kind `census`.
 
-A server keeps a record when the signature is by the server named in `from`, whose key
-it knows, and it reads as a record. It keeps one record a server, the newest.
+A server keeps a record when it reads as a record and the signature is by the server
+named in `from`: with the key it knows that server by, or, for a server it has never met,
+with the record's own `key`, which must be the one `from` is made from. It keeps one record
+a server, the newest. A record of a server never met is taken only from a server with
+standing ([below](#vouched-for)), and taking it doesn't make that server one to meet or
+ask.
 
 A server that would sooner not be counted leaves `census` out. That changes nothing else.
 
@@ -70,6 +76,17 @@ A record is a server's word about itself, and a sketch can be made up to look li
 million tracks. So a server adds up its own record and those of servers that have
 **earned standing with it** ([page 9](09-earned-trust.md)); records older than thirty
 days aren't counted. A burst of new servers counts for nothing, as with metadata.
+
+### Vouched for
+
+A server passes on only its own records and those of servers with standing with it
+([page 6.5](06-metadata/5-records.md)), so a server with standing that lists a record
+**vouches** for it. A record of a server the counting server hasn't checked itself, one it
+knows or one it has never met, is counted once **three servers with standing with it, on
+unrelated networks** ([page 9](09-earned-trust.md)), have each listed it within the last
+thirty days: the same rule as for agreeing on an answer. A server stopped here isn't
+counted, whoever vouches for it, and a vouch counts only while the server that gave it has
+standing.
 
 The figures are *as seen from one server*: two servers may show somewhat different
 totals, and one that has just joined sees itself and how many records are waiting. A
@@ -120,7 +137,4 @@ figures, as seen from fewer servers.
 
 ## Still to come
 
-- Passing records on, so every server ends up with every other's. A record is signed, so
-  it can be; what's missing is a rule for which servers to count when the counting server has
-  met none of them itself.
 - An observer that takes part and feeds a public page.
