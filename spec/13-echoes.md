@@ -106,6 +106,14 @@ echo said the message was from, and answers, sealed to that server's box key:
 { "status": 200, "headers": { "content-type": "application/json" }, "body": "<base64>" }
 ```
 
+**What a server says of itself** through an echo, at `GET /.well-known/humpback`, is its
+network key alone: never a name, an address or another key it has, which would tie it to
+the server known elsewhere.
+
+```json
+{ "humpback": "1.4.0", "key": "<base64>", "key_id": "<its key id>", "supports": ["echo"] }
+```
+
 What may be asked is what servers ask each other anyway, within the sizes each page
 gives. Never music and never images: artwork goes as a reference that each server
 fetches itself.
