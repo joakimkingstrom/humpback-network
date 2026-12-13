@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "humpback-echo",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // The echo answers at echo.humpback.network. Deploying adds that one DNS record.
+  "routes": [{ "pattern": "echo.humpback.network", "custom_domain": true }],
+  // An echo keeps no logs: nothing it does is written anywhere.
+  "observability": { "enabled": false },
+  "vars": {
+    // What one key may send in a day: messages (looking up included) and bytes.
+    "MESSAGES_A_DAY": "20000",
+    "MB_A_DAY": "500",
+    // How often one key may connect in a day.
+    "CONNECTS_A_DAY": "200",
+    // How many servers may be connected at once.
+    "MOST_CONNECTED": "2000",
+    // The commit it was built from, shown at /stats: `npm run deploy` sets it.
+    "BUILD": "unknown"
+  },
+  // One object holds every connection, so passing a message on is a step inside it.
+  "durable_objects": { "bindings": [{ "name": "ECHO", "class_name": "Echo" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Echo"] }]
+}

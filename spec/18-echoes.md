@@ -1,0 +1,138 @@
+# 18. Echoes
+
+*Added on the `proposals` branch, from [Out of sight, 7](../proposals/out-of-sight.md#7-echoes).
+Written and built (`echo/`), not yet running.*
+
+An echo lets servers reach each other with no address of their own. Each connects out to
+it, and it passes messages between them that it can't read. Echoes are relays; the name
+is the sound that comes back across the water.
+
+Servers use their network key ([Out of sight, 6](../proposals/out-of-sight.md#6-a-key-for-the-network))
+with an echo, never the key their friends know.
+
+## Connecting
+
+```
+GET /connect
+Upgrade: websocket
+```
+
+Signed as on [page 3](03-signed-requests.md), with `Humpback-To: echo` and the server's
+public key in `Humpback-Key` (base64, 32 bytes), since the echo has never met it. The key
+needn't be covered by the signature: it has to hash to the key id that is. Two more
+headers carry the key others seal messages to:
+
+| Header | Value |
+|---|---|
+| `Humpback-Box-Key` | An X25519 public key, base64 (32 bytes) |
+| `Humpback-Box-Signature` | Ed25519 by the network key over the bytes of `humpback-echo-box:` followed by the box key's 32 bytes, base64 |
+
+The echo refuses:
+
+- `401` when the request isn't signed as it should be, a nonce comes again, or the box
+  key's signature doesn't match;
+- `429` when the key has used its day's allowance, or connected too often today;
+- `503` with `Retry-After` when it holds as many connections as it takes;
+- `426` when it isn't a WebSocket.
+
+A second connection with the same key takes the place of the first, which is closed with
+code `4000`.
+
+Once connected, the echo says what the key may use today:
+
+```json
+{ "hello": { "key_id": "<its key id>", "allowance": { "messages": 20000, "bytes": 524288000 },
+  "used": { "messages": 12, "bytes": 40211 }, "resets": "2026-12-14T00:00:00Z" } }
+```
+
+## Messages
+
+Binary WebSocket messages, in both directions:
+
+| Bytes | |
+|---|---|
+| 1 | `1` a request, `2` an answer |
+| 16 | A key id (its 32 hex characters as 16 bytes): the one it's *to* when sent, the one it's *from* when delivered |
+| 4 | A number the asker chooses, big-endian; the answer carries the same |
+| the rest | Sealed (below) |
+
+The echo puts the sender's key id in place of the receiver's and passes it on. It doesn't
+look at the rest. When it can't, it tells the sender, in a text message:
+
+```json
+{ "refused": { "to": "<key id>", "kind": 1, "id": 7, "why": "away" } }
+```
+
+`why` is `away` (not connected), `allowance` (the sender's day is used up), `too large`
+or `malformed`.
+
+**Looking a server up**, before sealing anything to it: the text message
+`{"look": "<key id>"}` is answered with
+
+```json
+{ "found": { "key_id": "…", "key": "<base64>", "box": "<base64>", "box_signature": "<base64>" } }
+```
+
+or `{"away": "<key id>"}`. The asker checks that `key` hashes to the key id and that
+`box_signature` is right, so the echo can't put a key of its own in between.
+
+**Limits.** A message is at most 8 MiB and 21 bytes. Every message a key sends, looking
+up included, counts towards its day's allowance, in messages and in bytes; what it is sent
+doesn't. The echo says the numbers in `hello`.
+
+## Sealing
+
+What servers say to each other through an echo is sealed with HPKE
+([RFC 9180](https://www.rfc-editor.org/rfc/rfc9180)), base mode:
+DHKEM(X25519, HKDF-SHA256), HKDF-SHA256 and ChaCha20-Poly1305.
+
+- `info` is `humpback-echo`.
+- The associated data is the message's first 21 bytes *as the sender sent them*: kind,
+  the receiver's key id, the number. The receiver puts its own key id in that place.
+- The sealed part is the encapsulated key (32 bytes) and then the ciphertext.
+
+Opened, a request is JSON:
+
+```json
+{ "method": "GET", "path": "/federation/…", "query": "", "headers": { "…": "…" }, "body": null }
+```
+
+signed exactly as on [page 3](03-signed-requests.md), with `Humpback-To` the receiver's
+key id; `body` is base64, or `null`. The receiver checks the signature against the key the
+echo said the message was from, and answers, sealed to that server's box key:
+
+```json
+{ "status": 200, "headers": { "content-type": "application/json" }, "body": "<base64>" }
+```
+
+What may be asked is what servers ask each other anyway, within the sizes each page
+gives. Never music and never images: artwork goes as a reference that each server
+fetches itself.
+
+## What an echo sees, keeps and shows
+
+**Sees**: which keys connect and from which IP address (a VPN's, when the server uses
+one), which keys send to which, how much and when. Not what is said.
+
+**Keeps**: for each key, today's counts; nonces, for ten minutes. Nothing about who sends
+to whom, and no logs.
+
+**Shows**, to anyone:
+
+```
+GET /stats
+```
+
+```json
+{ "service": "humpback echo", "build": "<the commit it was built from>",
+  "connected": 412, "today": { "keys": 530, "messages": 1200000, "bytes": 9100000000 } }
+```
+
+Never key ids or addresses.
+
+## Running one
+
+Anyone may run an echo; a server chooses which it uses. `echo.humpback.network` is the
+first. An echo may refuse a key, and says what it allows in `hello`. Nothing in the
+network needs one: like names ([page 11](11-names.md)), it's a service somebody runs for
+others.
