@@ -1,7 +1,9 @@
 # Out of sight
 
 *A proposal, 13 December 2026. Not part of the specification, and nothing here is built.
-Its companion is [Through friends](through-friends.md).*
+Its companion is [Through friends](through-friends.md). Revised the same day with your
+design: paired servers directly, everything else through echoes (7) from a container of
+its own, a key for the network (6), and signing in with OIDC (1).*
 
 How a server can take part without giving away where it is, and how the network can be
 opened without anybody publishing their own server.
@@ -10,7 +12,7 @@ opened without anybody publishing their own server.
 now:
 
 - **1**, Cloudflare Access in front, with service tokens between friends;
-- **7**, relays, for friends who can't reach each other.
+- **7**, echoes (relays), for friends who can't reach each other.
 
 The rest are for when humpback.network itself opens.
 
@@ -38,7 +40,7 @@ And somebody has to publish the first address before anyone can get in.
 | 4 | Telling servers apart | Hidden servers neither break agreement nor make it cheap | Page 9 | Medium |
 | 5 | Asking only | Taking part with no address at all | Page 8; a setting | Small |
 | 6 | A key for the network | Nothing links the server on the network to the one its friends know | Page 1; a second key | Medium |
-| 7 | Relays | Being reached without a domain, a tunnel or an open port | A new page; a service | Large |
+| 7 | Echoes (relays) | Reaching the network without a domain, a tunnel, an open port or giving away an address | A new page; a container; a service | Large |
 | 8 | Meeting points | Getting in without anybody publishing their own server | Page 8; a service | Medium |
 
 ## Who sees what
@@ -95,9 +97,21 @@ internet:
   `/federation/play/*` need leaving open for other servers. A browser can't add headers
   to a track it plays.
 
-**Later, if wanted**: Humpback could check Access's own token
-(`Cf-Access-Jwt-Assertion`) on its pages, so that a server reached around Cloudflare still
-makes people sign in. One day it could even sign people in as whoever Access says they are.
+**Signing in with OIDC** (wanted, 13 December). Humpback signs people in with an OpenID
+Connect provider: Cloudflare Access itself, or Authentik, Pocket ID and the like. Behind
+Access, one account gets a person through Access and into Humpback, with one sign-in.
+
+- **First**, with no provider to set up: Humpback trusts Access's own signed token
+  (`Cf-Access-Jwt-Assertion`), checked against the team's public keys, and signs in the
+  person it names. A server reached around Cloudflare still makes people sign in.
+- **Then** OIDC for any provider.
+- **People still come in by invite.** An OIDC account is linked to a Humpback user; it
+  never makes one by itself.
+- **What can't sign in through a browser keeps its own way**, the paths in the table:
+  Chromecast and Apple TV, Subsonic apps on `/rest`, public links. The desktop and iOS
+  apps sign in through a browser window and get a token of their own; how they get past
+  Access needs working out before this is built.
+- **Paired servers** come through with service tokens, as above.
 
 What this doesn't do: the network still learns the hostname (that's 2), and the servers
 asked still see the IP (that's 3).
@@ -147,7 +161,7 @@ buckets, and the rest.
 
 **Other ways to have a second address**: Tailscale Funnel on a second Tailscale node (it
 has its own name, and the home IP stays hidden), a small virtual server forwarding over
-WireGuard, or a relay (7). A name under `humpback.network`
+WireGuard, or an echo (7). A name under `humpback.network`
 ([page 11](../spec/11-names.md)) points straight at an IP, so it hides nothing.
 
 **Spec.**
@@ -185,6 +199,9 @@ address is on the public internet, and asks the proxy to connect to that address
 SOCKS5 it sends the address itself; with HTTP it sends CONNECT to the address and uses TLS
 for the name. The local resolver learns which network hosts the server looks up, but not
 what it asks them.
+
+**In a container of its own.** With echoes (7), everything for the network leaves from a
+second container, and the proxy setting goes there.
 
 **It never goes round the proxy.** When the proxy can't be reached, network requests fail
 and wait; they're never sent directly. Otherwise a VPN that drops would give the IP away
@@ -271,7 +288,7 @@ With 3, the network sees a key and nothing else.
 sends neither is asking only: it's never named in `servers` and never taken up. The same
 goes for the request bodies on pages 9 and 14 to 17.
 
-A network of askers alone would have nothing to ask. Relays and meeting points (7 and 8)
+A network of askers alone would have nothing to ask. Echoes and meeting points (7 and 8)
 make giving easy enough that asking only should stay the exception.
 
 ## 6. A key for the network
@@ -295,49 +312,118 @@ network that's another server.
 It's best done before the network opens. An existing server that moves to a second key
 starts its standing again.
 
-## 7. Relays
+**Decided** (13 December): every server gets one. It's kept in the network's own container
+(7), apart from the server's own key.
 
-For being reached without a domain, a tunnel or an open port: by the network, or by a
-friend that can't otherwise reach this server.
+## 7. Echoes
 
-**What a relay is.** A small service at an https address. A server connects *out* to it
-and gets an address under the relay's: `https://relay.example/r/<key id>`. Requests to
-that address are passed down the connection to the server, and its answers back up.
+*Rewritten 13 December 2026 with your design. Relays are called echoes; "buoy" is kept for
+something else.*
 
-**Connecting.** The server opens a WebSocket to `wss://relay.example/connect`. Its first
-message is a request signed as on page 3, with `Humpback-To: relay` and its key in
-`Humpback-Key`, as the names service has it. The relay gives the address `/r/<key id>`
-only to the key that signed.
+For reaching the rest of the network without a domain, a tunnel or an open port, and
+without giving away an address. Paired servers still reach each other directly. An echo is
+for everything else, and for friends who can't reach each other.
 
-**What it passes on.**
+**A container of its own.** Network traffic leaves from a second container next to
+Humpback, which may have its own address on the home network (Docker's `macvlan` or
+`ipvlan`). That isn't for security: it makes the traffic easy to see and pick out on the
+router, should there ever be a problem. The container holds:
 
-- **Paths**: only `/.well-known/humpback` and `/federation/*`.
-- **Sizes**: within those the spec allows.
-- **When**: only while the server is connected; otherwise it answers `503` with
-  `Retry-After`.
-- **How much**: each server has a day's allowance at the relay as well as its own.
+- the network key (6), never the server's own key, which stays with Humpback for pairing;
+- the connection out to an echo;
+- the proxy setting (3), for leaving through a VPN as well.
 
-Playing from a friend's shared library through a relay would pass the music through it as
-well, so a relay may leave `/federation/play/*` out.
+Humpback hands it what the network asks for and what it's willing to give, over Docker's
+internal network.
 
-**Nothing else changes.** To other servers it's an address with a path, which page 3
-already allows, since what's signed is the path from `/federation` on. They pair with it,
-meet it, ask it for buckets and judge it like any other server.
+**Connecting.** The container opens a WebSocket out to `wss://echo.humpback.network/connect`
+and is handed on to one of the echoes behind that name. Its first message is a request
+signed with the network key, as on [page 3](../spec/03-signed-requests.md), with
+`Humpback-To: echo`. The echo gives it the address `/r/<network key id>`, and passes
+requests to that address down the connection while it's connected. Otherwise it answers
+`503` with `Retry-After`.
 
-**What a relay can and can't do.** It can't change what matters, since packs and records
-are signed by their makers. It sees the traffic, and the connecting server's IP unless
-that server connects through a proxy (3). Like any host, it can stop passing things on.
+**Encrypted end to end.** Requests today are signed but not encrypted, and what a server
+asks about (which recordings, which albums) says what its library holds. Through an echo,
+each request and answer is encrypted to the other server (HPKE, RFC 9180), to an X25519
+key published beside its network key and signed by it. The echo sees only:
 
-**On Cloudflare.** A Worker routes `/r/<key id>/…` to a Durable Object for that key. The
-Durable Object holds the server's WebSocket, hibernating while idle, and passes requests
-down it. Cloudflare's paid Workers plan ($5 a month) would cover a small network easily;
-the free plan may do to start with.
+- which network keys talk to each other,
+- how much, and when.
 
-**Who answers for it.** Whoever runs the relay, as with names (page 11). It can refuse a
-key.
+Not paths, not what's asked, not what's answered. Each end talks only to the echo, so
+neither sees the other's IP. The echo sees the container's IP, or a VPN's exit when the
+container uses one (3).
 
-**Spec.** A new page. Like page 11, it describes a service somebody runs for others that
-nothing in the network needs.
+**What goes through.** Metadata only: packs, records, the analysis, texts and ratings,
+dials. Never music, and never images: artwork goes as a reference (the source and the
+image's id there, at iTunes or the Cover Art Archive, say), and each server fetches the
+image itself. Friends who can't reach each other can give each other metadata through an
+echo, but not play each other's music.
+
+- A message is at most 8 MB, the largest pack the spec allows.
+- Each kind keeps to the size its page gives it. The echo can't read what it passes, so
+  the server receiving it refuses anything larger.
+- Each network key has a day's allowance at the echo, as well as its own budget.
+
+**Logging nothing, and how anyone would know.** Cheapest first:
+
+1. **Encryption**, as above, leaves an echo little to log: key ids, sizes and times.
+2. **Reproducible builds.** The echo's code is in this repo, and anyone who builds it
+   gets the same image hash. Every hash deployed goes into a public log (Sigstore's
+   Rekor) and onto the echo's public page. That shows what's said to run; it's still
+   trust.
+3. **Hardware attestation**, later. An echo on a confidential VM (AMD SEV-SNP or Intel
+   TDX) or in an AWS Nitro Enclave: the chip signs a hash of what is running, and a
+   server checks that it matches a reproducible build before connecting. The echo's key is
+   made inside and can't be copied out. That's proof, trusting the chip's maker. It costs
+   more, and Cloudflare Workers can't do it. Worth it once a foundation runs the echoes.
+
+**Open about itself.** A public page on humpback.network for each echo: its build hash,
+version, servers connected, traffic by the hour and uptime. Never key ids or addresses.
+
+**Who runs them.** You, to begin with. If it grows, a foundation paid for by donations.
+Anyone may run an echo, and a server chooses which it uses; `echo.humpback.network` is the
+default. An echo may refuse a key.
+
+**Traffic.** Estimates from the sizes the spec allows. Nothing has run between real
+servers yet, so these are orders of magnitude; Humpback already counts megabytes a day, so
+real figures will follow.
+
+- **Records** (figures about 4.5 KB, map about 3 KB, gigs about 2 KB) grow fastest: if
+  every server holds every other's, refreshed daily, the total grows with the square of
+  the number of servers.
+- **Day to day** (metadata, texts, new albums): about 1 to 5 MB a server a day.
+- **Joining**: catching up on the analysis at about 4 KB a recording, 100 to 500 MB once,
+  held back by the day's budget (1 GB).
+
+| Servers | A day | A month, in and out | On average |
+|---|---|---|---|
+| 100 | ~2 GB | ~120 GB | under 1 Mbit/s |
+| 1,000 | ~20 GB | ~1.2 TB | ~4 Mbit/s |
+| 10,000 | ~180 GB | ~11 TB | ~35 Mbit/s |
+
+At 10,000 servers the records need a cap, as the map already has (a thousand).
+
+**Cost.** An echo only copies bytes, so it needs little computing. Prices as of mid-2026,
+to be checked before deciding:
+
+- **A small VPS** (2 vCPUs, 4 GB) with an echo written in Go or Rust holds thousands of
+  connections. Hetzner's EU cloud servers include 20 TB of traffic a month, so about €5 to
+  €10 a month covers up to roughly 10,000 servers. A second one stands by.
+- **Cloudflare Workers with Durable Objects**: no servers to look after and no charge for
+  traffic, but each request is paid for: about $5 a month for 100 servers, $45 for 1,000,
+  $400 for 10,000. No attestation.
+- **A confidential VM**, for attestation: about $30 to $70 a month for the smallest.
+
+Suggested: one VPS now and a second standing by; attestation when a foundation takes over.
+
+**Nothing else changes.** To other servers an echo's address is an address with a path,
+which page 3 already allows, since what's signed is the path from `/federation` on. They
+meet it, ask it and judge it like any other server.
+
+**Spec.** A new page: connecting, the encryption, limits and the public page. Like page 11,
+it describes a service somebody runs for others that nothing in the network needs.
 
 ## 8. Meeting points
 
@@ -424,8 +510,8 @@ naming them. Nobody's own server is published.
 
 **Your own server.**
 
-- A network address on your Cloudflare Tunnel (2), or a relay (7) if you'd rather have no
-  tunnel at all.
+- An echo (7), from a container of its own; or a network address on your Cloudflare
+  Tunnel (2), if you'd rather.
 - Its own key (6).
 - Asking through Gluetun (3).
 
@@ -441,7 +527,8 @@ proxy (3).
 With friends first, as [Through friends](through-friends.md) suggests:
 
 1. **Access in front** (1): the docs now, then service tokens between friends.
-2. **Relays** (7), when friends need to reach each other without a tunnel.
+2. **The network's container, its key and echoes** (6 and 7): the container and key, then
+   encryption between servers, then one echo, run by you.
 
 When humpback.network is to open:
 
@@ -456,11 +543,10 @@ server asking.
 
 ## For you to decide
 
-- Whether every server gets a key of its own for the network (6). I'd say yes, before
-  the network opens.
 - Whether the reference server's starting list names your meeting points by default. It
   would still be off until switched on.
 - The meeting points' names, and whether they're only on Cloudflare to begin with.
-- Whether to run a relay (7), and its cost.
+- Where the echoes run: a VPS (cheapest, and attestation possible later) or Cloudflare
+  (nothing to look after) (7).
 - The ninety days in 4.
 - Whether askers with no address get fewer places (5).

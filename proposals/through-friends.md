@@ -194,6 +194,23 @@ proxy. Its operator is trusted the way the names service's is.
 | What you want | Yes | No: each server asks for itself | Yes |
 | Your library | Only if shared with named people | No | No |
 
+## Artwork between paired servers
+
+*Added 13 December 2026.*
+
+Servers otherwise send each other no files. Paired servers are the exception, for artwork
+and images like it (album covers, artist pictures): sent directly, never through an echo
+([Out of sight, 7](out-of-sight.md#7-echoes)) and never to servers that aren't paired.
+
+- **A switch for each pairing**, as for the other kinds: given until turned off, taken once
+  turned on.
+- **Asked for by key**, as texts are, and given only for images the server fetched from
+  sources itself.
+- **At most 5 MB an image** (a 3,000-pixel JPEG), and an allowance a day for each paired
+  server.
+- **Let go** when taking is turned off or the pairing ends.
+- Music files never.
+
 ## The public part
 
 humpback.network stays built and switched off. Its pieces get used: standing and checks
@@ -221,8 +238,8 @@ and key for the network, and asking through a proxy.
 3. **Passing on** for the analysis and the rest, with step counts and waits.
 4. **Bridges**: Humpback's bridge mode and standing invites.
 5. **Cloudflare Access between friends**, with service tokens
-   ([Out of sight, 1](out-of-sight.md#1-cloudflare-access-in-front)), and **relays** for
-   friends who can't reach each other ([Out of sight, 7](out-of-sight.md#7-relays)).
+   ([Out of sight, 1](out-of-sight.md#1-cloudflare-access-in-front)), and **echoes** (relays) for
+   friends who can't reach each other ([Out of sight, 7](out-of-sight.md#7-echoes)).
 
 ## For you to decide
 
