@@ -19,3 +19,19 @@
 	height: 2rem;
 	width: auto;
 }
+
+/* A group of pages inside the specification (6. Metadata) looks like the pages beside it,
+   not like the section's own heading. */
+.sidebar-content ul ul summary {
+	padding-block: 0.3em;
+}
+.sidebar-content ul ul summary .group-label .large {
+	font-size: inherit;
+	font-weight: 400;
+	color: var(--sl-color-gray-2);
+}
+@media (min-width: 50rem) {
+	.sidebar-content ul ul summary .group-label .large {
+		font-size: var(--sl-text-sm);
+	}
+}
