@@ -54,7 +54,7 @@ servers that haven't been paired. Each page says what is in use and what is only
 | [5. Metadata](spec/05-metadata.md) | Claims, signed packs, summaries, passing on, checks | In use |
 | [6. Rounds](spec/06-rounds.md) | How news spreads through a large network | The rules; in use for finding servers (page 8) |
 | [7. Shared libraries](spec/07-shared-libraries.md) | Playing from a friend's library | In use; page still to be written |
-| [8. The open network](spec/08-open-network.md) | Servers finding each other without being paired | In use for finding each other |
+| [8. humpback.network](spec/08-open-network.md) | Servers finding each other without being paired | In use for finding each other |
 | [9. Earned trust](spec/09-earned-trust.md) | Answers by the bucket, checks, standing, stopping a server | In use |
 | [10. The network's figures](spec/10-census.md) | Each server's signed record of itself, and counting different tracks without lists | In use, as each server's own view |
 | [11. Names](spec/11-names.md) | A name under `humpback.network` for a server that asks, and its own https certificate | Written, not yet running |
@@ -68,7 +68,7 @@ servers that haven't been paired. Each page says what is in use and what is only
 ## Examples
 
 [`examples/vectors.json`](examples/vectors.json) has test keys, two signed requests with
-their signature bases, a meeting on the open network, a signed pack, a pack passed on, a
+their signature bases, a meeting on humpback.network, a signed pack, a pack passed on, a
 summary and a key change.
 [`examples/verify.py`](examples/verify.py) checks all of them with only the `cryptography`
 package:

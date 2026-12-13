@@ -8,7 +8,7 @@ between them, counted with no centre.
 
 ## A record each
 
-A server of the [open network](08-open-network.md) that is willing to be counted makes a
+A server of [humpback.network](08-open-network.md) that is willing to be counted makes a
 record of itself about once an hour:
 
 ```json

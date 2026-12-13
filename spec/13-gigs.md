@@ -1,6 +1,6 @@
 # 13. Gigs
 
-*In use, between servers of the open network. Agreement about a gig, and a way to report
+*In use, between servers of humpback.network. Agreement about a gig, and a way to report
 a wrong one, are still to come.*
 
 Upcoming gigs that people chose to share, passed between servers.

@@ -3,7 +3,7 @@
 *In use. Proving from two signed packs alone that a server told two servers different
 things is still to come.*
 
-A server of the [open network](08-open-network.md) is believed about nothing. This page is
+A server of [humpback.network](08-open-network.md) is believed about nothing. This page is
 how one comes to have **standing**: by giving answers that keep turning out to be what the
 source says, over weeks. Standing is each server's own judgement of another, made from its
 own checks. It is never passed on and never taken on anyone's word.
@@ -17,7 +17,7 @@ SHA-256 of the key's text.
 bucket("country/a74b1b7f-71a5-4011-9441-d0b5e4122711") = sha256(key)[0]
 ```
 
-Servers of the open network ask each other for whole buckets, never for single keys. A
+Servers of humpback.network ask each other for whole buckets, never for single keys. A
 server asks for a bucket because it wants something in it, but doesn't say what: a bucket
 of a large library holds hundreds of answers, so the asking shows little of what the
 asking server has. (Summaries of what a server holds go to paired servers only.)
@@ -59,7 +59,7 @@ to send as `after` for the following page, or `null` when there is no more.
 | `401` | Not signed as it should be |
 | `403` | The answering server has stopped the asking one (below) |
 | `404` | The server isn't taking part |
-| `429` with `Retry-After` | No place this round, or the answering server has given all it gives the open network today |
+| `429` with `Retry-After` | No place this round, or the answering server has given all it gives humpback.network today |
 
 **Places.** Bucket requests in the round of a meeting are part of that exchange: up to
 four follow a meeting without taking another place. An asking server takes about two

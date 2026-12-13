@@ -60,7 +60,7 @@ for name in ("request", "request_for_a_person"):
     signature = base64.b64decode(request["headers"]["signature"][4:-1])
     key(v["a"]["key"]).verify(signature, base(request))
 
-# Meeting on the open network: the request is signed with the key it brings.
+# Meeting on humpback.network: the request is signed with the key it brings.
 meet = v["meet"]
 assert base(meet).decode() == meet["signature_base"]
 brought = json.loads(meet["body"])["key"]

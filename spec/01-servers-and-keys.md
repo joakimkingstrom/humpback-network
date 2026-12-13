@@ -46,7 +46,7 @@ A person's name is 1 to 255 characters with no whitespace, `@`, `"` or `\`.
 | `key` | Its public key. |
 | `key_id` | That key's id. |
 | `previous` | `null`, or `{"key_id": …, "proof": …}` after a key change (see [pairing](02-pairing.md#changing-a-key)). |
-| `supports` | What it can do. A reader must ignore names it doesn't know. `open` means it takes part in [the open network](08-open-network.md). |
+| `supports` | What it can do. A reader must ignore names it doesn't know. `open` means it takes part in [humpback.network](08-open-network.md). |
 
 A reader must check that `key` is 32 bytes and that `key_id` is that key's id.
 

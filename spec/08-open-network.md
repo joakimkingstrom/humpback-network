@@ -1,13 +1,13 @@
-# 8. The open network
+# 8. humpback.network
 
 *In use, for servers finding each other. Nothing else travels between unpaired servers yet.*
 
-Pairing is for servers whose admins know each other. The open network is for the rest:
+Pairing is for servers whose admins know each other. humpback.network is for the rest:
 servers that find each other by themselves. A server takes part only when its admin says
 so, and says it does with `open` in the `supports` of
 [what it publishes of itself](01-servers-and-keys.md).
 
-Two things hold for every server of the open network, whatever is added later:
+Two things hold for every server of humpback.network, whatever is added later:
 
 - **No library is ever shared this way.** That is only for named people at paired servers.
 - **Nothing an unpaired server says is believed.** So far they only learn that each other

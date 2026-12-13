@@ -47,7 +47,7 @@ the newline at its end). Shapes measured in different worlds can't be compared.
 
 ## A server's record
 
-Once a day at most, a server that takes part in [the open network](08-open-network.md)
+Once a day at most, a server that takes part in [humpback.network](08-open-network.md)
 may make a record of its library's shape and sign it:
 
 ```json
