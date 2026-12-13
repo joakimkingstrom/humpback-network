@@ -85,10 +85,12 @@ What servers say to each other through an echo is sealed with HPKE
 ([RFC 9180](https://www.rfc-editor.org/rfc/rfc9180)), base mode:
 DHKEM(X25519, HKDF-SHA256), HKDF-SHA256 and ChaCha20-Poly1305.
 
-- `info` is `humpback-echo`.
-- The associated data is the message's first 21 bytes *as the sender sent them*: kind,
-  the receiver's key id, the number. The receiver puts its own key id in that place.
-- The sealed part is the encapsulated key (32 bytes) and then the ciphertext.
+- `info` is the bytes of `humpback-echo:` followed by the message's first 21 bytes *as
+  the sender sent them*: kind, the receiver's key id, the number. The receiver puts its
+  own key id in that place. A message can't be given to another server, or passed off as
+  an answer, without failing to open.
+- The sealed part is the encapsulated key (32 bytes) and then the ciphertext, with no
+  associated data.
 
 Opened, a request is JSON:
 
