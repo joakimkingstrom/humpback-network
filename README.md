@@ -70,7 +70,7 @@ servers that haven't been paired. Each page says what is in use and what is only
 | [6.6. Artist pictures](spec/06-metadata/6-pictures.md) | Which of a picture source's pictures people chose for an artist, and how they showed them, counted for what's popular, never agreed on | Written; not yet in use between servers |
 | [7. humpback.network](spec/07-humpback-network.md) | Servers finding each other without being paired | In use for finding each other |
 | [8. Rounds](spec/08-rounds.md) | How news spreads through a large network | The rules; in use for finding servers (page 7) |
-| [9. Earned trust](spec/09-earned-trust.md) | Answers by the bucket, checks, standing, stopping a server | In use |
+| [9. Earned trust](spec/09-earned-trust.md) | Answers by the bucket, checks, standing, stopping a server, doubts, proof from two signed packs | In use |
 | [10. The network's figures](spec/10-census.md) | Each server's signed record of itself, counting different tracks without lists, and records vouched for by three servers with standing | In use, as each server's own view; between paired servers written, not yet in use |
 | [11. The network's map](spec/11-map.md) | A shared map of sound, each server's signed record of its library's shape, and gaps | In use, as each server's own view; between paired servers written, not yet in use |
 | [12. Names](spec/12-names.md) | A name under `humpback.network` for a server that asks, and its own https certificate | Written; not yet running |

@@ -198,11 +198,14 @@ The answer to a meeting ([page 7](07-humpback-network.md)) may carry:
 ```json
 "doubts": [
   { "key": "release/5b11f4ce-a62d-471e-81fc-a69a8278c7da",
-    "maker": "<key id of the server whose answer didn't match>" }
+    "maker": "<key id of the server whose answer didn't match>",
+    "pack": "<the name of the pack it came in>" }
 ]
 ```
 
-Twenty at most, the newest first, from the last fourteen days.
+Twenty at most, the newest first, from the last fourteen days. `pack` may be left out; when
+it's there, the teller keeps that pack as evidence and gives it on request
+([below](#proof)).
 
 - **First-hand only.** A server tells of mismatches its own checks found. It never passes
   on a doubt it merely heard. So a doubt travels no faster than real lookups confirm it.
@@ -218,6 +221,58 @@ Twenty at most, the newest first, from the last fourteen days.
 A doubt raised by an honest edit at the source is no accusation: the hearer's own check
 decides, and *near* is never held against anyone.
 
+## Proof
+
+A claim says when the source was asked (`fetched`, [page 6](06-metadata.md)), and one
+lookup has one answer. So **two packs signed by one server that give different answers to
+the same key, asked at the same address at the same `fetched`**, are proof that it lied
+to someone. No lookup is needed, and the proof needs no trust in whoever holds it: anyone
+with the two packs and the server's key can check it. Different means different as the
+checks judge it: answers off by a spelling, an accent or a date's exactness are no proof.
+
+A server must therefore never sign two answers for one lookup. Reading an old answer
+again in another way (after an upgrade, say) means asking the source again.
+
+**Found** when a server gives another an answer it already gave it for the same lookup,
+but different; or by putting a doubt's pack beside an answer held from the same server
+for the same key; or when told of a proof.
+
+**What it does.** The server proved to lie is stopped at once, whatever its record and
+standing: nothing more is asked of it or answered to it, and what it gave is taken out.
+Both packs are kept.
+
+**Told on.** Unlike a doubt, a proof may be passed on, by anyone. The answer to a meeting
+may carry up to five, the newest first, from the last thirty days:
+
+```json
+"proofs": [
+  { "key": "country/…", "maker": "<key id>", "packs": ["<pack name>", "<pack name>"] }
+]
+```
+
+A server hearing of one that it doesn't hold, about a server it knows and that isn't
+the teller or itself, asks the teller for the packs, checks them against the maker's key
+as it knows it, and acts on them only if they prove it. It asks for four packs a meeting
+at most, so a server telling of made-up proofs costs it one request.
+
+```
+POST /federation/open/packs
+```
+
+signed like a meeting, with the asker's key in the body (`key`) and `want`, up to four
+pack names. The answer is those packs, exactly as signed:
+
+```json
+{ "packs": [{ "pack": "<the pack's text>", "signature": "<base64>" }] }
+```
+
+Only packs kept as evidence of a mismatch or as part of a proof are given; any other is
+left out. It is part of the meeting's exchange (one request follows a meeting), and what's
+given counts against the day's budget. The answers are `404` when the server doesn't take
+part, `400` when it isn't such a request, `401` when it isn't signed as it should be, `403`
+to a server it has stopped, and `429` with `Retry-After` when there's no place this round
+or the day's budget is spent.
+
 ## Three attacks
 
 What the rules above are for. The reference server's trial script
@@ -232,8 +287,11 @@ What the rules above are for. The reference server's trial script
   differently from the others with standing is agreed by nobody. Five mismatches in
   fourteen days stop it, whatever its record.
 - **A server that tells different servers different things.** Each server judges what it
-  was itself told, against the source. The servers it lied to stop it; the ones it told
-  the truth have nothing against it, and nothing wrong from it either.
+  was itself told, against the source. The servers it lied to stop it. If it gave the
+  same lookup two ways, the doubt's pack beside an answer held elsewhere is proof
+  ([above](#proof)), and the proof stops it everywhere it's told, even where it told the
+  truth. A server careful to give each lie its own `fetched` leaves no proof, and is
+  stopped by the checks of those it lied to.
 
 Not covered: a server that surrounds a new one so that it never hears of honest servers
 (the new one then agrees on nothing, and looks everything up itself, which is where it
@@ -244,10 +302,6 @@ only with what is established.
 
 ## Still to come
 
-- **Different stories, proved:** two packs signed by one server that say different things
-  about the same key at the same `fetched` time are proof of lying that needs no lookup.
-  Passing such packs on is not specified yet. Until then each server's own checks catch
-  what it was told.
 - **A long-standing server among those that agree:** requiring that one of the three has
   had standing for months, so that servers set up together can't agree by themselves.
   Left for a later draft: a young network would agree on nothing for its first months.

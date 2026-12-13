@@ -176,6 +176,9 @@ either half is spent, keeping the rest for its own asking and for servers with s
 The answer to a meeting may also carry `doubts`: answers the answering server's own checks
 found wrong ([page 9](09-earned-trust.md)). A server that doesn't know a field ignores it.
 
+It may also carry `proofs`: proof that a server lies, from two packs it signed, for the
+asker to check for itself ([page 9](09-earned-trust.md#proof)).
+
 It may also carry `you`: how the answering server sees the asker, in one word, from what
 it has itself seen of it ([page 9](09-earned-trust.md)):
 
