@@ -206,7 +206,10 @@ and key for the network, and asking through a proxy.
 1. **Every kind between friends, one step**: signed packs for each kind, and switches for
    each friend. The analysis first: written up in
    [page 15](../spec/15-analysis.md#between-paired-servers), and built on Humpback's
-   `friends` branch (given unless switched off, taken once switched on).
+   `friends` branch (given unless switched off, taken once switched on). Then similar
+   artists, styles, moods and popularity
+   ([page 16](../spec/16-said.md#between-paired-servers)): one friend's word is used
+   where the library has none, rather than waiting for two to agree.
 2. **Gifts on requests**, so servers with no address can give.
 3. **Passing on** for the analysis and the rest, with step counts and waits.
 4. **Bridges**: Humpback's bridge mode and standing invites.

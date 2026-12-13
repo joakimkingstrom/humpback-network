@@ -93,6 +93,62 @@ middle of those as the reference, the networks within a factor of two of it agre
 they are three or more, the number used is the middle of theirs. A server far off isn't
 counted, and can't move the result.
 
+## Between paired servers
+
+*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+
+Paired servers ([page 2](02-pairing.md)) give each other the same: similar artists,
+styles, moods and popularity, in signed requests ([page 3](03-signed-requests.md)).
+Between them it isn't agreement but one server's word, taken because an admin chose to.
+Each side has a switch for each pairing, as for the analysis
+([page 15](15-analysis.md#between-paired-servers)): given until the admin turns it off,
+taken once the admin turns it on.
+
+```
+GET /federation/said/summary[?known=<version>]
+```
+
+A summary of the keys the server has its own word for, made as metadata's is
+([page 5](05-metadata.md#the-summary)). Keys are as above, and `popularity/<recording id>`
+for a recording's number:
+
+```json
+{ "version": "<64 hex>", "same": false, "count": 5120, "hashes": 7, "bits": "<base64>" }
+```
+
+Sent back as `known` when nothing has changed, the answer is `{"version": …, "same":
+true}`. A server that gives the asker nothing answers with `"count": 0`.
+
+```
+POST /federation/said
+```
+
+with `{"keys": [up to 1,000 keys]}`. The answer is a pack, signed over `humpback-said:`
+and the text:
+
+```json
+{ "pack": "<the pack's text>", "signature": "<base64>" }
+```
+
+The text is `{"from": "<its key id>", "made": "<time>", "items": [["similar/<id>",
+["Thom Yorke", "Blur"]], ["popularity/<recording id>", 184200], …]}`: the keys asked for
+that it has its own word for, never what it filled in from elsewhere. 403 when it gives
+the asker nothing.
+
+- **Taking**: every hour at most, the keys the asker has a use for (as above: an artist
+  or album with none of a kind, a track with no number) that the summary may hold. A
+  bucket's leftovers aren't asked for again for a week, unless the summary changes. Names
+  are read as above, numbers as whole numbers from 0 to 10¹¹.
+- **Using it**: only where the library has nothing of its own, and before what
+  humpback.network agrees on. Where several paired servers say something, the names most
+  of them say come first, then by where they stand in their lists; a number is the middle
+  of theirs. It's marked as filled, so it's kept up as they change and never said on as
+  the server's own.
+- **Taken out** when the admin turns taking off, or the pairing ends: what it filled goes,
+  and is filled again only from what others say.
+
+Nothing can check it, so nothing goes further than one step.
+
 ## Not yet
 
 - A way to see, for one artist, who said what.
