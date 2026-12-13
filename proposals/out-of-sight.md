@@ -361,7 +361,8 @@ image's id there, at iTunes or the Cover Art Archive, say), and each server fetc
 image itself. Friends who can't reach each other can give each other metadata through an
 echo, but not play each other's music.
 
-- A message is at most 8 MB, the largest pack the spec allows.
+- A message is at most 8 MB, the largest pack the spec allows, sent in pieces of up to
+  1 MB (the most a WebSocket message on Cloudflare can be).
 - Each kind keeps to the size its page gives it. The echo can't read what it passes, so
   the server receiving it refuses anything larger.
 - Each network key has a day's allowance at the echo, as well as its own budget.
@@ -416,7 +417,29 @@ to be checked before deciding:
   $400 for 10,000. No attestation.
 - **A confidential VM**, for attestation: about $30 to $70 a month for the smallest.
 
-Suggested: one VPS now and a second standing by; attestation when a foundation takes over.
+**Decided** (13 December): Cloudflare to begin with, a Hetzner VPS later.
+
+**Built to be cheap on Cloudflare.** Both servers already hold a WebSocket to the echo, so
+a request and its answer can travel as WebSocket messages rather than as requests, and
+Cloudflare bills incoming WebSocket messages at one request for every twenty. With every
+connection held by one Durable Object (or a few, each for a share of the keys), passing a
+message on is a step inside that object, not a request of its own. That makes the figures
+above for Cloudflare roughly twenty times too high: about $5 to $10 a month for 1,000
+servers, mostly the plan itself. One object handles about a thousand messages a second;
+1,000 servers need about 35 on average.
+
+**Keeping the bill in hand.** Cloudflare's Workers have no spending cap of their own, so:
+
+- **The echo's own limits**: each network key's day's allowance (messages and megabytes),
+  kept in the Durable Object; a most number of keys connected at once; new keys refused
+  past it.
+- **A rate limiting rule** in front of the Worker, for the connecting address
+  (`/connect`): requests it blocks never reach the Worker and aren't billed. On the free
+  and Pro plans it counts by IP address only, which is enough for connecting.
+- **The Workers rate limiting binding** inside, by network key, for what gets past.
+- **Billing notifications** on the account, at amounts you choose.
+
+Attestation when a foundation takes over.
 
 **Nothing else changes.** To other servers an echo's address is an address with a path,
 which page 3 already allows, since what's signed is the path from `/federation` on. They
@@ -546,7 +569,5 @@ server asking.
 - Whether the reference server's starting list names your meeting points by default. It
   would still be off until switched on.
 - The meeting points' names, and whether they're only on Cloudflare to begin with.
-- Where the echoes run: a VPS (cheapest, and attestation possible later) or Cloudflare
-  (nothing to look after) (7).
 - The ninety days in 4.
 - Whether askers with no address get fewer places (5).
