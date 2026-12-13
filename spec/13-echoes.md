@@ -69,11 +69,18 @@ or `malformed`.
 `{"look": "<key id>"}` is answered with
 
 ```json
-{ "found": { "key_id": "…", "key": "<base64>", "box": "<base64>", "box_signature": "<base64>" } }
+{ "found": { "key_id": "…", "key": "<base64>", "box": "<base64>", "box_signature": "<base64>",
+             "group": "9f2c4e1a7b3d5f60" } }
 ```
 
 or `{"away": "<key id>"}`. The asker checks that `key` hashes to the key id and that
 `box_signature` is right, so the echo can't put a key of its own in between.
+
+`group` is which network the server connects from, as a group and nothing more: the same
+for every server connecting from one /16 (IPv4) or /48 (IPv6), told apart by a keyed hash
+whose key never leaves the echo, so the address can't be had from it. It's what servers go
+by to tell whether servers reached through the echo are unrelated
+([page 9](09-earned-trust.md)); `null` when the echo can't tell.
 
 **Limits.** A message is at most 8 MiB and 21 bytes. Every message a key sends, looking
 up included, counts towards its day's allowance, in messages and in bytes; what it is sent
@@ -108,11 +115,13 @@ echo said the message was from, and answers, sealed to that server's box key:
 
 **What a server says of itself** through an echo, at `GET /.well-known/humpback`, is its
 network key alone: never a name, an address or another key it has, which would tie it to
-the server known elsewhere.
+the server known elsewhere. `open` is in `supports` while it takes part in humpback.network.
 
 ```json
-{ "humpback": "1.4.0", "key": "<base64>", "key_id": "<its key id>", "supports": ["echo"] }
+{ "humpback": "1.4.0", "key": "<base64>", "key_id": "<its key id>", "supports": ["echo", "open"] }
 ```
+
+Where other servers write it down, it's its echo address ([page 7](07-humpback-network.md#addresses)).
 
 What may be asked is what servers ask each other anyway, within the sizes each page
 gives. Never music and never images: artwork goes as a reference that each server
@@ -123,8 +132,9 @@ fetches itself.
 **Sees**: which keys connect and from which IP address (a VPN's, when the server uses
 one), which keys send to which, how much and when. Not what is said.
 
-**Keeps**: for each key, today's counts; nonces, for ten minutes. Nothing about who sends
-to whom, and no logs.
+**Keeps**: for each key, today's counts; nonces, for ten minutes; the key it makes groups
+with. Nothing about who sends to whom, no addresses, and no logs. To a server that looks
+another up, it gives that server's `group`, never its address.
 
 **Shows**, to anyone:
 

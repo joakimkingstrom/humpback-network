@@ -21,6 +21,7 @@ export interface Peer {
   key: string
   box: string
   boxSignature: string
+  group: string | null // the network it connects from, as a group only (`group`)
 }
 
 export interface Socket {
@@ -127,7 +128,7 @@ export class Hub {
   }
 
   /** Whether a server may connect. Throws `Refused` when it may not. */
-  async admit(signer: Signer, box: string, boxSignature: string, now: number): Promise<Peer> {
+  async admit(signer: Signer, box: string, boxSignature: string, now: number, from: string | null = null): Promise<Peer> {
     if (!(await boxSigned(signer.key, box, boxSignature))) throw new Refused(401, 'Not signed as it should be.')
     const nonce = `n:${signer.nonce}`
     if ((await this.store.get<number>(nonce)) !== undefined) throw new Refused(401, 'Not signed as it should be.')
@@ -142,7 +143,24 @@ export class Hub {
       throw new Refused(503, 'This echo is full.')
     }
     used.connects += 1
-    return { keyId: signer.keyId, key: signer.key, box, boxSignature }
+    return { keyId: signer.keyId, key: signer.key, box, boxSignature, group: await this.group(from) }
+  }
+
+  /** Which network an address connects from, as a group and nothing more: the same for
+   * addresses in one /16 (IPv4) or /48 (IPv6), told apart by a keyed hash whose key never
+   * leaves the echo. Servers use it to tell whether others are unrelated (spec page 9);
+   * nobody can tell the address from it. Null when the address can't be read. */
+  async group(address: string | null): Promise<string | null> {
+    const range = address ? rangeOf(address) : null
+    if (range === null) return null
+    let secret = await this.store.get<string>('group-key')
+    if (secret === undefined) {
+      secret = hex(crypto.getRandomValues(new Uint8Array(32)))
+      await this.store.put('group-key', secret)
+    }
+    const key = await crypto.subtle.importKey('raw', unhex(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+    const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(range)))
+    return hex(mac.slice(0, 8))
   }
 
   /** The first thing a connected server is told: what it may use today. */
@@ -189,6 +207,7 @@ export class Hub {
                   key: found.peer.key,
                   box: found.peer.box,
                   box_signature: found.peer.boxSignature,
+                  group: found.peer.group ?? null,
                 },
               }
             : { away: look },
@@ -253,4 +272,20 @@ export class Hub {
       },
     }
   }
+}
+
+/** The range an address is in: its /16 for IPv4, its /48 for IPv6 (as text). */
+export function rangeOf(address: string): string | null {
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(address)
+  if (v4) {
+    const parts = v4.slice(1).map(Number)
+    return parts.every((n) => n <= 255) ? `${parts[0]}.${parts[1]}.0.0/16` : null
+  }
+  if (!/^[0-9a-f:]+$/i.test(address) || address.split('::').length > 2) return null
+  const [head, tail] = address.toLowerCase().split('::')
+  const front = head ? head.split(':') : []
+  const back = tail === undefined ? [] : tail ? tail.split(':') : []
+  const groups = tail === undefined ? front : [...front, ...Array(8 - front.length - back.length).fill('0'), ...back]
+  if (groups.length !== 8 || groups.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return null
+  return `${groups.slice(0, 3).map((g) => parseInt(g, 16).toString(16)).join(':')}::/48`
 }

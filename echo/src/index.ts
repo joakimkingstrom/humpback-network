@@ -96,6 +96,7 @@ export class Echo extends DurableObject<Env> {
         request.headers.get('humpback-box-key') ?? '',
         request.headers.get('humpback-box-signature') ?? '',
         now,
+        request.headers.get('cf-connecting-ip'),
       )
     } catch (error) {
       // Whatever is wrong with a signature, the answer is the same.

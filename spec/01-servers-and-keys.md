@@ -47,7 +47,7 @@ A person's name is 1 to 255 characters with no whitespace, `@`, `"` or `\`.
 | `key_id` | That key's id. |
 | `previous` | `null`, or `{"key_id": …, "proof": …}` after a key change (see [pairing](04-pairing.md#changing-a-key)). |
 | `supports` | What it can do. A reader must ignore names it doesn't know. `open` means it takes part in [humpback.network](07-humpback-network.md). |
-| `network` | Only while it takes part in humpback.network, and optional then: `{"key": …, "key_id": …}`, the key it takes part with there (its [network key](07-humpback-network.md#the-network-key)). |
+| `network` | Only while it takes part in humpback.network at this address (not through an echo), and optional then: `{"key": …, "key_id": …}`, the key it takes part with there (its [network key](07-humpback-network.md#the-network-key)). |
 
 A reader must check that `key` is 32 bytes and that `key_id` is that key's id, and the same
 of `network` when it's there.

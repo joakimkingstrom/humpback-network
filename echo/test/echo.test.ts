@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { boxSigned, Hub, type Limits, type Peer, Refused, type Socket, type Store, TO } from '../src/hub'
+import { boxSigned, Hub, type Limits, type Peer, rangeOf, Refused, type Socket, type Store, TO } from '../src/hub'
 import { signer } from '../src/signed'
 
 const vectors = JSON.parse(readFileSync(new URL('../../examples/vectors.json', import.meta.url).pathname, 'utf8'))
@@ -84,8 +84,8 @@ function hub(limits = LIMITS) {
   )
 }
 
-async function connect(echo: Hub, who: Who): Promise<Line> {
-  const peer = await echo.admit(await signer(await connecting(who), new Uint8Array(), Math.floor(Date.now() / 1000), TO), BOX, await boxSignature(who), NOW)
+async function connect(echo: Hub, who: Who, from: string | null = null): Promise<Line> {
+  const peer = await echo.admit(await signer(await connecting(who), new Uint8Array(), Math.floor(Date.now() / 1000), TO), BOX, await boxSignature(who), NOW, from)
   const socket = new Line()
   held.set(peer.keyId, { socket, peer })
   return socket
@@ -180,6 +180,24 @@ describe('messages', () => {
     expect(found.found).toMatchObject({ key_id: B.key_id, key: B.key, box: BOX })
     expect(await boxSigned(found.found.key, found.found.box, found.found.box_signature)).toBe(true)
     expect(away).toEqual({ away: 'f'.repeat(32) })
+  })
+
+  it('tells which network a server connects from as a group only', async () => {
+    expect(rangeOf('203.0.113.9')).toBe('203.0.0.0/16')
+    expect(rangeOf('2001:db8:85a3::8a2e:370:7334')).toBe('2001:db8:85a3::/48')
+    expect(rangeOf('2001:db8::1')).toBe('2001:db8:0::/48')
+    expect(rangeOf('::1')).toBe('0:0:0::/48')
+    for (const bad of ['300.1.1.1', 'nonsense', '1::2::3', '']) expect(rangeOf(bad)).toBeNull()
+    const echo = hub()
+    const a = await connect(echo, A, '203.0.113.9')
+    await connect(echo, B, '203.0.7.1')
+    const group = held.get(A.key_id)!.peer.group
+    expect(group).toMatch(/^[0-9a-f]{16}$/)
+    expect(held.get(B.key_id)!.peer.group).toBe(group) // (one /16)
+    expect(group).not.toContain('203')
+    expect(await echo.group('198.51.100.1')).not.toBe(group)
+    await echo.message(held.get(A.key_id)!.peer, JSON.stringify({ look: B.key_id }), a, NOW)
+    expect(a.said()[0].found.group).toBe(group)
   })
 
   it('stops a sender at its day’s allowance, and counts only what it sends', async () => {

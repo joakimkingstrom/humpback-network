@@ -30,6 +30,26 @@ stays signed with the key they're paired by.
 A server that is both paired and met on humpback.network is the one server: the reference
 server takes the one met at the address it's paired at to be it, and counts it once.
 
+## Addresses
+
+A server of humpback.network is reached either at its own address, `https://…`, or through
+an [echo](13-echoes.md), at an **echo address**:
+
+```
+echo://echo.humpback.network/56475aa75463474c0285df5dbf2bcab7
+```
+
+that is, `echo://`, the echo's host (and port, if not the usual one), `/`, and its network
+key id. A request to `<echo address>/federation/…` goes through that echo, sealed to that
+key, as the path `/federation/…` (page 13). A server that can't reach that echo can't reach
+the server; the reference server reaches servers on the echo it uses itself.
+
+Which way it's reached is the server's own choice. Taken through an echo, it ties its
+network key to nothing: it gives its echo address where an address goes, no name, and
+doesn't show the network key or `open` in what it publishes at its own address. It needs no
+address of its own that others can reach, and no port open. The reference server takes part
+through the echo unless its admin chooses otherwise.
+
 ## Meeting
 
 In each [round](08-rounds.md) a server asks two of its neighbours to compare notes:
@@ -40,6 +60,10 @@ addressed to the neighbour's network key id, with the body:
 ```json
 {"name": "Anna's music", "address": "https://music.example.org", "key": "<its network key>"}
 ```
+
+`key` is what counts; `name` and `address` are only what the asking server says of itself.
+Through an echo it leaves `name` out and gives its echo address. Every other request of
+humpback.network carries the same three in its body.
 
 The two need never have met: the request carries the key it is signed with, and a key's
 id is made from the key.
@@ -63,7 +87,8 @@ The answering server must:
 ```
 
 `servers` names up to three of its neighbours, picked at random from those it has itself
-reached, never the asker.
+reached, never the asker; their addresses may be echo addresses. `name` is left out by a
+server reached through an echo.
 
 No nonce needs keeping for this request: the answer holds nothing that isn't for any
 server of the network, and a server is answered once a round.
@@ -75,16 +100,22 @@ server learns of others only from the ones it chose to ask.
 
 A server told of becomes a neighbour only after the asking server has:
 
-1. checked the address is `https`, with a host and no query;
-2. fetched `<address>/.well-known/humpback` itself;
+1. checked the address is `https`, with a host and no query, or an echo address naming
+   the key id it was told;
+2. fetched `<address>/.well-known/humpback` itself (through the echo, for an echo
+   address);
 3. found there, as its network key, the key whose id it was told, and `open` in
    `supports`.
+
+A server reached through an echo has no name to show; the reference server shows the first
+twelve characters of its key id, as [names](12-names.md) do.
 
 It then asks it in later rounds like any other neighbour.
 
 ## Addresses from strangers
 
-An address learnt from another server is untrusted input. A server must fetch it only:
+An address learnt from another server is untrusted input. An echo address is only ever
+asked through the echo it names, never looked up. Any other a server must fetch only:
 
 - over `https`;
 - when every address the host name resolves to is on the public internet (not private,
@@ -127,7 +158,7 @@ gives an address.
 ## Blocking
 
 A server's admin may block another server by its key (by its address too, before it's met:
-the key found there is what's blocked). A blocked server is treated as one stopped for its
+the key found there is what's blocked; an echo address names it). A blocked server is treated as one stopped for its
 answers ([page 9](09-earned-trust.md)): it's no neighbour, it's asked nothing, what it gave
 is taken out, and its requests are answered `403`, `meet` included. Unlike a stop, a block
 can be undone. A block is the admin's own: it isn't passed on.
