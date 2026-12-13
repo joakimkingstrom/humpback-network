@@ -91,7 +91,7 @@ reached, never the asker; their addresses may be echo addresses. `name` is left 
 server reached through an echo.
 
 No nonce needs keeping for this request: the answer holds nothing that isn't for any
-server of the network, and a server is answered once a round.
+server of the network or for the asker itself, and a server is answered once a round.
 
 **The answering server keeps nothing of the asker.** Not its address, not its name. A
 server learns of others only from the ones it chose to ask.
@@ -175,6 +175,22 @@ either half is spent, keeping the rest for its own asking and for servers with s
 
 The answer to a meeting may also carry `doubts`: answers the answering server's own checks
 found wrong ([page 9](09-earned-trust.md)). A server that doesn't know a field ignores it.
+
+It may also carry `you`: how the answering server sees the asker, in one word, from what
+it has itself seen of it ([page 9](09-earned-trust.md)):
+
+| `you` | Meaning |
+|---|---|
+| `new` | None of the asker's answers has been checked there yet, or it isn't known there |
+| `checking` | Some have been checked, not enough for standing |
+| `standing` | It has standing there |
+| `long_standing` | It has had standing there for ninety days or more |
+| `doubted` | An answer of its didn't match the source there in the last fourteen days |
+
+A server stopped there is answered `403` and told nothing more. The word is the answering
+server's own view; there is no rank for all. Counts aren't told: a server that knew how
+many of its answers were found wrong could stay just short of being stopped. The asking
+server may keep the word, to show its admin where it stands.
 
 After a meeting the asking server may ask for signed records: the answering server's own
 (its figures, its library's shape, the gigs its people share) and those it passes on
