@@ -1,4 +1,4 @@
-# 17. Biographies and reviews
+# 17. Biographies, reviews and ratings
 
 What's written about an artist or an album comes from a source that can be asked, such
 as Wikipedia. Asking takes several requests (from the MusicBrainz ID to the page, then
@@ -92,6 +92,46 @@ from then on, and what others listed of that key is let go.
 
 The text is shown where the library has none of its own, with the source named, linked
 to the page, and its licence. A text of the library's own is never replaced.
+
+## How sources rate an album
+
+A source's rating of an album (out of ten, and how many rated it) can be asked again too,
+but it moves as people rate, and servers asked at different times. So ratings are agreed
+**with a margin**, as popularity is ([page 16](16-said.md)), and not checked.
+
+```
+POST /federation/open/ratings
+```
+
+signed like a meeting, with the asker's key in the body (`key`) and a `bucket`: the first
+byte of the SHA-256 of the album's MusicBrainz ID (release group). One follows a meeting;
+what's given counts against the day's budget. A server that gives no texts answers 404:
+ratings go by the same choice.
+
+```json
+{ "items": [["<release group id>", "critiquebrainz", 8.2, 14, "https://critiquebrainz.org/release-group/<id>"], …] }
+```
+
+Each item is the album, the source (`critiquebrainz` or `discogs` so far), the rating
+(above 0, at most 10), the votes, and the source's page for it or null. A page is kept
+only when it is the source's own page for the album
+(`https://critiquebrainz.org/release-group/<id>`, `https://www.discogs.com/master/<n>`),
+so no server can send a listener anywhere else. At most 5,000 a bucket, and only ratings
+the server looked up itself, never one it took from the network.
+
+Taken as texts are: of servers with standing, a bucket of a server once a week at most,
+only albums the asker has, eight servers' word an album and source at most.
+
+**Agreeing**: each network's rating is the middle of what its servers say, and likewise
+its votes. With the middle of those as the reference, the networks within half a point
+of it agree; when they are three or more, the rating used is the middle of theirs, and
+the votes the middle of theirs. The page is used when three of those networks give the
+same one.
+
+**Using it**: an album with no rating of its own from that source gets the agreed one,
+marked as from the network, and the source isn't asked until the rating would be due
+again. A rating the server looks up itself replaces it, and one it had is never
+replaced. When a server is stopped, the ratings that came with its word go.
 
 ## Not yet
 
