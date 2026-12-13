@@ -251,6 +251,35 @@ between paired servers goes further. Asking tells the paired server which record
 asker holds and hasn't analysed: the same price as above, paid to a server its admin
 chose.
 
+### What listeners taught the dials
+
+With a switch of its own for each pairing, given until the admin turns it off and taken
+once the admin turns it on:
+
+```
+GET /federation/dials
+```
+
+The answer is a pack, signed over `humpback-dials:` and the text:
+
+```json
+{ "pack": "<the pack's text>", "signature": "<base64>" }
+```
+
+The text is `{"from": "<its key id>", "made": "<time>", "items": [ … ]}`, its items as
+[above](#what-listeners-taught-the-dials), and as above only what the server's own
+listeners taught. 403 when it gives the asker nothing. The request names nothing, so
+there's no summary.
+
+- **Taking**: once a day at most, read as above. What the server said before is replaced.
+- **Using it**: as above, and before what humpback.network agrees on. Several paired
+  servers: the mean of their directions, at length one.
+- **Taken out** when the admin turns taking off, or the pairing ends: the dials go by
+  what's left at their next update.
+
+Nothing can show a direction wrong (a dial's own answers only say how well it does), so
+nothing is checked.
+
 ## Not yet
 
 - The numbers for every ten seconds of a track (what dials are drawn along a track by).
