@@ -82,6 +82,15 @@ key(vouch["signer_key"]).verify(
 )
 assert pack["hash"] in json.loads(vouch["vouch"])["held"]
 
+# A pack of analysis, made and signed by b for a paired server (spec/15-analysis.md).
+analysis = v["analysis_pack"]
+key(analysis["maker_key"]).verify(
+    base64.b64decode(analysis["signature"]), b"humpback-analysis:" + analysis["pack"].encode()
+)
+made = json.loads(analysis["pack"])
+assert made["from"] == key_id(analysis["maker_key"])
+assert set(made) == {"from", "made", "version", "models", "items"}
+
 # A summary: a Bloom filter over keys.
 summary = v["summary"]
 bits = base64.b64decode(summary["bits"])

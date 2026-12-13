@@ -175,6 +175,82 @@ when they are three or more, their mean is used.
 as a first guess. A dial with answers tries it as one more way, scored by every one of
 them, and goes by it only while nothing taught at home agrees better.
 
+## Between paired servers
+
+*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+
+Paired servers ([page 2](02-pairing.md)) give each other their analysis too, with no
+library shared: by recording, as above, in signed requests
+([page 3](03-signed-requests.md)). Each side has a switch for each pairing. A server gives
+its analysis to a paired server until its admin turns that off, and takes a paired
+server's only once its admin turns that on.
+
+### The summary
+
+```
+GET /federation/analysis/summary[?known=<version>]
+```
+
+What the server has to give: the recordings its own analyser has heard, in a Bloom filter
+over their recording IDs, made as metadata's summary is
+([page 5](05-metadata.md#the-summary)), with the version and models of its analysis:
+
+```json
+{
+  "version": "<64 hex>",
+  "same": false,
+  "count": 98211,
+  "hashes": 7,
+  "bits": "<base64>",
+  "analysis": { "version": 1, "models": { "effnet_track": "<model>", "clap": "<model>" } }
+}
+```
+
+`version` changes when what the server has to give does. Sent back as `known` when nothing
+has, the answer is only `version`, `"same": true` and `analysis`. A server that gives the
+asker nothing (its admin turned that off, or it has analysed nothing of its own) answers
+`"count": 0` and `"analysis": null`.
+
+### The analysis
+
+```
+POST /federation/analysis/recordings
+```
+
+with `want`, up to 100 recording IDs the summary may hold, and `models`, as above. The
+answer is a **pack**, as metadata's are: one text, signed by the server that made it over
+`humpback-analysis:` and the text.
+
+```json
+{ "pack": "<the pack's text>", "signature": "<base64>" }
+```
+
+The text is `{"from": "<its key id>", "made": "<time>", "version": 1, "models": {…},
+"items": [ … ]}`, its items as [above](#asking). A pack is at most 8,000,000 characters.
+A server that gives the asker nothing answers 403.
+
+### Taking
+
+- **When.** Every hour at most. The asker asks for the recordings it holds that nothing
+  has analysed yet, those the summary may hold. What the summary said "maybe" to and the
+  pack didn't have isn't asked for again for a week, unless the summary changes.
+- **Read strictly**, as above, and only when the signature is the paired server's own and
+  `from` is its key id.
+- **Believed at once**, when the pack was made by the version and `effnet_track` model the
+  asker goes by. Its admin chose to trust that server. An asker with no analysis of its
+  own takes the first way of analysing it's given as its own, as above.
+- **Checked** as [above](#until-the-askers-own), once the asker's own analyser hears the
+  track, and counted for or against the pairing. When three or more were mismatches, and
+  more than a tenth of what was checked, everything the server gave is taken out and
+  nothing more is taken from it until the admin turns it on again.
+- **Taken out** whole too when the admin turns taking off, or the pairing ends from
+  either side.
+
+As on humpback.network, a server gives only its own analyser's work, so nothing given
+between paired servers goes further. Asking tells the paired server which recordings the
+asker holds and hasn't analysed: the same price as above, paid to a server its admin
+chose.
+
 ## Not yet
 
 - The numbers for every ten seconds of a track (what dials are drawn along a track by).

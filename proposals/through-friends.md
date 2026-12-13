@@ -204,7 +204,9 @@ and key for the network, and asking through a proxy.
 ## Order of work
 
 1. **Every kind between friends, one step**: signed packs for each kind, and switches for
-   each friend. The analysis first.
+   each friend. The analysis first: written up in
+   [page 15](../spec/15-analysis.md#between-paired-servers), and built on Humpback's
+   `friends` branch (given unless switched off, taken once switched on).
 2. **Gifts on requests**, so servers with no address can give.
 3. **Passing on** for the analysis and the rest, with step counts and waits.
 4. **Bridges**: Humpback's bridge mode and standing invites.
