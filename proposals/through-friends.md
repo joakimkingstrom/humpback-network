@@ -212,7 +212,8 @@ and key for the network, and asking through a proxy.
    where the library has none, rather than waiting for two to agree. Then biographies,
    reviews and ratings ([page 17](../spec/17-texts.md#between-paired-servers)): one
    friend's word too, its texts held up against the source. Then what listeners taught
-   the dials ([page 15](../spec/15-analysis.md#what-listeners-taught-the-dials-1)).
+   the dials ([page 15](../spec/15-analysis.md#what-listeners-taught-the-dials-1)), and
+   gigs ([page 13](../spec/13-gigs.md#between-paired-servers)).
 2. **Gifts on requests**, so servers with no address can give.
 3. **Passing on** for the analysis and the rest, with step counts and waits.
 4. **Bridges**: Humpback's bridge mode and standing invites.

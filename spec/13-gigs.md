@@ -89,6 +89,36 @@ Which gigs are near a person, and by artists they listen to, is worked out on th
 person's own server from the records it holds. Nothing is asked of anybody, so no server
 learns where anyone is or what they listen to.
 
+## Between paired servers
+
+*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+
+Paired servers ([page 2](02-pairing.md)) give each other their records too, in signed
+requests ([page 3](03-signed-requests.md)), whether or not they take part in
+humpback.network. Each side has a switch for each pairing, as for the analysis
+([page 15](15-analysis.md#between-paired-servers)): given until the admin turns it off,
+taken once the admin turns it on.
+
+```
+GET /federation/gigs
+```
+
+The answer is the server's own record, exactly as [above](#a-servers-record), signed over
+`humpback-gigs:`:
+
+```json
+{ "record": "<the record's text>", "signature": "<base64>" }
+```
+
+403 when it gives the asker nothing. The request names nothing.
+
+- **Taking**: every hour at most, read as above, signed with the paired server's own key,
+  and kept when it's newer than the one held.
+- **Shown** as gigs from servers with standing are: from records no older than a week,
+  marked as shared by another server, once where several tell of the same gig.
+- **Let go** when the admin turns taking off, or the pairing ends.
+- Never passed on from there.
+
 ## Each person's choice
 
 In Humpback each person chooses what they share: source by source (gigs they add
