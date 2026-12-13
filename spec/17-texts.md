@@ -16,15 +16,22 @@ A key names an artist or an album by MusicBrainz ID: `artist/<artist id>` or
 
 | Field | |
 |---|---|
-| source | Where the text is from. So far `wikipedia` |
+| source | Where the text is from: `wikipedia`, `lastfm`, `discogs` or `critiquebrainz` |
 | language | `en` so far |
-| revision | The revision of the source's page the text was taken from |
+| revision | The revision of the source's page the text was taken from, as the source gives it; empty where it gives none |
 | hash | SHA-256, in hex, of the page's address, a line feed, and the text, as UTF-8 |
 | length | Characters in the text, 20,000 at most |
 
-For `wikipedia` the text is the article's lead section as plain text (the API's
-`extracts` with `exintro` and `explaintext`), with white space trimmed at the ends, and
-the address is the article's (`https://en.wikipedia.org/wiki/…`).
+What each source's text is, its address, its revision and its licence:
+
+| Source | About | Text | Address | Revision | Licence |
+|---|---|---|---|---|---|
+| `wikipedia` | Artists, albums | The article's lead section as plain text (the API's `extracts` with `exintro` and `explaintext`), white space trimmed at the ends | `https://en.wikipedia.org/wiki/…` | The page's revision number | CC BY-SA 4.0 |
+| `lastfm` | Artists, albums | The biography or album text, up to the link back to Last.fm, as plain text | `https://www.last.fm/music/…/+wiki` | Its `published` date, as given | CC BY-SA |
+| `discogs` | Artists | The profile without its markup | `https://www.discogs.com/artist/<n>` | None | CC0 |
+| `critiquebrainz` | Albums | The most popular English review | `https://critiquebrainz.org/review/<id>` | Its `last_updated`, as given | The review's own (a Creative Commons licence) |
+
+An address of any other form is never taken, so no server can send a listener anywhere.
 
 ## Asking
 
@@ -49,8 +56,11 @@ names no artist or album, so nothing in it says what the asker holds.
 **Texts by key**: `want`, up to 20 pairs of key and source.
 
 ```json
-{ "texts": [["artist/<id>", "wikipedia", "1234567", "https://en.wikipedia.org/wiki/…", "The text…"], …] }
+{ "texts": [["artist/<id>", "wikipedia", "1234567", "https://en.wikipedia.org/wiki/…", "The text…", "CC BY-SA 4.0"], …] }
 ```
+
+The last is the text's licence. Only CritiqueBrainz's is taken from it, and only a
+Creative Commons licence (`CC BY…` with a version); the other sources' are fixed.
 
 This request does name the artists and albums. A server that would rather not say can
 turn taking off and ask the source itself.
@@ -65,14 +75,17 @@ publishing it, and only the source's licence says that's allowed.
 - Only of a server with standing ([page 9](09-earned-trust.md)).
 - One bucket of one server once a week at most, the buckets with most use first.
 - Kept are only listings of keys the asker has a use for: its artists and albums with no
-  text of their own, which it hasn't asked the source about itself. Eight servers'
+  text of their own, from sources it hasn't switched off and hasn't asked about them
+  itself. (A server that can't ask a source, as Last.fm without a key, still takes its
+  texts.) Eight servers'
   listings a key at most. What a server no longer lists in a bucket is let go.
 
 ## Agreeing
 
 A text counts when servers with standing on **three unrelated networks** list the same
 revision with the same hash (networks as on [page 9](09-earned-trust.md)). Where several
-revisions are agreed on, the newest. Where servers with standing list **different hashes
+revisions are agreed on, the newest (by number where the revision is one). A source with
+no revision (Discogs): the text the most networks agree on. Where servers with standing list **different hashes
 for one revision**, somebody is wrong: nothing is agreed for that key, whichever side is
 bigger.
 
@@ -81,11 +94,11 @@ address and text hash to what was agreed and the address is a page of that sourc
 
 ## Checking
 
-A few texts an hour, the asker fetches from the source itself. Where the page is still
-at the revision listed, the text has to be the same to the letter: then it counts as a
+A few texts an hour, the asker fetches from the source itself, of the sources it asks
+itself. Where the page is still at the revision listed, the text has to be the same to the letter: then it counts as a
 checked answer for every server that listed it, and otherwise as a mismatch against each
 ([page 9](09-earned-trust.md): evidence, and the rules for stopping a server). Where the
-page has moved on, nothing is judged. Either way the source's answer is the asker's own
+page has moved on, or the source gives no revision, nothing is judged. Either way the source's answer is the asker's own
 from then on, and what others listed of that key is let go.
 
 ## Using it
@@ -135,6 +148,5 @@ replaced. When a server is stopped, the ratings that came with its word go.
 
 ## Not yet
 
-- Other sources and other languages.
-- Texts from sources that can't be asked (agreement only, never checked).
+- Other languages.
 - Pictures.
