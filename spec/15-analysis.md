@@ -133,8 +133,49 @@ The numbers needn't be the same to the letter: two masters of one recording diff
 little. Once the server has analysed music of its own, one giver is enough again, since
 it can check.
 
+## What listeners taught the dials
+
+Two dials every server has, soft to heavy (`heavy`) and calm to energetic (`energy`), are
+taught by listening rounds: which of two tracks is heavier, or more energetic. The answers
+are about one library's tracks, so they don't travel. What they taught does: the dial's
+**direction** in one model's numbers (CLAP's, `clap` on the models' list), which holds for
+any track analysed by that model.
+
+```
+POST /federation/open/dials
+```
+
+signed like a meeting, with the asker's key in the body (`key`). One follows a meeting;
+what's given counts against the day's budget. A server that gives no analysis answers 404:
+the dials go by the same choice.
+
+```json
+{ "items": [["heavy", "<clap model's name>", 240, 0.83, "<base64>"], …] }
+```
+
+Each item is the dial, the model's name ([Models](#models)), how many answers named a
+track, how often the dial agreed with answers it wasn't taught with (0 to 1), and the
+direction: a unit vector as little-endian float32s, in base64.
+
+A server gives a dial only once 20 answers or more named a track and its direction by
+CLAP's numbers alone agrees with 70% or more of the answers held back from it. It gives
+**only what its own listeners taught**: the dial taught by its own answers alone, never
+one that went by the network.
+
+**Taking**: of servers with standing, once a week each. Kept are only the two dials, in the
+model the asker goes by, with 20 answers or more and an agreement of 0.6 or more; between
+16 and 4,096 numbers, finite, and at length one when kept. What a server said before is
+replaced.
+
+**Agreeing**: each network's direction is the mean of its servers', at length one. The
+networks whose direction has a cosine of 0.5 or more with the mean of all of them agree;
+when they are three or more, their mean is used.
+
+**Using it**: never more than a start. A dial with too few answers of its own goes by it
+as a first guess. A dial with answers tries it as one more way, scored by every one of
+them, and goes by it only while nothing taught at home agrees better.
+
 ## Not yet
 
 - The numbers for every ten seconds of a track (what dials are drawn along a track by).
-- What people taught their dials, and the likeness rounds.
-- Agreement between several givers for servers with no analyser.
+- The likeness rounds.
