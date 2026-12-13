@@ -13,15 +13,32 @@ Two things hold for every server of humpback.network, whatever is added later:
 - **Nothing an unpaired server says is believed.** So far they only learn that each other
   exists.
 
+## The network key
+
+A server may take part with a key of its own for humpback.network, apart from the one its
+paired servers know it by: its **network key**. It shows it as `network` in
+[what it publishes of itself](01-servers-and-keys.md); with no `network` there, its `key`
+is its network key. Through an [echo](13-echoes.md) the network key is the only key a
+server shows.
+
+Everything on humpback.network goes by the network key: requests are signed with it and
+addressed to it, servers are told of and blocked by its id, and the records a server gives
+([census](10-census.md), [map](11-map.md), [gigs](06-metadata/4-gigs.md)) are signed with
+it and name it as `from`. Below, "its key" means that key. What paired servers exchange
+stays signed with the key they're paired by.
+
+A server that is both paired and met on humpback.network is the one server: the reference
+server takes the one met at the address it's paired at to be it, and counts it once.
+
 ## Meeting
 
 In each [round](08-rounds.md) a server asks two of its neighbours to compare notes:
 
-`POST /federation/open/meet`, [signed](02-signed-requests.md) with its own key, addressed
-to the neighbour's key id, with the body:
+`POST /federation/open/meet`, [signed](02-signed-requests.md) with its network key,
+addressed to the neighbour's network key id, with the body:
 
 ```json
-{"name": "Anna's music", "address": "https://music.example.org", "key": "<its public key>"}
+{"name": "Anna's music", "address": "https://music.example.org", "key": "<its network key>"}
 ```
 
 The two need never have met: the request carries the key it is signed with, and a key's
@@ -60,7 +77,8 @@ A server told of becomes a neighbour only after the asking server has:
 
 1. checked the address is `https`, with a host and no query;
 2. fetched `<address>/.well-known/humpback` itself;
-3. found there the key whose id it was told, and `open` in `supports`.
+3. found there, as its network key, the key whose id it was told, and `open` in
+   `supports`.
 
 It then asks it in later rounds like any other neighbour.
 

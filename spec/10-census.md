@@ -111,7 +111,7 @@ request names nothing.
 - **Adding up**: a paired server's record is counted beside this server's own and those
   of servers with standing, as soon as it's taken: the admin chose to take it. Records
   older than thirty days aren't counted. A server that is both paired and met on
-  humpback.network counts once.
+  humpback.network counts once ([the network key](07-humpback-network.md#the-network-key)).
 - **Let go** when the admin turns taking off, or the pairing ends.
 - Never passed on from there.
 
