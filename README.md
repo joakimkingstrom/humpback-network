@@ -56,9 +56,9 @@ servers that haven't been paired. Each page says what is in use and what is only
 | [7. Shared libraries](spec/07-shared-libraries.md) | Playing from a friend's library | In use; page still to be written |
 | [8. humpback.network](spec/08-humpback-network.md) | Servers finding each other without being paired | In use for finding each other |
 | [9. Earned trust](spec/09-earned-trust.md) | Answers by the bucket, checks, standing, stopping a server | In use |
-| [10. The network's figures](spec/10-census.md) | Each server's signed record of itself, and counting different tracks without lists | In use, as each server's own view |
+| [10. The network's figures](spec/10-census.md) | Each server's signed record of itself, and counting different tracks without lists, also between paired servers | In use, as each server's own view; between paired servers built, not yet tried |
 | [11. Names](spec/11-names.md) | A name under `humpback.network` for a server that asks, and its own https certificate | Written, not yet running |
-| [12. The network's map](spec/12-map.md) | A shared map of sound, each server's signed record of its library's shape, and gaps | In use, as each server's own view |
+| [12. The network's map](spec/12-map.md) | A shared map of sound, each server's signed record of its library's shape, and gaps, also between paired servers | In use, as each server's own view; between paired servers built, not yet tried |
 | [13. Gigs](spec/13-gigs.md) | Gigs people chose to share, in each server's signed record, also between paired servers | In use; between paired servers built, not yet tried |
 | [14. Records passed on](spec/14-records.md) | How the figures, the map and gigs travel: each server passes on the signed records it holds | In use |
 | [15. The sound analysis](spec/15-analysis.md) | Servers giving each other what they worked out about a recording's sound, by named models, checked at home, on humpback.network and between paired servers; what listeners taught the dials, as a direction, on both too | Built, not yet tried between real servers |

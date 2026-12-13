@@ -75,6 +75,49 @@ The figures are *as seen from one server*: two servers may show somewhat differe
 totals, and one that has just joined sees itself and how many records are waiting. A
 server showing them should say so.
 
+## Between paired servers
+
+*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+
+Paired servers ([page 2](02-pairing.md)) give each other their records too, in signed
+requests ([page 3](03-signed-requests.md)), whether or not they take part in
+humpback.network. Each side has a switch for each pairing, as for the analysis
+([page 15](15-analysis.md#between-paired-servers)): given until the admin turns it off,
+taken once the admin turns it on. The same request gives the record of the library's
+shape ([page 12](12-map.md#between-paired-servers)).
+
+```
+GET /federation/figures
+```
+
+The answer holds the server's own records, exactly as made for humpback.network
+([above](#a-record-each), and [page 12](12-map.md#a-servers-record)), each with its
+signature:
+
+```json
+{
+  "census": { "record": "<the record's text>", "signature": "<base64>" },
+  "map": { "record": "<the record's text>", "signature": "<base64>" }
+}
+```
+
+Either is `null` when the server has none, or when its admin lets none go out: not
+counted, or not giving the library's shape. 403 when it gives the asker nothing. The
+request names nothing.
+
+- **Taking**: every hour at most. Each record is read as above, signed with the paired
+  server's own key and named `from` it, and kept when it's newer than the one held. One
+  the server no longer gives goes.
+- **Adding up**: a paired server's record is counted beside this server's own and those
+  of servers with standing, as soon as it's taken: the admin chose to take it. Records
+  older than thirty days aren't counted. A server that is both paired and met on
+  humpback.network counts once.
+- **Let go** when the admin turns taking off, or the pairing ends.
+- Never passed on from there.
+
+A server off humpback.network shows its own figures and its paired servers': the same
+figures, as seen from fewer servers.
+
 ## Still to come
 
 - Passing records on, so every server ends up with every other's. A record is signed, so

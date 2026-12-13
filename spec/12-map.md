@@ -96,6 +96,21 @@ A cell is a gap for a library when the world's share of it is at least twice the
 and at least half of what an even spread would give a cell. Which gaps a library has is
 worked out on its own server and is nobody else's business: nothing of it is sent.
 
+## Between paired servers
+
+*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+
+A paired server's record of its library's shape comes in the same request as its census
+record ([page 10](10-census.md#between-paired-servers)), with the same switches. It's read
+and refused as [above](#a-servers-record), kept when it's newer than the one held, let go
+when the admin turns taking off or the pairing ends, and never passed on from there.
+
+Once taken, it is one of the records the world's share of a cell is the middle value of,
+beside those of servers with standing: the admin chose to take it. A server that is both
+paired and met on humpback.network counts once. Fewer than three records still make no
+world, so a server off humpback.network shows gaps once three paired servers have given
+their shapes.
+
 ## What a record tells
 
 What kinds of music a library has much of, to about a thousandth of the map. Not which
