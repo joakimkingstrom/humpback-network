@@ -17,6 +17,14 @@ each other's libraries. Servers that haven't been paired can find each other on
 humpback.network. There is no central service: no directory, no accounts anywhere but on
 your own server, nothing the network stops working without.
 
+**The aim.** Add your music to an app that speaks the network, and leave the fiddly part
+to it. As long as your files or folders say which recordings they are (their MusicBrainz
+IDs), the rest fills itself in: tags, album covers, artists' pictures and logos, and
+everything else that's known about the music, from sources like MusicBrainz and from what
+other servers have already found. None of it is destructive. Every change is kept as a
+version, so you can always see where something came from and go back to what was there,
+and whatever you chose yourself comes first.
+
 **What it's for.**
 
 - **Going easy on the sources.** Sources like MusicBrainz and fanart.tv are kept going by
