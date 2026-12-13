@@ -169,6 +169,9 @@ What a server does with the network, asking and answering, may be held to a budg
 The reference server counts megabytes, given and taken together (1,000 a day unless its
 admin changes it), and requests, asked and answered together (50,000). With either spent
 it asks nobody until the next day (UTC) and answers `429` with `Retry-After` until then.
+So that strangers can't spend it all, servers without standing ([page 9](09-earned-trust.md))
+may spend only part of it: the reference server answers them `429` once three quarters of
+either half is spent, keeping the rest for its own asking and for servers with standing.
 
 The answer to a meeting may also carry `doubts`: answers the answering server's own checks
 found wrong ([page 9](09-earned-trust.md)). A server that doesn't know a field ignores it.
