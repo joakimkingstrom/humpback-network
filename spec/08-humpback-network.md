@@ -89,8 +89,37 @@ first 32 bits of its key id modulo 300 as the second within each five minutes.
 
 ## Getting in
 
-A server needs one address to start from: one its admin gives it, or a paired server that
-takes part. A published list to start from is planned.
+A server needs one address to start from: one its admin gives it, a paired server that
+takes part, or a **starting list**. A starting list is a file anyone may publish, at an
+https address, listing servers that take part:
+
+```json
+{"servers": [{"address": "https://music.example.org", "key_id": "56475aa75463…"}]}
+```
+
+`key_id` may be left out; when it's there, a server found at the address with another key
+is not taken up. A reader ignores fields it doesn't know, entries whose address it wouldn't
+fetch ([Addresses from strangers](#addresses-from-strangers)), and anything past the first
+200 servers or 200 kB. It reads the list at most once a day, and only while it has room for
+neighbours and nobody else to ask; a server from the list is then taken up like any other
+(found at its address, with its key, saying it takes part). Which list a server reads is its
+admin's choice. Who publishes one is open; the reference server reads none until its admin
+gives an address.
+
+## Blocking
+
+A server's admin may block another server by its key (by its address too, before it's met:
+the key found there is what's blocked). A blocked server is treated as one stopped for its
+answers ([page 9](09-earned-trust.md)): it's no neighbour, it's asked nothing, what it gave
+is taken out, and its requests are answered `403`, `meet` included. Unlike a stop, a block
+can be undone. A block is the admin's own: it isn't passed on.
+
+## The day's budget
+
+What a server does with the network, asking and answering, may be held to a budget a day.
+The reference server counts megabytes, given and taken together (1,000 a day unless its
+admin changes it), and requests, asked and answered together (50,000). With either spent
+it asks nobody until the next day (UTC) and answers `429` with `Retry-After` until then.
 
 The answer to a meeting may also carry `doubts`: answers the answering server's own checks
 found wrong ([page 9](09-earned-trust.md)). A server that doesn't know a field ignores it.
