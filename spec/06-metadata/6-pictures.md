@@ -104,14 +104,14 @@ admin decides what the counts are for:
 - **Most popular**: the most chosen picture, shown as most chose to show it. With none
   chosen anywhere, a wide picture or logo is the source's own first; a round picture is
   made only from what servers chose.
-- **Random popular**: one of the five most popular, picked at random.
-- **Shuffle**: any of the source's pictures for the artist, picked at random.
+- **Random popular**: one of the five most popular, picked at random and kept until a
+  person there has it picked again (for the artist, or for every artist).
+- **Shuffle**: any of the pictures, picked at random again as often as the admin sets.
 
-The reference server picks a wide picture and a logo again at every look. A round
-picture, shown in every list, can't change at every look: under random popular and
-shuffle alike it is one of the five most popular, picked again a month on. A round
-picture is made only for an artist with no picture of its own, in its files or anywhere
-else.
+The reference server's shuffle picks a wide picture and a logo from all the source's
+pictures for the artist, each visit or hourly, daily, weekly or monthly, and a round
+picture from every recipe counted, at most hourly. A round picture is made only for an
+artist with no picture of its own, in its files or anywhere else.
 
 ## Between paired servers
 
