@@ -11,7 +11,7 @@ four, then eight, among servers that trust its maker.
 
 ## The exchange
 
-After a meeting ([page 8](08-open-network.md)), the asking server may ask the same
+After a meeting ([page 8](08-humpback-network.md)), the asking server may ask the same
 server for records:
 
 ```
@@ -72,7 +72,7 @@ when there's no place this round or the day's budget is spent.
 ## What a server takes
 
 - Only records of servers it **knows**: ones it has found at their address, with their
-  key ([page 8](08-open-network.md)). The record is checked against that key, so the
+  key ([page 8](08-humpback-network.md)). The record is checked against that key, so the
   server passing it on can't change it and can't make one up.
 - A record made later than the one it holds. One that came by way of others need not be
   fetched for every small step: Humpback asks for a passed-on census record only when

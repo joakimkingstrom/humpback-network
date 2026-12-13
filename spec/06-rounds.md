@@ -1,7 +1,7 @@
 # 6. Rounds
 
 *The rules are settled and tested in simulation. They are in use for one thing so far:
-servers of [humpback.network](08-open-network.md) finding each other. Packs don't travel
+servers of [humpback.network](08-humpback-network.md) finding each other. Packs don't travel
 in rounds yet.*
 
 Between a handful of paired servers, each simply asks the others. A network of hundreds or

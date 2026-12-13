@@ -3,7 +3,7 @@
 *In use. Proving from two signed packs alone that a server told two servers different
 things is still to come.*
 
-A server of [humpback.network](08-open-network.md) is believed about nothing. This page is
+A server of [humpback.network](08-humpback-network.md) is believed about nothing. This page is
 how one comes to have **standing**: by giving answers that keep turning out to be what the
 source says, over weeks. Standing is each server's own judgement of another, made from its
 own checks. It is never passed on and never taken on anyone's word.
@@ -28,7 +28,7 @@ asking server has. (Summaries of what a server holds go to paired servers only.)
 POST /federation/open/claims
 ```
 
-Signed like a meeting ([page 8](08-open-network.md)): with the asking server's key, which
+Signed like a meeting ([page 8](08-humpback-network.md)): with the asking server's key, which
 it sends in the body, and no nonce.
 
 ```json
@@ -192,7 +192,7 @@ whatever the rule.
 ## Doubts
 
 A server whose own check found another server's answer wrong tells the servers it meets.
-The answer to a meeting ([page 8](08-open-network.md)) may carry:
+The answer to a meeting ([page 8](08-humpback-network.md)) may carry:
 
 ```json
 "doubts": [
