@@ -146,6 +146,73 @@ marked as from the network, and the source isn't asked until the rating would be
 again. A rating the server looks up itself replaces it, and one it had is never
 replaced. When a server is stopped, the ratings that came with its word go.
 
+## Between paired servers
+
+*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+
+Paired servers ([page 2](02-pairing.md)) give each other texts and ratings too, in signed
+requests ([page 3](03-signed-requests.md)). Between them it isn't agreement but one
+server's word, taken because an admin chose to. Each side has a switch for each pairing,
+as for the analysis ([page 15](15-analysis.md#between-paired-servers)): given until the
+admin turns it off, taken once the admin turns it on. Texts are still held up against
+the source.
+
+```
+GET /federation/texts/summary[?known=<version>]
+```
+
+A summary of the keys the server has something of its own for, made as metadata's is
+([page 5](05-metadata.md#the-summary)) and answered as on
+[page 16](16-said.md#between-paired-servers). A key is the source, a colon, and what it's
+about: `wikipedia:artist/<id>` or `critiquebrainz:album/<id>` for a text,
+`discogs:rating/<release group id>` for a rating. A server that gives the asker nothing
+answers with `"count": 0`.
+
+```
+POST /federation/texts
+```
+
+with `{"keys": [up to 50 keys]}`. The answer is a pack, signed over `humpback-texts:` and
+the text:
+
+```json
+{ "pack": "<the pack's text>", "signature": "<base64>" }
+```
+
+The text is `{"from": "<its key id>", "made": "<time>", "items": [ … ]}`, each item a key
+and what the server has for it:
+
+```json
+["wikipedia:artist/<id>", { "revision": "1234567", "page": "https://en.wikipedia.org/wiki/…",
+  "text": "The text…", "licence": "CC BY-SA 4.0", "language": "en" }]
+["discogs:rating/<id>", { "rating": 8.6, "votes": 412, "page": "https://www.discogs.com/master/<n>" }]
+```
+
+Only what it fetched or looked up itself, never what it took from humpback.network or
+another paired server. 403 when it gives the asker nothing.
+
+- **Taking**: every hour at most, the keys the asker has a use for that the summary may
+  hold: texts as [above](#taking), and ratings of its albums from sources it hasn't
+  switched off, where it found none itself. Not what a paired server gave already. A
+  bucket's leftovers aren't asked for again for a week, unless the summary changes.
+- **Read strictly**, as above: a text's page has to be the source's and its licence one
+  it can be shown under; a rating above 0 and at most 10, with at least one vote, and its
+  page kept only when it's the source's page for the album.
+- **Using it**: as [above](#using-it), before what humpback.network agrees on, which
+  doesn't replace it. It's marked as from that server, so it's never given on as the
+  asker's own, and the source is asked when it would be due, as for texts from the
+  network.
+- **Checking**: a few texts an hour are fetched from the source, as [above](#checking).
+  Where the page is still at the revision given, the text has to be the same to the
+  letter, and counts for or against the pairing. When three or more were mismatches, and
+  more than a tenth of what was checked, everything the server gave is taken out and
+  nothing more is taken from it until the admin turns it on again. Ratings aren't judged:
+  the source's own replaces them once it's asked.
+- **Taken out** when the admin turns taking off, or the pairing ends from either side.
+
+Asking names the artists and albums the asker has no text or rating for: the same price
+as above, paid to a server its admin chose.
+
 ## Not yet
 
 - Other languages.
