@@ -1,4 +1,4 @@
-# 2. Pairing
+# 4. Pairing
 
 *In use.*
 
@@ -26,7 +26,7 @@ The other server's admin pastes the link in. That server then:
 
 1. Fetches `<address>/.well-known/humpback` and reads the key.
 2. **Stops unless that key's id is the one in the link.**
-3. Posts to `<address>/federation/pair`, [signed](03-signed-requests.md) with its own key
+3. Posts to `<address>/federation/pair`, [signed](02-signed-requests.md) with its own key
    and addressed to the inviter's key id:
 
    ```json

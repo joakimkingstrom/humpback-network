@@ -1,13 +1,14 @@
 // The site's pages, made from the specification as it is written in this repository:
-// ../spec/NN-name.md becomes /spec/NN-name/, and ../README.md's sections become the home
+// ../spec/NN-name.md becomes /spec/NN-name/, a sub-page ../spec/NN-name/N-name.md becomes
+// /spec/NN-name/N-name/, and ../README.md's sections become the home
 // page and "About this specification". Nothing is written twice: the pages in
 // src/content/docs/ are made here on every build and never edited.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { root, specPages } from './spec.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
-const root = path.resolve(here, '../..')
 const out = path.resolve(here, '../src/content/docs')
 const REPO = 'https://github.com/joakimkingstrom/humpback-network'
 
@@ -17,7 +18,7 @@ function links(text, from) {
     if (/^(https?:|#|\/)/.test(target)) return whole
     const [file, anchor] = target.split('#')
     const full = path.posix.normalize(path.posix.join(from, file))
-    const page = /^spec\/(\d\d-[a-z-]+)\.md$/.exec(full)
+    const page = /^spec\/(\d\d-[a-z-]+(?:\/\d+-[a-z-]+)?)\.md$/.exec(full)
     if (page) return `](/spec/${page[1]}/${anchor ? `#${anchor}` : ''})`
     const kind = full.endsWith('/') || !path.posix.extname(full) ? 'tree' : 'blob'
     return `](${REPO}/${kind}/main/${full.replace(/\/$/, '')}${anchor ? `#${anchor}` : ''})`
@@ -35,24 +36,16 @@ function write(file, front, body) {
 fs.rmSync(out, { recursive: true, force: true })
 
 // The specification's pages.
-const pages = fs
-  .readdirSync(path.join(root, 'spec'))
-  .filter((name) => /^\d\d-[a-z-]+\.md$/.test(name))
-  .sort()
-for (const name of pages) {
-  const text = fs.readFileSync(path.join(root, 'spec', name), 'utf8')
-  const heading = /^# (\d+)\. (.+)$/m.exec(text)
-  if (!heading) throw new Error(`${name} has no "# N. Title" heading`)
-  const state = /^\*([^*]+)\*$/m.exec(text.replace(/\n(?!\n)/g, ' ').replace(/\n /g, '\n'))
-  const body = text.replace(heading[0], '')
+const pages = specPages().flatMap((top) => [top, ...top.under])
+for (const page of pages) {
+  const state = /^\*([^*]+)\*$/m.exec(page.text.replace(/\n(?!\n)/g, ' ').replace(/\n /g, '\n'))
   write(
-    `spec/${name}`,
+    `spec/${page.file}`,
     {
-      title: quoted(`${heading[1]}. ${heading[2]}`),
-      ...(state ? { description: quoted(`${heading[2]}: ${state[1].trim().replace(/\.$/, '')}`) } : {}),
-      sidebar: `{ order: ${Number(heading[1])} }`,
+      title: quoted(`${page.number}. ${page.title}`),
+      ...(state ? { description: quoted(`${page.title}: ${state[1].trim().replace(/\.$/, '')}`) } : {}),
     },
-    links(body, 'spec'),
+    links(page.text.replace(page.heading, ''), path.posix.dirname(`spec/${page.file}`)),
   )
 }
 
@@ -70,10 +63,10 @@ write(
   'index.mdx',
   {
     title: 'The Humpback network',
-    description: quoted('How Humpback music servers talk to each other, written down so that other software can take part.'),
+    description: quoted('How the servers of the Humpback network talk to each other, written down so that any software can take part.'),
     template: 'splash',
     hero: `
-  tagline: How Humpback music servers talk to each other, written down so that other software can take part.
+  tagline: How the servers of the Humpback network talk to each other, written down so that any software can take part.
   image:
     dark: ../../assets/humpback-network-lockup-dark.svg
     light: ../../assets/humpback-network-lockup-light.svg

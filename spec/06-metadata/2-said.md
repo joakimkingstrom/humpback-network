@@ -1,4 +1,4 @@
-# 16. Similar artists, styles and moods
+# 6.2. Similar artists, styles and moods
 
 Some of what's known about music has no source that can be asked again: which artists
 are like an artist, and the styles and moods of an artist or an album. A server has them
@@ -31,7 +31,7 @@ POST /federation/open/said
 
 signed like a meeting, with the asker's key in the body (`key`) and a `bucket` (0 to
 255): the first byte of the SHA-256 of the key's text. One of these follows a meeting
-without taking another place in the round ([limits](04-limits.md)); what's given counts
+without taking another place in the round ([limits](../03-limits.md)); what's given counts
 against the day's budget. A server that says nothing answers 404.
 
 ```json
@@ -46,7 +46,7 @@ other servers' agreement is never said on, so an agreement can't feed itself.
 
 ## Taking
 
-- Only of a server with standing ([page 9](09-earned-trust.md)).
+- Only of a server with standing ([page 9](../09-earned-trust.md)).
 - One bucket of one server once a week at most, the buckets with most use first.
 - Kept are only keys the asker has a use for: its artists and albums that have none of
   that kind of their own. Eight servers' word a key at most.
@@ -55,7 +55,7 @@ other servers' agreement is never said on, so an agreement can't feed itself.
 ## Agreeing
 
 A name counts for a key when servers with standing on **three unrelated networks** say
-it (networks as on [page 9](09-earned-trust.md)). Each name is counted by itself: three
+it (networks as on [page 9](../09-earned-trust.md)). Each name is counted by itself: three
 servers that share two of their five similar artists agree on those two. The agreed
 names are ordered by how many networks say them, then by where they stand in the lists.
 A name is spelt the way most of those servers spell it.
@@ -95,13 +95,13 @@ counted, and can't move the result.
 
 ## Between paired servers
 
-*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+*Written; not yet in use between servers.*
 
-Paired servers ([page 2](02-pairing.md)) give each other the same: similar artists,
-styles, moods and popularity, in signed requests ([page 3](03-signed-requests.md)).
+Paired servers ([page 4](../04-pairing.md)) give each other the same: similar artists,
+styles, moods and popularity, in signed requests ([page 2](../02-signed-requests.md)).
 Between them it isn't agreement but one server's word, taken because an admin chose to.
 Each side has a switch for each pairing, as for the analysis
-([page 15](15-analysis.md#between-paired-servers)): given until the admin turns it off,
+([page 6.1](1-analysis.md#between-paired-servers)): given until the admin turns it off,
 taken once the admin turns it on.
 
 ```
@@ -109,7 +109,7 @@ GET /federation/said/summary[?known=<version>]
 ```
 
 A summary of the keys the server has its own word for, made as metadata's is
-([page 5](05-metadata.md#the-summary)). Keys are as above, and `popularity/<recording id>`
+([page 6](../06-metadata.md#the-summary)). Keys are as above, and `popularity/<recording id>`
 for a recording's number:
 
 ```json

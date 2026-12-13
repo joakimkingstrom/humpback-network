@@ -1,11 +1,11 @@
-# 15. The sound analysis
+# 6.1. The sound analysis
 
 Analysing a library takes days: every track is decoded and run through models that turn
 its sound into numbers. A server that has done it can give what it worked out to servers
 that hold the same recordings, so they have "sounds like", radios and levelling long
 before their own analyser gets there, or with no analyser at all.
 
-Unlike an answer from a source ([page 9](09-earned-trust.md)), an analysis can be checked
+Unlike an answer from a source ([page 9](../09-earned-trust.md)), an analysis can be checked
 at home: a server with an analyser hears the track itself sooner or later, and compares.
 
 ## Models
@@ -16,7 +16,7 @@ the **kind** it is and the **model** that made it:
 | Kind | What it's for | Shape |
 |---|---|---|
 | `effnet_track` | What sounds alike | One row a track |
-| `clap` | Dials, and the map ([page 12](12-map.md)) | One row a track |
+| `clap` | Dials, and the map ([page 11](../11-map.md)) | One row a track |
 
 A model's name is the analyser's own name for it (for example
 `discogs_track_embeddings-effnet-bs64-1`). Besides the models, an analysis has a
@@ -27,7 +27,7 @@ them for each kind, and that is the one it gives.
 ## What's on offer
 
 A server that gives its analysis says so in its record of itself
-([page 10](10-census.md)), in one more field:
+([page 10](../10-census.md)), in one more field:
 
 ```json
 "analysis": {
@@ -38,7 +38,7 @@ A server that gives its analysis says so in its record of itself
 ```
 
 `tracks` is how many recordings it has analysed and can give. The field is left out by a
-server that gives none. Since records are passed on ([page 14](14-records.md)), a server
+server that gives none. Since records are passed on ([page 6.5](5-records.md)), a server
 learns which ways of analysing exist on the network, and how much there is of each,
 without asking anyone. Like everything in that record it is the server's word about
 itself, counted once the server has standing.
@@ -50,7 +50,7 @@ POST /federation/open/analysis
 ```
 
 signed like a meeting, with the asker's key in the body (`key`). Three of these follow a
-meeting without taking another place in the round ([limits](04-limits.md)). What's given
+meeting without taking another place in the round ([limits](../03-limits.md)). What's given
 counts against the day's budget. A server that gives no analysis answers 404.
 
 Recordings are named by their **MusicBrainz recording ID**, and sorted into 256 buckets
@@ -118,7 +118,7 @@ What's given stands in until the asker's own analyser has heard the track. Then:
    the track than the given numbers are, the answer was **right**, and counts for the
    giver as a checked answer does. If half or more are, the numbers were some other
    music's: a **mismatch**, counted against the giver like a wrong answer from a source,
-   with the same rules for stopping a server ([page 9](09-earned-trust.md)). In between,
+   with the same rules for stopping a server ([page 9](../09-earned-trust.md)). In between,
    nothing is said either way.
 
 A server that is stopped has everything it gave taken out; those tracks wait for the
@@ -127,7 +127,7 @@ asker's own analyser, or for another server.
 A server that has analysed nothing of its own can't check, so one giver isn't enough for
 it. It holds what each server gives apart, each under the giver's own key, and goes by
 nothing of it until servers with standing on three unrelated networks
-([page 9](09-earned-trust.md)) gave numbers alike for the track: a cosine of 0.9 or more
+([page 9](../09-earned-trust.md)) gave numbers alike for the track: a cosine of 0.9 or more
 between their numbers of the same model. It then uses the numbers most like the others'.
 The numbers needn't be the same to the letter: two masters of one recording differ a
 little. Once the server has analysed music of its own, one giver is enough again, since
@@ -177,11 +177,11 @@ them, and goes by it only while nothing taught at home agrees better.
 
 ## Between paired servers
 
-*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+*Written; not yet in use between servers.*
 
-Paired servers ([page 2](02-pairing.md)) give each other their analysis too, with no
+Paired servers ([page 4](../04-pairing.md)) give each other their analysis too, with no
 library shared: by recording, as above, in signed requests
-([page 3](03-signed-requests.md)). Each side has a switch for each pairing. A server gives
+([page 2](../02-signed-requests.md)). Each side has a switch for each pairing. A server gives
 its analysis to a paired server until its admin turns that off, and takes a paired
 server's only once its admin turns that on.
 
@@ -193,7 +193,7 @@ GET /federation/analysis/summary[?known=<version>]
 
 What the server has to give: the recordings its own analyser has heard, in a Bloom filter
 over their recording IDs, made as metadata's summary is
-([page 5](05-metadata.md#the-summary)), with the version and models of its analysis:
+([page 6](../06-metadata.md#the-summary)), with the version and models of its analysis:
 
 ```json
 {

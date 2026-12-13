@@ -8,7 +8,7 @@ between them, counted with no centre.
 
 ## A record each
 
-A server of [humpback.network](08-humpback-network.md) that is willing to be counted makes a
+A server of [humpback.network](07-humpback-network.md) that is willing to be counted makes a
 record of itself about once an hour:
 
 ```json
@@ -28,9 +28,9 @@ record of itself about once an hour:
 | `version` | What the server runs, as it says: free text, 40 characters at most |
 | `counts` | Its library's tracks, albums and artists, and `answers`: what it has looked up at sources itself |
 | `sketches` | One for each of tracks, albums and artists (below) |
-| `analysis` | Left out, or what sound analysis the server has to give: its version, its models and how many recordings ([page 15](15-analysis.md)) |
+| `analysis` | Left out, or what sound analysis the server has to give: its version, its models and how many recordings ([page 6.1](06-metadata/1-analysis.md)) |
 
-The record is JSON text, signed like a pack ([page 5](05-metadata.md)) but over
+The record is JSON text, signed like a pack ([page 6](06-metadata.md)) but over
 `humpback-census:` followed by the text. It carries counts and sketches only: no name, no
 address, nothing of what the library holds.
 
@@ -57,7 +57,7 @@ A register above 55 can't come from a hash: a record with one is refused.
 ## Giving and taking
 
 A server gives its record to servers that meet it, and they pass it on as it was signed
-([page 14](14-records.md)), as kind `census`.
+([page 6.5](06-metadata/5-records.md)), as kind `census`.
 
 A server keeps a record when the signature is by the server named in `from`, whose key
 it knows, and it reads as a record. It keeps one record a server, the newest.
@@ -77,21 +77,21 @@ server showing them should say so.
 
 ## Between paired servers
 
-*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+*Written; not yet in use between servers.*
 
-Paired servers ([page 2](02-pairing.md)) give each other their records too, in signed
-requests ([page 3](03-signed-requests.md)), whether or not they take part in
+Paired servers ([page 4](04-pairing.md)) give each other their records too, in signed
+requests ([page 2](02-signed-requests.md)), whether or not they take part in
 humpback.network. Each side has a switch for each pairing, as for the analysis
-([page 15](15-analysis.md#between-paired-servers)): given until the admin turns it off,
+([page 6.1](06-metadata/1-analysis.md#between-paired-servers)): given until the admin turns it off,
 taken once the admin turns it on. The same request gives the record of the library's
-shape ([page 12](12-map.md#between-paired-servers)).
+shape ([page 11](11-map.md#between-paired-servers)).
 
 ```
 GET /federation/figures
 ```
 
 The answer holds the server's own records, exactly as made for humpback.network
-([above](#a-record-each), and [page 12](12-map.md#a-servers-record)), each with its
+([above](#a-record-each), and [page 11](11-map.md#a-servers-record)), each with its
 signature:
 
 ```json

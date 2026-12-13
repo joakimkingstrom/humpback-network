@@ -1,5 +1,5 @@
 // The echo's work, apart from Cloudflare: letting a server in, passing messages between
-// servers, counting what each sends, and what it shows of itself (spec page 18).
+// servers, counting what each sends, and what it shows of itself (spec page 13).
 //
 // It never reads what it passes on, and keeps nothing about who sends to whom: only each
 // key's counts for today, and nonces for ten minutes.
@@ -244,7 +244,7 @@ export class Hub {
     return {
       service: 'humpback echo',
       build: this.limits.build,
-      about: 'humpback.network, page 18 of the specification: Echoes',
+      about: 'humpback.network, page 13 of the specification: Echoes',
       connected: this.sockets.count(),
       today: {
         keys: all.length,

@@ -1,6 +1,6 @@
-# 7. Shared libraries
+# 5. Shared libraries
 
-*In use between Humpback servers. This page is still to be written; what follows is an
+*In use between paired servers. This page is still to be written; what follows is an
 outline.*
 
 A library is shared with named people at a paired server, never with a server as a whole,
@@ -12,7 +12,7 @@ library holds, so its people can browse and search it as their own. A track is p
 straight from the giving server, with a short-lived link the receiving server asked for on
 the listener's behalf. Nothing passes through the receiving server.
 
-The requests, all [signed](03-signed-requests.md) and on a person's behalf:
+The requests, all [signed](02-signed-requests.md) and on a person's behalf:
 
 | Request | What |
 |---|---|

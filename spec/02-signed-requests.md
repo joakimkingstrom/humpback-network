@@ -1,4 +1,4 @@
-# 3. Signed requests
+# 2. Signed requests
 
 *In use.*
 
@@ -78,9 +78,9 @@ The receiver must refuse a request unless all of these hold:
 Whatever is wrong, the answer is the same `401`, so nothing is given away about which
 servers are paired.
 
-Pairing itself is the one exception to step 6: see [pairing](02-pairing.md).
+Pairing itself is the one exception to step 6: see [pairing](04-pairing.md).
 
 ## Answers
 
 Answers are not signed. What must be believed beyond the connection is signed in the body
-(see [metadata](05-metadata.md)).
+(see [metadata](06-metadata.md)).

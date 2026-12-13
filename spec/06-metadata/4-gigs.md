@@ -1,4 +1,4 @@
-# 13. Gigs
+# 6.4. Gigs
 
 *In use, between servers of humpback.network. Agreement about a gig, and a way to report
 a wrong one, are still to come.*
@@ -59,7 +59,7 @@ A server gathers the gigs its people share into one record and signs it:
   server's key, over `humpback-gigs:` followed by the record's bytes.
 
 It is given to servers that meet this one and passed on by them as it was signed
-([page 14](14-records.md)), as kind `gigs`: so a gig reaches the network in a few rounds,
+([page 6.5](5-records.md)), as kind `gigs`: so a gig reaches the network in a few rounds,
 not one meeting at a time.
 
 - A server signs its record again only when what's shared has changed, or once a day.
@@ -75,13 +75,13 @@ keeps the newest record a server.
 A gig somebody typed in can't be checked against a source, as a release can. It is only
 ever the word of the server that signed it.
 
-- Gigs are shown only from servers with [standing](09-earned-trust.md), from records no
+- Gigs are shown only from servers with [standing](../09-earned-trust.md), from records no
   older than a week, and marked as shared by another server.
 - The same gig told of by several servers (the same day, first act and venue) is shown
   once.
 - A gig from another server is never put in a server's **own** record: that holds only
   what its own people shared. The other server's record is passed on whole, under that
-  server's signature ([page 14](14-records.md)).
+  server's signature ([page 6.5](5-records.md)).
 
 ## Who sees what
 
@@ -91,12 +91,12 @@ learns where anyone is or what they listen to.
 
 ## Between paired servers
 
-*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+*Written; not yet in use between servers.*
 
-Paired servers ([page 2](02-pairing.md)) give each other their records too, in signed
-requests ([page 3](03-signed-requests.md)), whether or not they take part in
+Paired servers ([page 4](../04-pairing.md)) give each other their records too, in signed
+requests ([page 2](../02-signed-requests.md)), whether or not they take part in
 humpback.network. Each side has a switch for each pairing, as for the analysis
-([page 15](15-analysis.md#between-paired-servers)): given until the admin turns it off,
+([page 6.1](1-analysis.md#between-paired-servers)): given until the admin turns it off,
 taken once the admin turns it on.
 
 ```
@@ -121,7 +121,7 @@ The answer is the server's own record, exactly as [above](#a-servers-record), si
 
 ## Each person's choice
 
-In Humpback each person chooses what they share: source by source (gigs they add
+In the reference server each person chooses what they share: source by source (gigs they add
 themselves, gigs from their calendar links, gigs a service found) and gig by gig, the
 gig's own choice winning. Nothing is shared until they say so. The server's admin has a switch over all of it, and
 each person can choose not to be shown other servers' gigs. Other software needn't offer

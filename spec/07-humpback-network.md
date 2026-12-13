@@ -1,4 +1,4 @@
-# 8. humpback.network
+# 7. humpback.network
 
 *In use, for servers finding each other. Nothing else travels between unpaired servers yet.*
 
@@ -15,9 +15,9 @@ Two things hold for every server of humpback.network, whatever is added later:
 
 ## Meeting
 
-In each [round](06-rounds.md) a server asks two of its neighbours to compare notes:
+In each [round](08-rounds.md) a server asks two of its neighbours to compare notes:
 
-`POST /federation/open/meet`, [signed](03-signed-requests.md) with its own key, addressed
+`POST /federation/open/meet`, [signed](02-signed-requests.md) with its own key, addressed
 to the neighbour's key id, with the body:
 
 ```json
@@ -34,7 +34,7 @@ The answering server must:
    time), then check it against the key **in the body**, whose id must be the signer's.
    Anything wrong: `401`;
 3. answer `429` with `Retry-After` when it has no place left this round
-   ([limits](04-limits.md));
+   ([limits](03-limits.md));
 4. otherwise answer `200`:
 
 ```json
@@ -79,13 +79,13 @@ Otherwise any server of the network could point another at its own home network.
 
 ## Neighbours
 
-By the [rounds](06-rounds.md) rules: about eight, one swapped for a newly heard-of server
+By the [rounds](08-rounds.md) rules: about eight, one swapped for a newly heard-of server
 about one exchange in ten; one that doesn't answer is left for a round, then two, then
 four, and stops being a neighbour after three in a row. A server may remember more servers
-than it has neighbours (Humpback keeps up to 500), to fill places that come free.
+than it has neighbours (the reference server keeps up to 500), to fill places that come free.
 
-When each server's round falls should differ from server to server. Humpback takes the
-first 32 bits of its key id modulo 300 as the second within each five minutes.
+When each server's round falls should differ from server to server. The reference server
+takes the first 32 bits of its key id modulo 300 as the second within each five minutes.
 
 ## Getting in
 
@@ -126,7 +126,7 @@ found wrong ([page 9](09-earned-trust.md)). A server that doesn't know a field i
 
 After a meeting the asking server may ask for signed records: the answering server's own
 (its figures, its library's shape, the gigs its people share) and those it passes on
-([page 14](14-records.md)).
+([page 6.5](06-metadata/5-records.md)).
 
 Leaving is turning it off: `open` goes from `supports`, `meet` answers `404`, and the
 server asks nothing of the others. They let it go after three rounds unanswered. Whether

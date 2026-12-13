@@ -1,4 +1,4 @@
-# 5. Metadata
+# 6. Metadata
 
 *In use between paired servers.*
 
@@ -166,9 +166,9 @@ A server also gives what it took from other servers, once it has had it for a wh
 time matters: it is how long that server's own checks had to catch a wrong answer.
 
 The asking server says how many days it wants (`held`, in the summary's query and the
-claims request; 0 or absent means "only your own"). Humpback asks for 30 days unless its
-admin chooses otherwise. With `held`, the summary also covers
-what can be passed on, and the claims answer may carry three more fields:
+claims request; 0 or absent means "only your own"). The reference server asks for 30 days
+unless its admin chooses otherwise. With `held`, the summary also covers what can be
+passed on, and the claims answer may carry three more fields:
 
 ```json
 {
@@ -254,6 +254,6 @@ A text against no text is never near. A server may be stricter than this, never 
 
 ## Using it
 
-What a server does with a claim is its own business and not part of this protocol. Humpback
-lets its admin choose, field by field and separately for its own lookups and for other
-servers': never, fill blanks, suggest, or replace.
+What a server does with a claim is its own business and not part of this protocol. The
+reference server lets its admin choose, field by field and separately for its own lookups
+and for other servers': never, fill blanks, suggest, or replace.

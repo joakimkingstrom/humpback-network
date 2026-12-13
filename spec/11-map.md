@@ -1,4 +1,4 @@
-# 12. The network's map
+# 11. The network's map
 
 *In use, as each server's own view. Asking what would fill a gap, and making a new world
 from the network's records, are still to come.*
@@ -47,7 +47,7 @@ the newline at its end). Shapes measured in different worlds can't be compared.
 
 ## A server's record
 
-Once a day at most, a server that takes part in [humpback.network](08-humpback-network.md)
+Once a day at most, a server that takes part in [humpback.network](07-humpback-network.md)
 may make a record of its library's shape and sign it:
 
 ```json
@@ -70,7 +70,7 @@ may make a record of its library's shape and sign it:
   server's key, over `humpback-map:` followed by the record's bytes.
 
 It is given to servers that meet this one and passed on by them as it was signed
-([page 14](14-records.md)), as kind `map`. A server whose admin has said no gives none.
+([page 6.5](06-metadata/5-records.md)), as kind `map`. A server whose admin has said no gives none.
 
 A reader must refuse a record that isn't signed by the server named in `from`, whose shares
 don't add up, that says fewer than 50 albums, or whose time has no time zone or is more
@@ -98,7 +98,7 @@ worked out on its own server and is nobody else's business: nothing of it is sen
 
 ## Between paired servers
 
-*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+*Written; not yet in use between servers.*
 
 A paired server's record of its library's shape comes in the same request as its census
 record ([page 10](10-census.md#between-paired-servers)), with the same switches. It's read

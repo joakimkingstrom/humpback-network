@@ -7,13 +7,14 @@
 
 # The Humpback network
 
-How Humpback music servers talk to each other, written down so that other software can
-take part.
+How the servers of the Humpback network talk to each other, written down so that any
+software can take part.
 
-[Humpback](https://gethumpback.app) is a self-hosted music server. Two servers can be paired
-by their admins and then share what they have looked up (metadata from sources like MusicBrainz, so each
-thing is looked up once between them) and, between friends, let named people play from each
-other's libraries. There is no central service: no directory, no accounts anywhere but on
+The Humpback network joins self-hosted music servers. Two servers can be paired by their
+admins and then share what they have looked up (metadata from sources like MusicBrainz, so
+each thing is looked up once between them) and, between friends, let named people play from
+each other's libraries. Servers that haven't been paired can find each other on
+humpback.network. There is no central service: no directory, no accounts anywhere but on
 your own server, nothing the network stops working without.
 
 **What it's for.**
@@ -41,30 +42,30 @@ anyone writing a server, a plug-in or a tool that speaks the same protocol.
 
 ## Status: draft 0.1
 
-This describes what Humpback does today, between servers whose admins have paired them. It
-is a draft: nothing here is frozen, and parts will change before the network opens to
+This describes the network as it works today, between servers whose admins have paired them.
+It is a draft: nothing here is frozen, and parts will change before the network opens to
 servers that haven't been paired. Each page says what is in use and what is only planned.
 
 | Page | What | State |
 |---|---|---|
 | [1. Servers and keys](spec/01-servers-and-keys.md) | A server's key, its id, and what it says of itself | In use |
-| [2. Pairing](spec/02-pairing.md) | Invite links, ending a pairing, changing a key | In use |
-| [3. Signed requests](spec/03-signed-requests.md) | How every request between servers is signed and checked | In use |
-| [4. Limits](spec/04-limits.md) | Requests an hour, "busy, try later" | In use |
-| [5. Metadata](spec/05-metadata.md) | Claims, signed packs, summaries, passing on, checks | In use |
-| [6. Rounds](spec/06-rounds.md) | How news spreads through a large network | The rules; in use for finding servers (page 8) |
-| [7. Shared libraries](spec/07-shared-libraries.md) | Playing from a friend's library | In use; page still to be written |
-| [8. humpback.network](spec/08-humpback-network.md) | Servers finding each other without being paired | In use for finding each other |
+| [2. Signed requests](spec/02-signed-requests.md) | How every request between servers is signed and checked | In use |
+| [3. Limits](spec/03-limits.md) | Requests an hour, "busy, try later" | In use |
+| [4. Pairing](spec/04-pairing.md) | Invite links, ending a pairing, changing a key | In use |
+| [5. Shared libraries](spec/05-shared-libraries.md) | Playing from a friend's library | In use; page still to be written |
+| [6. Metadata](spec/06-metadata.md) | Claims, signed packs, summaries, passing on, checks | In use |
+| [6.1. The sound analysis](spec/06-metadata/1-analysis.md) | What servers worked out about a recording's sound, by named models, checked at home; what listeners taught the dials, as a direction | Written; not yet in use between servers |
+| [6.2. Similar artists, styles and moods](spec/06-metadata/2-said.md) | What no source can be asked about, and how popular tracks are, used only where several servers with standing say the same; between paired servers, one server's word | Written; not yet in use between servers |
+| [6.3. Biographies, reviews and ratings](spec/06-metadata/3-texts.md) | Texts from a source like Wikipedia, used only where several servers with standing give the very same one, then checked against the source; how sources rate albums | Written; not yet in use between servers |
+| [6.4. Gigs](spec/06-metadata/4-gigs.md) | Gigs people chose to share, in each server's signed record | In use on humpback.network; between paired servers written, not yet in use |
+| [6.5. Records passed on](spec/06-metadata/5-records.md) | How the figures, the map and gigs travel: each server passes on the signed records it holds | In use |
+| [7. humpback.network](spec/07-humpback-network.md) | Servers finding each other without being paired | In use for finding each other |
+| [8. Rounds](spec/08-rounds.md) | How news spreads through a large network | The rules; in use for finding servers (page 7) |
 | [9. Earned trust](spec/09-earned-trust.md) | Answers by the bucket, checks, standing, stopping a server | In use |
-| [10. The network's figures](spec/10-census.md) | Each server's signed record of itself, and counting different tracks without lists, also between paired servers | In use, as each server's own view; between paired servers built, not yet tried |
-| [11. Names](spec/11-names.md) | A name under `humpback.network` for a server that asks, and its own https certificate | Written, not yet running |
-| [12. The network's map](spec/12-map.md) | A shared map of sound, each server's signed record of its library's shape, and gaps, also between paired servers | In use, as each server's own view; between paired servers built, not yet tried |
-| [13. Gigs](spec/13-gigs.md) | Gigs people chose to share, in each server's signed record, also between paired servers | In use; between paired servers built, not yet tried |
-| [14. Records passed on](spec/14-records.md) | How the figures, the map and gigs travel: each server passes on the signed records it holds | In use |
-| [15. The sound analysis](spec/15-analysis.md) | Servers giving each other what they worked out about a recording's sound, by named models, checked at home, on humpback.network and between paired servers; what listeners taught the dials, as a direction, on both too | Built, not yet tried between real servers |
-| [16. Similar artists, styles, moods and popularity](spec/16-said.md) | What no source can be asked about, used only where several servers with standing say the same; between paired servers, one server's word | Built, not yet tried between real servers |
-| [17. Biographies, reviews and ratings](spec/17-texts.md) | Texts from a source like Wikipedia, used only where several servers with standing give the very same one, then checked against the source; how sources rate albums, agreed with a margin; between paired servers, one server's word, texts still checked | Built, not yet tried between real servers |
-| [18. Echoes](spec/18-echoes.md) | Relays: servers with no address reach each other through a service they connect out to, sealed so it can't read them | Written and built, not yet running |
+| [10. The network's figures](spec/10-census.md) | Each server's signed record of itself, and counting different tracks without lists | In use, as each server's own view; between paired servers written, not yet in use |
+| [11. The network's map](spec/11-map.md) | A shared map of sound, each server's signed record of its library's shape, and gaps | In use, as each server's own view; between paired servers written, not yet in use |
+| [12. Names](spec/12-names.md) | A name under `humpback.network` for a server that asks, and its own https certificate | Written; not yet running |
+| [13. Echoes](spec/13-echoes.md) | Servers with no address reach each other through a service they connect out to, sealed so it can't read them | Written; not yet running |
 
 ## Examples
 
@@ -110,6 +111,9 @@ cd site && npm install && npm run dev
 - "Must", "should" and "may" mean what they usually mean in specifications.
 - All paths are relative to a server's address, which may include a path of its own
   (`https://example.org/music`). Signatures cover the path without it.
+- *The reference server* is the first server written to this text. Where a page gives its
+  figures (how many days, how many servers), another server may choose its own within what
+  the page allows.
 
 ## Licence
 
@@ -122,5 +126,5 @@ The logos in [`branding/`](branding/) are not: they are under their own
 for anything else. Software that takes part may show them to say so: see
 [`branding/README.md`](branding/README.md) for the marks and which to use where.
 
-Neither puts any condition on software that implements the protocol. Humpback itself is
-under the GNU AGPL; a server written from this text doesn't have to be.
+Neither puts any condition on software that implements the protocol: a server written from
+this text may be under any licence.

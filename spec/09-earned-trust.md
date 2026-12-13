@@ -3,14 +3,14 @@
 *In use. Proving from two signed packs alone that a server told two servers different
 things is still to come.*
 
-A server of [humpback.network](08-humpback-network.md) is believed about nothing. This page is
+A server of [humpback.network](07-humpback-network.md) is believed about nothing. This page is
 how one comes to have **standing**: by giving answers that keep turning out to be what the
 source says, over weeks. Standing is each server's own judgement of another, made from its
 own checks. It is never passed on and never taken on anyone's word.
 
 ## Buckets
 
-Every claim key ([page 5](05-metadata.md)) is in one of 256 buckets: the first byte of the
+Every claim key ([page 6](06-metadata.md)) is in one of 256 buckets: the first byte of the
 SHA-256 of the key's text.
 
 ```
@@ -28,7 +28,7 @@ asking server has. (Summaries of what a server holds go to paired servers only.)
 POST /federation/open/claims
 ```
 
-Signed like a meeting ([page 8](08-humpback-network.md)): with the asking server's key, which
+Signed like a meeting ([page 7](07-humpback-network.md)): with the asking server's key, which
 it sends in the body, and no nonce.
 
 ```json
@@ -43,7 +43,7 @@ it sends in the body, and no nonce.
 
 `bucket` is 0 to 255. `after` is left out for a bucket's first page.
 
-The answer is a pack ([page 5](05-metadata.md)), signed by the answering server, of what
+The answer is a pack ([page 6](06-metadata.md)), signed by the answering server, of what
 it **fetched from the source itself** in that bucket: never what another server gave it.
 Claims are in the order of their keys, all after `after`, 200 at most. `next` is the key
 to send as `after` for the following page, or `null` when there is no more.
@@ -90,13 +90,13 @@ pack's `from` isn't its key id, a claim is from another bucket, out of order or 
 A few of each server's answers a day (three, in the reference server) are asked of the
 source as well. What the source says becomes the checking server's own answer: it was
 going to ask anyway, so a check costs nothing extra. Every server's answer to that key is
-then judged by it, by the rules for a match on [page 5](05-metadata.md), and let go.
+then judged by it, by the rules for a match on [page 6](06-metadata.md), and let go.
 
 ## Standing
 
 A server has standing with another once:
 
-- fifty of its answers have matched the source (*same*, not *near*: [page 5](05-metadata.md)),
+- fifty of its answers have matched the source (*same*, not *near*: [page 6](06-metadata.md)),
 - the first of them at least twenty-one days ago,
 - and it hasn't been stopped.
 
@@ -125,7 +125,7 @@ Being stopped by one server says nothing to the others: each judges by its own c
 An answer may be used without the server asking the source itself when **three servers
 with standing give it alike, from unrelated networks**:
 
-- *alike*: the answers are the *same* as each other by [page 5](05-metadata.md), not
+- *alike*: the answers are the *same* as each other by [page 6](06-metadata.md), not
   merely *near*;
 - *unrelated networks*: the servers' addresses resolve into different ranges, a /16 for
   IPv4 and a /32 for IPv6, **and** they're under different names. A thousand servers at
@@ -192,7 +192,7 @@ whatever the rule.
 ## Doubts
 
 A server whose own check found another server's answer wrong tells the servers it meets.
-The answer to a meeting ([page 8](08-humpback-network.md)) may carry:
+The answer to a meeting ([page 7](07-humpback-network.md)) may carry:
 
 ```json
 "doubts": [
@@ -251,5 +251,5 @@ only with what is established.
   had standing for months, so that servers set up together can't agree by themselves.
   Left for a later draft: a young network would agree on nothing for its first months.
 - **A bigger number for what can never be checked:** similar artists, styles and moods
-  ([page 16](16-said.md)) and texts no source can be asked about have only agreement to
+  ([page 6.2](06-metadata/2-said.md)) and texts no source can be asked about have only agreement to
   go on, so five networks instead of three is the likely figure. Left for a later draft.

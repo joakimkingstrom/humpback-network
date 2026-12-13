@@ -1,4 +1,4 @@
-# 17. Biographies, reviews and ratings
+# 6.3. Biographies, reviews and ratings
 
 What's written about an artist or an album comes from a source that can be asked, such
 as Wikipedia. Asking takes several requests (from the MusicBrainz ID to the page, then
@@ -40,7 +40,7 @@ POST /federation/open/texts
 ```
 
 signed like a meeting, with the asker's key in the body (`key`). Two of these follow a
-meeting without taking another place in the round ([limits](04-limits.md)); what's given
+meeting without taking another place in the round ([limits](../03-limits.md)); what's given
 counts against the day's budget. A server that gives no texts answers 404.
 
 **A bucket of the list**: `bucket` (0 to 255), the first byte of the SHA-256 of the
@@ -72,7 +72,7 @@ publishing it, and only the source's licence says that's allowed.
 
 ## Taking
 
-- Only of a server with standing ([page 9](09-earned-trust.md)).
+- Only of a server with standing ([page 9](../09-earned-trust.md)).
 - One bucket of one server once a week at most, the buckets with most use first.
 - Kept are only listings of keys the asker has a use for: its artists and albums with no
   text of their own, from sources it hasn't switched off and hasn't asked about them
@@ -83,7 +83,7 @@ publishing it, and only the source's licence says that's allowed.
 ## Agreeing
 
 A text counts when servers with standing on **three unrelated networks** list the same
-revision with the same hash (networks as on [page 9](09-earned-trust.md)). Where several
+revision with the same hash (networks as on [page 9](../09-earned-trust.md)). Where several
 revisions are agreed on, the newest (by number where the revision is one). A source with
 no revision (Discogs): the text the most networks agree on. Where servers with standing list **different hashes
 for one revision**, somebody is wrong: nothing is agreed for that key, whichever side is
@@ -97,7 +97,7 @@ address and text hash to what was agreed and the address is a page of that sourc
 A few texts an hour, the asker fetches from the source itself, of the sources it asks
 itself. Where the page is still at the revision listed, the text has to be the same to the letter: then it counts as a
 checked answer for every server that listed it, and otherwise as a mismatch against each
-([page 9](09-earned-trust.md): evidence, and the rules for stopping a server). Where the
+([page 9](../09-earned-trust.md): evidence, and the rules for stopping a server). Where the
 page has moved on, or the source gives no revision, nothing is judged. Either way the source's answer is the asker's own
 from then on, and what others listed of that key is let go.
 
@@ -110,7 +110,7 @@ to the page, and its licence. A text of the library's own is never replaced.
 
 A source's rating of an album (out of ten, and how many rated it) can be asked again too,
 but it moves as people rate, and servers asked at different times. So ratings are agreed
-**with a margin**, as popularity is ([page 16](16-said.md)), and not checked.
+**with a margin**, as popularity is ([page 6.2](2-said.md)), and not checked.
 
 ```
 POST /federation/open/ratings
@@ -148,12 +148,12 @@ replaced. When a server is stopped, the ratings that came with its word go.
 
 ## Between paired servers
 
-*Added on the `proposals` branch: the first step of [Through friends](../proposals/through-friends.md).*
+*Written; not yet in use between servers.*
 
-Paired servers ([page 2](02-pairing.md)) give each other texts and ratings too, in signed
-requests ([page 3](03-signed-requests.md)). Between them it isn't agreement but one
+Paired servers ([page 4](../04-pairing.md)) give each other texts and ratings too, in signed
+requests ([page 2](../02-signed-requests.md)). Between them it isn't agreement but one
 server's word, taken because an admin chose to. Each side has a switch for each pairing,
-as for the analysis ([page 15](15-analysis.md#between-paired-servers)): given until the
+as for the analysis ([page 6.1](1-analysis.md#between-paired-servers)): given until the
 admin turns it off, taken once the admin turns it on. Texts are still held up against
 the source.
 
@@ -162,8 +162,8 @@ GET /federation/texts/summary[?known=<version>]
 ```
 
 A summary of the keys the server has something of its own for, made as metadata's is
-([page 5](05-metadata.md#the-summary)) and answered as on
-[page 16](16-said.md#between-paired-servers). A key is the source, a colon, and what it's
+([page 6](../06-metadata.md#the-summary)) and answered as on
+[page 6.2](2-said.md#between-paired-servers). A key is the source, a colon, and what it's
 about: `wikipedia:artist/<id>` or `critiquebrainz:album/<id>` for a text,
 `discogs:rating/<release group id>` for a rating. A server that gives the asker nothing
 answers with `"count": 0`.

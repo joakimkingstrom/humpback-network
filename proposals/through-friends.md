@@ -21,12 +21,12 @@ anyone's address.
 Pairing needn't mean sharing a library. Two admins who trust each other pair their
 servers to pass on the sound analysis and what's hard to look up. Playing from each
 other's libraries stays a switch of its own, as it is today: pairing shares nothing by
-itself ([page 2](../spec/02-pairing.md)).
+itself ([page 4](../spec/04-pairing.md)).
 
 ## What's there already
 
-- **Pairing, signed requests and limits** ([pages 2 to 4](../spec/02-pairing.md)).
-- **Metadata passed on** ([page 5](../spec/05-metadata.md#passing-on)). A server gives
+- **Pairing, signed requests and limits** ([pages 4 to 4](../spec/04-pairing.md)).
+- **Metadata passed on** ([page 6](../spec/06-metadata.md#passing-on)). A server gives
   its friends what it looked up itself, and what it took from its other friends once it
   has held it for the days they ask for (`held`). Each pack goes exactly as its maker
   signed it, with the sender's word for since when it has had it. What's taken this way
@@ -65,7 +65,7 @@ What that needs:
 
 ## Passed on, a step at a time
 
-Every kind is passed on by page 5's rules:
+Every kind is passed on by page 6's rules:
 
 - only once the server has held it for as long as the friend asking wants (a default for
   each kind: perhaps a week for metadata and two for analysis);
@@ -75,7 +75,7 @@ Every kind is passed on by page 5's rules:
 - with **a count of steps** from its maker in the sender's word, and never further than
   the asker allows (Humpback: four).
 
-Two things from page 5 matter more here than they did:
+Two things from page 6 matter more here than they did:
 
 - **Each server asks for itself.** A request is never sent on for somebody else: a server
   gathers what its own library needs, and passes on from what it holds. So nobody further
@@ -106,14 +106,14 @@ friends. Going further is for later, once it's clear how they behave.
 
 The analysis is what's worth most here: days of a computer's work, done once.
 
-- **A friend's own analysis** is taken as [page 15](../spec/15-analysis.md) says, and
+- **A friend's own analysis** is taken as [page 6.1](../spec/06-metadata/1-analysis.md) says, and
   checked when this server's analyser hears the track (*right*, *mismatch*, or nothing
   either way). It counts for or against the friend.
 - **Passed on** is analysis of tracks the passing server hasn't analysed itself (if it
   had, it would give its own). So the analysis reaches servers without an analyser,
   through other servers without one, from the few that run one.
 - **A server that can't check** (it has no analyser) uses passed-on analysis only when two
-  makers' numbers agree (a cosine of 0.9 or more, as page 15 has it), or when it came
+  makers' numbers agree (a cosine of 0.9 or more, as page 6.1 has it), or when it came
   straight from a friend who made it.
 
 ## When only one side can reach the other
@@ -126,7 +126,7 @@ since today a server only gives when it's asked. So:
 - **Wants ride on answers.** When a server answers a friend it can't reach, it may say
   what it would like from it: keys of a kind, or whole buckets.
 - **Gifts ride on requests.** The friend's next request carries the packs for those keys
-  (`POST /federation/give`, signed, with the packs as page 5's answers carry them).
+  (`POST /federation/give`, signed, with the packs as page 6's answers carry them).
 
 That's enough for a server with no address to give as well as take, both to friends and
 to bridges.
@@ -167,7 +167,7 @@ inside the bridges, the one place where servers meet strangers. Every other serv
 only with its friends and with the bridges it chose.
 
 **Pairing with a bridge.** A bridge may have a **standing invite**: one link that many
-servers can use (page 2's links are good once). A server needs no address of its own to
+servers can use (page 4's links are good once). A server needs no address of its own to
 pair with a bridge, and gives to it by gifts on its requests. If it also asks through a
 proxy ([Out of sight](out-of-sight.md#3-asking-through-a-proxy)), the bridge doesn't see
 its IP either.
@@ -222,17 +222,17 @@ and key for the network, and asking through a proxy.
 
 1. **Every kind between friends, one step**: signed packs for each kind, and switches for
    each friend. The analysis first: written up in
-   [page 15](../spec/15-analysis.md#between-paired-servers), and built on Humpback's
+   [page 6.1](../spec/06-metadata/1-analysis.md#between-paired-servers), and built on Humpback's
    `friends` branch (given unless switched off, taken once switched on). Then similar
    artists, styles, moods and popularity
-   ([page 16](../spec/16-said.md#between-paired-servers)): one friend's word is used
+   ([page 6.2](../spec/06-metadata/2-said.md#between-paired-servers)): one friend's word is used
    where the library has none, rather than waiting for two to agree. Then biographies,
-   reviews and ratings ([page 17](../spec/17-texts.md#between-paired-servers)): one
+   reviews and ratings ([page 6.3](../spec/06-metadata/3-texts.md#between-paired-servers)): one
    friend's word too, its texts held up against the source. Then what listeners taught
-   the dials ([page 15](../spec/15-analysis.md#what-listeners-taught-the-dials-1)),
-   gigs ([page 13](../spec/13-gigs.md#between-paired-servers)), and the figures and the
+   the dials ([page 6.1](../spec/06-metadata/1-analysis.md#what-listeners-taught-the-dials-1)),
+   gigs ([page 6.4](../spec/06-metadata/4-gigs.md#between-paired-servers)), and the figures and the
    map ([page 10](../spec/10-census.md#between-paired-servers),
-   [page 12](../spec/12-map.md#between-paired-servers)). Every kind is now built on that
+   [page 11](../spec/11-map.md#between-paired-servers)). Every kind is now built on that
    branch, not yet tried between real servers.
 2. **Gifts on requests**, so servers with no address can give.
 3. **Passing on** for the analysis and the rest, with step counts and waits.

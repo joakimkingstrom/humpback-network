@@ -1,8 +1,8 @@
-# 14. Records passed on
+# 6.5. Records passed on
 
 Three things on the network are **one signed record a server**: its figures
-([page 10](10-census.md)), its library's shape ([page 12](12-map.md)) and the gigs its
-people share ([page 13](13-gigs.md)). This page says how they travel.
+([page 10](../10-census.md)), its library's shape ([page 11](../11-map.md)) and the gigs its
+people share ([page 6.4](4-gigs.md)). This page says how they travel.
 
 If a server gave its record only to the servers that meet it, a record would reach the
 network one meeting at a time. So a server also **passes on** the records it holds of
@@ -11,7 +11,7 @@ four, then eight, among servers that trust its maker.
 
 ## The exchange
 
-After a meeting ([page 8](08-humpback-network.md)), the asking server may ask the same
+After a meeting ([page 7](../07-humpback-network.md)), the asking server may ask the same
 server for records:
 
 ```
@@ -20,7 +20,7 @@ POST /federation/open/records
 
 signed like a meeting, with the asker's key in the body (`key`). It is part of the
 meeting's exchange: two of these requests follow a meeting without taking another place
-in the round ([limits](04-limits.md)).
+in the round ([limits](../03-limits.md)).
 
 **First, the list.** With no `want` in the body, the answer says what the server holds:
 
@@ -64,7 +64,7 @@ when there's no place this round or the day's budget is spent.
 ## What a server passes on
 
 - Its own records.
-- Records of servers that have earned [standing](09-earned-trust.md) with it: what it
+- Records of servers that have earned [standing](../09-earned-trust.md) with it: what it
   would itself count or show. A server it merely knows of is never vouched for this way.
 - Never a record that has gone stale (thirty days for the figures and the map, seven for
   gigs).
@@ -72,10 +72,10 @@ when there's no place this round or the day's budget is spent.
 ## What a server takes
 
 - Only records of servers it **knows**: ones it has found at their address, with their
-  key ([page 8](08-humpback-network.md)). The record is checked against that key, so the
+  key ([page 7](../07-humpback-network.md)). The record is checked against that key, so the
   server passing it on can't change it and can't make one up.
 - A record made later than the one it holds. One that came by way of others need not be
-  fetched for every small step: Humpback asks for a passed-on census record only when
+  fetched for every small step: the reference server asks for a passed-on census record only when
   it's twelve hours newer.
 - **Taking isn't believing.** A record is counted or shown only once its server has
   standing with the server that holds it, exactly as if it had been given directly.
@@ -89,7 +89,7 @@ of, then the ones it is furthest behind on.
   that asked lets go of what it held of that record.
 - A record that arrived by way of others stays until a newer one takes its place or it
   goes stale. So a server that wants a record gone everywhere should sign a newer one
-  that says less: for gigs, a record with no gigs in it ([page 13](13-gigs.md)).
+  that says less: for gigs, a record with no gigs in it ([page 6.4](4-gigs.md)).
 - A server shouldn't sign a record again when nothing in it has changed, more often than
   it must to keep it from going stale: every newer record is passed round the network.
 

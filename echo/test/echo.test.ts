@@ -211,7 +211,7 @@ describe('what it keeps and shows', () => {
     expect(stats).toEqual({
       service: 'humpback echo',
       build: 'abc123',
-      about: 'humpback.network, page 18 of the specification: Echoes',
+      about: 'humpback.network, page 13 of the specification: Echoes',
       connected: 2,
       today: { keys: 2, messages: 1, bytes: 24 },
     })

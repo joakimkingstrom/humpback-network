@@ -1,6 +1,6 @@
-# 11. Names
+# 12. Names
 
-*Written, not yet running. Humpback itself doesn't ask for a name yet.*
+*Written; the service isn't running yet.*
 
 A server that can be reached may ask for a name under `humpback.network`, so it has an
 address that opens in a browser with https and stays the same when its own address changes.
@@ -26,7 +26,7 @@ the address it points at, can be read by anyone.
 ## Asking
 
 Requests go to `https://names.humpback.network` and are signed as on
-[page 3](03-signed-requests.md), with two differences:
+[page 2](02-signed-requests.md), with two differences:
 
 - `Humpback-To` is the word `names`. The service has no key of its own.
 - `Humpback-Key` carries the signer's public key, as base64. The service has never met the

@@ -35,13 +35,13 @@ And somebody has to publish the first address before anyone can get in.
 | | Part | What it's for | Changes | Size |
 |---|---|---|---|---|
 | 1 | Cloudflare Access in front | People's pages behind Access; what signs in its own way let through | Docs; headers for each paired server | Small |
-| 2 | An address for the network | The network never sees the address people use | Pages 1 and 8; a setting | Medium |
-| 3 | Asking through a proxy | Servers asked don't see the IP | One rule on page 3; a setting | Small |
+| 2 | An address for the network | The network never sees the address people use | Pages 1 and 7; a setting | Medium |
+| 3 | Asking through a proxy | Servers asked don't see the IP | One rule on page 2; a setting | Small |
 | 4 | Telling servers apart | Hidden servers neither break agreement nor make it cheap | Page 9 | Medium |
-| 5 | Asking only | Taking part with no address at all | Page 8; a setting | Small |
+| 5 | Asking only | Taking part with no address at all | Page 7; a setting | Small |
 | 6 | A key for the network | Nothing links the server on the network to the one its friends know | Page 1; a second key | Medium |
 | 7 | Echoes (relays) | Reaching the network without a domain, a tunnel, an open port or giving away an address | A new page; a container; a service | Large |
-| 8 | Meeting points | Getting in without anybody publishing their own server | Page 8; a service | Medium |
+| 8 | Meeting points | Getting in without anybody publishing their own server | Page 7; a service | Medium |
 
 ## Who sees what
 
@@ -88,7 +88,7 @@ internet:
   requests that carry them through.
 - Humpback keeps, for each paired server, headers to send with every request to it,
   encrypted like its other secrets. A signature covers a fixed list of headers
-  ([page 3](../spec/03-signed-requests.md)), so adding these changes nothing else.
+  ([page 2](../spec/02-signed-requests.md)), so adding these changes nothing else.
 - Pairing hands them over. The inviting admin can put the token in when making the
   invite, and the pairing answer carries it, as an optional `"headers": {…}`. The server
   that pairs sends its own the same way, in the pairing request. A signed request changes
@@ -162,14 +162,14 @@ buckets, and the rest.
 **Other ways to have a second address**: Tailscale Funnel on a second Tailscale node (it
 has its own name, and the home IP stays hidden), a small virtual server forwarding over
 WireGuard, or an echo (7). A name under `humpback.network`
-([page 11](../spec/11-names.md)) points straight at an IP, so it hides nothing.
+([page 12](../spec/12-names.md)) points straight at an IP, so it hides nothing.
 
 **Spec.**
 
 - Page 1: a server may answer at more than one address, and its `.well-known` at each
   describes that address. What counts is the address it was fetched from, which is how
   taking a server up already works.
-- Page 8: a server that takes part says `open`, and answers `/federation/open/*`, at its
+- Page 7: a server that takes part says `open`, and answers `/federation/open/*`, at its
   network address; at its other addresses it may leave both out. It sends only its network
   address on the network. `humpback` may be just the software's name.
 
@@ -207,7 +207,7 @@ second container, and the proxy setting goes there.
 and wait; they're never sent directly. Otherwise a VPN that drops would give the IP away
 without anyone noticing.
 
-**Spec.** One rule on page 3: where a request comes from says nothing about who signed
+**Spec.** One rule on page 2: where a request comes from says nothing about who signed
 it. Servers may ask through proxies, VPNs and Tor. A server may use a request's source
 address to limit how much it answers, but never to tell servers apart or to judge whether
 they're related.
@@ -278,15 +278,15 @@ For a server that wants what the network has, with no address at all.
   any server.
 - **What it can't**: give anything, pass anything on, be anyone's neighbour, have standing,
   or be in the figures or the map. Its people's gigs don't travel.
-- **How others treat it**: as any stranger ([page 6](../spec/06-rounds.md)'s places for
+- **How others treat it**: as any stranger ([page 8](../spec/08-rounds.md)'s places for
   strangers). A server may give askers with no address fewer of those places; the
   reference server would give them one of the three a round.
 
 With 3, the network sees a key and nothing else.
 
-**Spec.** On page 8, `address` and `name` become optional in a meeting. A server that
+**Spec.** On page 7, `address` and `name` become optional in a meeting. A server that
 sends neither is asking only: it's never named in `servers` and never taken up. The same
-goes for the request bodies on pages 9 and 14 to 17.
+goes for the request bodies on pages 9 and 6.5 to 17.
 
 A network of askers alone would have nothing to ask. Echoes and meeting points (7 and 8)
 make giving easy enough that asking only should stay the exception.
@@ -301,9 +301,9 @@ So that nothing links the server on the network to the server its friends know.
   (figures, map, gigs), the analysis and texts.
 - **Pairing, shared libraries and paired servers' metadata** keep the server's own key.
 - **Friends can know both, if both want.** The `hello` answer
-  ([page 2](../spec/02-pairing.md#saying-hello)) may carry
+  ([page 4](../spec/04-pairing.md#saying-hello)) may carry
   `"network": {"key_id": …, "address": …}`. It's off unless the admin says so.
-- **Changing it** works as on page 2: the old key signs the new one. A server that knows
+- **Changing it** works as on page 4: the old key signs the new one. A server that knows
   the old key, and checks the proof, carries its standing over.
 
 **Spec.** Page 1: a server may use a key of its own for humpback.network, and to the
@@ -337,9 +337,9 @@ Humpback hands it what the network asks for and what it's willing to give, over 
 internal network.
 
 **Connecting.** The container opens a WebSocket out to `wss://echo.humpback.network/connect`,
-the request signed with the network key as on [page 3](../spec/03-signed-requests.md),
+the request signed with the network key as on [page 2](../spec/02-signed-requests.md),
 with `Humpback-To: echo`. Servers connected to the echo reach each other by network key
-id, in messages down those connections ([page 18](../spec/18-echoes.md)). Servers with an
+id, in messages down those connections ([page 13](../spec/13-echoes.md)). Servers with an
 address of their own asking one that has only an echo (an address `/r/<network key id>`
 at the echo) come later.
 
@@ -452,10 +452,10 @@ that stop rather than bill, an echo has room for about 300 servers at no cost. O
 Attestation when a foundation takes over.
 
 **Nothing else changes.** To other servers an echo's address is an address with a path,
-which page 3 already allows, since what's signed is the path from `/federation` on. They
+which page 2 already allows, since what's signed is the path from `/federation` on. They
 meet it, ask it and judge it like any other server.
 
-**Spec.** A new page: connecting, the encryption, limits and the public page. Like page 11,
+**Spec.** A new page: connecting, the encryption, limits and the public page. Like page 12,
 it describes a service somebody runs for others that nothing in the network needs.
 
 ## 8. Meeting points
@@ -473,7 +473,7 @@ introduce servers to each other.
 
 **How servers use one.**
 
-- **Getting in.** The starting list (page 8) names meeting points. The reference server
+- **Getting in.** The starting list (page 7) names meeting points. The reference server
   could offer one list by default, say `https://humpback.network/start.json`, naming
   yours. The network stays off until the admin switches it on.
 - **Afterwards.** A server meets a meeting point when it has fewer neighbours than it
@@ -485,7 +485,7 @@ others only from the ones it chose to ask": a meeting point takes up the servers
 meet it.
 
 - **The check.** After answering, it checks the asker's address just as a server checks
-  one it was told of (page 8): https, on the public internet, and a `.well-known` with
+  one it was told of (page 7): https, on the public internet, and a `.well-known` with
   that key and `open`. An asker with no address (5) isn't kept.
 - **What it keeps.** The key id, the address, and when it first and last found the server
   there. It checks each server again once a day, and lets go of one it hasn't found three
@@ -533,7 +533,7 @@ signature check (`names/src/signed.ts`).
 Cloudflare Access. Later, one on a second provider, so that one company's outage doesn't
 close the door.
 
-**Spec.** Page 8's *Getting in*: meeting points, the exception to how servers learn of
+**Spec.** Page 7's *Getting in*: meeting points, the exception to how servers learn of
 others, what they keep and hand out, and `meeting-point` in `supports`.
 
 ## How it could fit together

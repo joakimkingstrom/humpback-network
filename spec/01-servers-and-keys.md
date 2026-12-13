@@ -18,7 +18,7 @@ to anyone who is handed the public key, whether or not they have met the server 
 
 A person has one account, on their own server. Elsewhere they are `name@server`. Another
 server never makes an account for them: it believes a request is on a person's behalf
-because that person's server signed it (see [signed requests](03-signed-requests.md)).
+because that person's server signed it (see [signed requests](02-signed-requests.md)).
 
 A person's name is 1 to 255 characters with no whitespace, `@`, `"` or `\`.
 
@@ -45,8 +45,8 @@ A person's name is 1 to 255 characters with no whitespace, `@`, `"` or `\`.
 | `address` | Where it is reached: `http` or `https`, a host, optionally a path, no query. |
 | `key` | Its public key. |
 | `key_id` | That key's id. |
-| `previous` | `null`, or `{"key_id": …, "proof": …}` after a key change (see [pairing](02-pairing.md#changing-a-key)). |
-| `supports` | What it can do. A reader must ignore names it doesn't know. `open` means it takes part in [humpback.network](08-humpback-network.md). |
+| `previous` | `null`, or `{"key_id": …, "proof": …}` after a key change (see [pairing](04-pairing.md#changing-a-key)). |
+| `supports` | What it can do. A reader must ignore names it doesn't know. `open` means it takes part in [humpback.network](07-humpback-network.md). |
 
 A reader must check that `key` is 32 bytes and that `key_id` is that key's id.
 

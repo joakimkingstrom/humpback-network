@@ -1,14 +1,13 @@
-# 18. Echoes
+# 13. Echoes
 
-*Added on the `proposals` branch, from [Out of sight, 7](../proposals/out-of-sight.md#7-echoes).
-Written and built (`echo/`), not yet running.*
+*Written; no echo is running yet.*
 
 An echo lets servers reach each other with no address of their own. Each connects out to
 it, and it passes messages between them that it can't read. Echoes are relays; the name
 is the sound that comes back across the water.
 
-Servers use their network key ([Out of sight, 6](../proposals/out-of-sight.md#6-a-key-for-the-network))
-with an echo, never the key their friends know.
+A server uses a key of its own for the network with an echo, never the key its paired
+servers know it by.
 
 ## Connecting
 
@@ -17,7 +16,7 @@ GET /connect
 Upgrade: websocket
 ```
 
-Signed as on [page 3](03-signed-requests.md), with `Humpback-To: echo` and the server's
+Signed as on [page 2](02-signed-requests.md), with `Humpback-To: echo` and the server's
 public key in `Humpback-Key` (base64, 32 bytes), since the echo has never met it. The key
 needn't be covered by the signature: it has to hash to the key id that is. Two more
 headers carry the key others seal messages to:
@@ -97,7 +96,7 @@ Opened, a request is JSON:
 { "method": "GET", "path": "/federation/…", "query": "", "headers": { "…": "…" }, "body": null }
 ```
 
-signed exactly as on [page 3](03-signed-requests.md), with `Humpback-To` the receiver's
+signed exactly as on [page 2](02-signed-requests.md), with `Humpback-To` the receiver's
 key id; `body` is base64, or `null`. The receiver checks the signature against the key the
 echo said the message was from, and answers, sealed to that server's box key:
 
@@ -133,6 +132,6 @@ Never key ids or addresses.
 ## Running one
 
 Anyone may run an echo; a server chooses which it uses. `echo.humpback.network` is the
-first. An echo may refuse a key, and says what it allows in `hello`. Nothing in the
-network needs one: like names ([page 11](11-names.md)), it's a service somebody runs for
+first, and this repository holds one for Cloudflare ([`echo/`](../echo/)). An echo may refuse a key, and says what it allows in `hello`. Nothing in the
+network needs one: like names ([page 12](12-names.md)), it's a service somebody runs for
 others.

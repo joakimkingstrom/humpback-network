@@ -1,6 +1,6 @@
 # Humpback names
 
-The service behind [page 11 of the specification](../spec/11-names.md): a name under
+The service behind [page 12 of the specification](../spec/12-names.md): a name under
 `humpback.network` for a Humpback server that asks for one, and the one DNS record a
 certificate authority wants to see before it gives that server an https certificate.
 
