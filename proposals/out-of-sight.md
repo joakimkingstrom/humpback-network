@@ -336,12 +336,12 @@ router, should there ever be a problem. The container holds:
 Humpback hands it what the network asks for and what it's willing to give, over Docker's
 internal network.
 
-**Connecting.** The container opens a WebSocket out to `wss://echo.humpback.network/connect`
-and is handed on to one of the echoes behind that name. Its first message is a request
-signed with the network key, as on [page 3](../spec/03-signed-requests.md), with
-`Humpback-To: echo`. The echo gives it the address `/r/<network key id>`, and passes
-requests to that address down the connection while it's connected. Otherwise it answers
-`503` with `Retry-After`.
+**Connecting.** The container opens a WebSocket out to `wss://echo.humpback.network/connect`,
+the request signed with the network key as on [page 3](../spec/03-signed-requests.md),
+with `Humpback-To: echo`. Servers connected to the echo reach each other by network key
+id, in messages down those connections ([page 18](../spec/18-echoes.md)). Servers with an
+address of their own asking one that has only an echo (an address `/r/<network key id>`
+at the echo) come later.
 
 **Encrypted end to end.** Requests today are signed but not encrypted, and what a server
 asks about (which recordings, which albums) says what its library holds. Through an echo,
@@ -361,8 +361,8 @@ image's id there, at iTunes or the Cover Art Archive, say), and each server fetc
 image itself. Friends who can't reach each other can give each other metadata through an
 echo, but not play each other's music.
 
-- A message is at most 8 MB, the largest pack the spec allows, sent in pieces of up to
-  1 MB (the most a WebSocket message on Cloudflare can be).
+- A message is at most 8 MB, the largest pack the spec allows. (A Durable Object takes
+  WebSocket messages of up to 32 MiB.)
 - Each kind keeps to the size its page gives it. The echo can't read what it passes, so
   the server receiving it refuses anything larger.
 - Each network key has a day's allowance at the echo, as well as its own budget.
@@ -413,8 +413,9 @@ to be checked before deciding:
   connections. Hetzner's EU cloud servers include 20 TB of traffic a month, so about €5 to
   €10 a month covers up to roughly 10,000 servers. A second one stands by.
 - **Cloudflare Workers with Durable Objects**: no servers to look after and no charge for
-  traffic, but each request is paid for: about $5 a month for 100 servers, $45 for 1,000,
-  $400 for 10,000. No attestation.
+  traffic. Built as below, about $5 a month up to 1,000 servers and roughly $150 to $200
+  at 10,000, when the connections need several objects and messages between them are
+  paid for. No attestation.
 - **A confidential VM**, for attestation: about $30 to $70 a month for the smallest.
 
 **Decided** (13 December): Cloudflare to begin with, a Hetzner VPS later.
@@ -423,21 +424,30 @@ to be checked before deciding:
 a request and its answer can travel as WebSocket messages rather than as requests, and
 Cloudflare bills incoming WebSocket messages at one request for every twenty. With every
 connection held by one Durable Object (or a few, each for a share of the keys), passing a
-message on is a step inside that object, not a request of its own. That makes the figures
-above for Cloudflare roughly twenty times too high: about $5 to $10 a month for 1,000
-servers, mostly the plan itself. One object handles about a thousand messages a second;
-1,000 servers need about 35 on average.
+message on is a step inside that object, not a request of its own. Outgoing messages are free.
 
-**Keeping the bill in hand.** Cloudflare's Workers have no spending cap of their own, so:
+Checked against Cloudflare's pricing pages on 13 December 2026: the Workers Paid plan is
+$5 a month, with 10 million Worker requests and, for Durable Objects, 1 million requests
+($0.15 a million after) and 400,000 GB-s of duration ($12.50 a million after); no charge
+for traffic. At 1,000 servers, about 3 million requests a day, each a message there and an
+answer back, come to about 9 million billed requests a month, about $1.20 over the plan.
+One object kept busy all month uses about 330,000 GB-s, inside what's included. So about
+$5 to $7 a month. On the free plan, which now has Durable Objects with daily limits
+that stop rather than bill, an echo has room for about 300 servers at no cost. One object takes about a thousand messages a second (a soft limit);
+1,000 servers need about 70 on average.
+
+**Keeping the bill in hand.**
+
+- **Spending limits** on the account: one for Workers and one for Durable Objects. Past
+  the amount set, new invocations are blocked (stored data still costs, a few cents).
 
 - **The echo's own limits**: each network key's day's allowance (messages and megabytes),
   kept in the Durable Object; a most number of keys connected at once; new keys refused
   past it.
 - **A rate limiting rule** in front of the Worker, for the connecting address
-  (`/connect`): requests it blocks never reach the Worker and aren't billed. On the free
-  and Pro plans it counts by IP address only, which is enough for connecting.
-- **The Workers rate limiting binding** inside, by network key, for what gets past.
-- **Billing notifications** on the account, at amounts you choose.
+  (`/connect`): requests it blocks are stopped before the Worker runs. The free plan has
+  one rule, counting by IP address over 10 seconds; enough for connecting.
+- **Billing notifications** on the account, at amounts you choose, well below the limits.
 
 Attestation when a foundation takes over.
 
