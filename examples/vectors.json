@@ -98,5 +98,10 @@
     "pack": "{\"from\":\"24f6ed6acbfe1009c030d7ca567c33ca\",\"items\":[{\"audio_id\":\"flac-md5:0123456789abcdef0123456789abcdef\",\"id\":\"11111111-1111-4111-8111-111111111111\",\"measures\":{\"key\":\"C minor\",\"loudness_lufs\":-9.3,\"tempo_bpm\":82.0},\"numbers\":{\"clap\":\"ADwAAAC4ADQ=\",\"effnet_track\":\"ADgAtAAwADw=\"},\"seconds\":383.6,\"styles\":[[\"Rock---Art Rock\",0.62],[\"Rock---Alternative Rock\",0.21]]}],\"made\":\"2026-12-13T10:00:00+00:00\",\"models\":{\"clap\":\"clap-htsat-unfused-q8\",\"effnet_track\":\"discogs_track_embeddings-effnet-bs64-1\"},\"version\":1}",
     "signature": "ywD+fnljJf41ZHD9Yhib+Wpt19UofF0c2nGb9qA3oFA3x8xfpD31K+Py9xEIJFRlAO+vaKltsaLPdI6Gs8uEDA==",
     "maker_key": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+  },
+  "pictures_pack": {
+    "pack": "{\"from\":\"24f6ed6acbfe1009c030d7ca567c33ca\",\"items\":[[\"pictures/a74b1b7f-71a5-4011-9441-d0b5e4122711\",{\"background\":{\"id\":\"123456\",\"view\":{\"across\":0.55,\"spot\":0.42,\"zoom\":1.6}},\"logo\":{\"id\":\"98765\"},\"round\":{\"id\":\"98765\",\"transform\":{\"background\":\"#000000\",\"contrast\":1.0,\"fit\":true,\"greyscale\":false,\"invert\":false,\"tint\":null,\"white\":false,\"zoom\":1.0}}}]],\"made\":\"2026-12-13T10:00:00+00:00\"}",
+    "signature": "ljpL8SgAbEIvPiqq3BcKdJrsgwaeXuZpEDagOeORV/v3+87hQrMurJJ/QYAx0n8lhDgT20WjkhlQQnqwTVfbCw==",
+    "maker_key": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
   }
 }

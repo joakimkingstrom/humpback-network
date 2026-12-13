@@ -91,6 +91,19 @@ made = json.loads(analysis["pack"])
 assert made["from"] == key_id(analysis["maker_key"])
 assert set(made) == {"from", "made", "version", "models", "items"}
 
+# A pack of artists' pictures, made and signed by b for a paired server
+# (spec/06-metadata/6-pictures.md): ids at the picture source, never pictures.
+pictures = v["pictures_pack"]
+key(pictures["maker_key"]).verify(
+    base64.b64decode(pictures["signature"]), b"humpback-pictures:" + pictures["pack"].encode()
+)
+chosen = json.loads(pictures["pack"])
+assert chosen["from"] == key_id(pictures["maker_key"])
+assert set(chosen) == {"from", "made", "items"}
+for name, value in chosen["items"]:
+    assert name.startswith("pictures/") and set(value) <= {"background", "logo", "round"}
+    assert all(part["id"].isdigit() and len(part["id"]) <= 12 for part in value.values())
+
 # A summary: a Bloom filter over keys.
 summary = v["summary"]
 bits = base64.b64decode(summary["bits"])
