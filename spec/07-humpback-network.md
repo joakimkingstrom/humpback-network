@@ -94,7 +94,8 @@ No nonce needs keeping for this request: the answer holds nothing that isn't for
 server of the network or for the asker itself, and a server is answered once a round.
 
 **The answering server keeps nothing of the asker.** Not its address, not its name. A
-server learns of others only from the ones it chose to ask.
+server learns of others only from the ones it chose to ask, and from its buoy's
+introductions ([Getting in](#getting-in)).
 
 ## Taking a server up
 
@@ -138,22 +139,16 @@ takes the first 32 bits of its key id modulo 300 as the second within each five 
 
 ## Getting in
 
-A server needs one address to start from: one its admin gives it, a paired server that
-takes part, or a **starting list**. A starting list is a file anyone may publish, at an
-https address, listing servers that take part:
+A server needs somewhere to start. There are three ways in:
 
-```json
-{"servers": [{"address": "https://music.example.org", "key_id": "56475aa75463…"}]}
-```
+- **Through its buoy.** A server connected to a [buoy](13-buoys.md) asks it to introduce
+  servers that take part, whenever it has room for neighbours. Each answer names up to
+  three, picked again every time.
+- **Through a paired server** that takes part.
+- **At an address its admin enters**, its own or a buoy address.
 
-`key_id` may be left out; when it's there, a server found at the address with another key
-is not taken up. A reader ignores fields it doesn't know, entries whose address it wouldn't
-fetch ([Addresses from strangers](#addresses-from-strangers)), and anything past the first
-200 servers or 200 kB. It reads the list at most once a day, and only while it has room for
-neighbours and nobody else to ask; a server from the list is then taken up like any other
-(found at its address, with its key, saying it takes part). Which list a server reads is its
-admin's choice. Who publishes one is open; the reference server reads none until its admin
-gives an address.
+A server it's introduced to or told of is only a server to try. It becomes a neighbour by
+the same rules as any other: found at its address, with its key, saying it takes part.
 
 ## Blocking
 

@@ -215,8 +215,8 @@ and images like it (album covers, artist pictures): sent directly, never through
 
 humpback.network stays built and switched off. Its pieces get used: standing and checks
 run the bridges, and the bucket requests are how bridges take widely. Opening it later
-comes down to the parts of [Out of sight](out-of-sight.md): meeting points, an address
-and key for the network, and asking through a proxy.
+comes down to the parts of [Out of sight](out-of-sight.md): buoys that introduce servers,
+an address and key for the network, and asking through a proxy.
 
 ## Order of work
 

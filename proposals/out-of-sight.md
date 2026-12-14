@@ -41,7 +41,7 @@ And somebody has to publish the first address before anyone can get in.
 | 5 | Asking only | Taking part with no address at all | Page 7; a setting | Small |
 | 6 | A key for the network | Nothing links the server on the network to the one its friends know | Page 1; a second key | Medium |
 | 7 | Buoys (relays) | Reaching the network without a domain, a tunnel, an open port or giving away an address | A new page; a container; a service | Large |
-| 8 | Meeting points | Getting in without anybody publishing their own server | Page 7; a service | Medium |
+| 8 | ~~Meeting points~~ | Dropped: buoys introduce servers to each other (page 13) | | |
 
 ## Who sees what
 
@@ -185,7 +185,7 @@ HTTP proxy (`http://gluetun:8888`), Cloudflare WARP in proxy mode, or Tor
 (`socks5://tor:9050`).
 
 **What goes through it**: everything on humpback.network. That's meetings, buckets,
-records, the analysis, texts, ratings and dials, the starting list, meeting points, and
+records, the analysis, texts, ratings, and dials, and
 fetching the `.well-known` of servers it's told of.
 
 What doesn't:
@@ -288,8 +288,7 @@ With 3, the network sees a key and nothing else.
 sends neither is asking only: it's never named in `servers` and never taken up. The same
 goes for the request bodies on pages 9 and 6.5 to 17.
 
-A network of askers alone would have nothing to ask. Buoys and meeting points (7 and 8)
-make giving easy enough that asking only should stay the exception.
+A network of askers alone would have nothing to ask. Buoys (7) make giving easy enough that asking only should stay the exception.
 
 ## 6. A key for the network
 
@@ -458,88 +457,18 @@ meet it, ask it and judge it like any other server.
 **Spec.** A new page: connecting, the encryption, limits and the public page. Like page 12,
 it describes a service somebody runs for others that nothing in the network needs.
 
-## 8. Meeting points
+## 8. Meeting points (dropped)
 
-So that somebody can open the network without publishing their own server. Other networks
-call these seed servers.
-
-**What one is.** A small, always-on service that takes part in humpback.network only to
-introduce servers to each other.
-
-- It has a key and a `.well-known/humpback` whose `supports` says `"open"` and
-  `"meeting-point"`, and it answers meetings.
-- It holds no library and gives nothing else: `404` to everything but meetings. So it never
-  has standing and never counts for anything.
-
-**How servers use one.**
-
-- **Getting in.** The starting list (page 7) names meeting points. The reference server
-  could offer one list by default, say `https://humpback.network/start.json`, naming
-  yours. The network stays off until the admin switches it on.
-- **Afterwards.** A server meets a meeting point when it has fewer neighbours than it
-  wants, and otherwise now and then (one round in fifty). It never counts one as a
-  neighbour, and asks it nothing else.
-
-**How a meeting point learns of servers.** It's the one exception to "a server learns of
-others only from the ones it chose to ask": a meeting point takes up the servers that
-meet it.
-
-- **The check.** After answering, it checks the asker's address just as a server checks
-  one it was told of (page 7): https, on the public internet, and a `.well-known` with
-  that key and `open`. An asker with no address (5) isn't kept.
-- **What it keeps.** The key id, the address, and when it first and last found the server
-  there. It checks each server again once a day, and lets go of one it hasn't found three
-  days running.
-- **Against floods.** It takes at most a few new servers a day from one source range.
-  That's limiting, the one use of a source address the spec allows. It also caps how many
-  servers it holds, keeping those it has known longest.
-
-**What it hands out.** Up to three servers, never the asker:
-
-- one it has known for more than thirty days;
-- one it has known for seven to thirty days;
-- one at random.
-
-They come from different ranges where it can manage. That way a burst of new servers
-can't fill every answer.
-
-**What it can't do.** Make anything up: answers, records and standing all come from
-servers' own signatures and from each server's own checks. It does choose whom a
-newcomer meets first, though, so a dishonest one could keep a newcomer among its friends.
-That's the risk page 9 already names. Hence two things:
-
-- more than one meeting point, run by different people once there are some;
-- a server that has neighbours needs meeting points only now and then.
-
-**What it sees.**
-
-- **Addresses.** The address of every server that introduces itself, which anyone could
-  gather by meeting servers.
-- **IPs.** The IP of each meeting, unless the server asks through a proxy (3). It keeps
-  none beyond a day's counts.
-
-**On Cloudflare.** One Worker and a D1 database, as the names service is, reusing its
-signature check (`names/src/signed.ts`).
-
-- **Requests**: `GET /.well-known/humpback` and `POST /federation/open/meet`. It could
-  serve the starting list too.
-- **Background work**: a scheduled run checks addresses again.
-- **Its key**: it signs nothing, so the Worker needs only its public key. The private key
-  stays offline.
-- **Cost**: a meeting is one request and a few database reads, and servers come rarely,
-  so it fits the free plan for a long while.
-
-**Where.** For example `meet-1.humpback.network` and `meet-2.humpback.network`, outside
-Cloudflare Access. Later, one on a second provider, so that one company's outage doesn't
-close the door.
-
-**Spec.** Page 7's *Getting in*: meeting points, the exception to how servers learn of
-others, what they keep and hand out, and `meeting-point` in `supports`.
+Dropped on 14 December 2026, along with the starting list. Buoys introduce the servers
+connected to them to each other instead (page 13, *Being introduced*), with the same rules
+meeting points would have had: up to three servers an answer, one known for over 30 days,
+one for seven to 30 days, and one at random, from different networks where possible. A
+new server joins through its buoy, a paired server, or an address its admin enters.
 
 ## How it could fit together
 
-**Opening the network.** Two meeting points, and the reference server's starting list
-naming them. Nobody's own server is published.
+**Opening the network.** The first buoy, which introduces servers to each other. Nobody's
+own server is published.
 
 **Your own server.**
 
@@ -568,7 +497,6 @@ When humpback.network is to open:
 3. **The network's own identity**: an address, a key, a name, and asking only (2, 6 and 5),
    with asking through a proxy (3).
 4. **Telling servers apart** (4), before many servers hide.
-5. **Meeting points** (8).
 
 Whichever comes first, the day's budget needs a share kept back for the server's own
 asking and for servers with standing. Otherwise strangers can use it all up and stop the
@@ -576,8 +504,5 @@ server asking.
 
 ## For you to decide
 
-- Whether the reference server's starting list names your meeting points by default. It
-  would still be off until switched on.
-- The meeting points' names, and whether they're only on Cloudflare to begin with.
 - The ninety days in 4.
 - Whether askers with no address get fewer places (5).
