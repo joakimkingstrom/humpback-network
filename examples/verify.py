@@ -104,6 +104,22 @@ for name, value in chosen["items"]:
     assert name.startswith("pictures/") and set(value) <= {"background", "logo", "round"}
     assert all(part["id"].isdigit() and len(part["id"]) <= 12 for part in value.values())
 
+# A pack of album covers, made and signed by b for a paired server
+# (spec/06-metadata/7-artwork.md): each cover's id, size, and source; the picture itself is
+# asked for by its id.
+artwork = v["artwork_pack"]
+key(artwork["maker_key"]).verify(
+    base64.b64decode(artwork["signature"]), b"humpback-artwork:" + artwork["pack"].encode()
+)
+covers = json.loads(artwork["pack"])
+assert covers["from"] == key_id(artwork["maker_key"])
+assert set(covers) == {"from", "made", "items"}
+for name, value in covers["items"]:
+    assert name.startswith("covers/") and set(value) == {"picture", "width", "height", "source"}
+    assert len(value["picture"]) == 40 and int(value["picture"], 16) >= 0
+    assert value["source"] in {"coverartarchive", "deezer", "itunes", "tidal", "fanart"}
+    assert 1 <= value["width"] <= 20000 and 1 <= value["height"] <= 20000
+
 # A summary: a Bloom filter over keys.
 summary = v["summary"]
 bits = base64.b64decode(summary["bits"])

@@ -67,6 +67,7 @@ parts will change. Each page says what's in use and what's only planned.
 | [6.4. Gigs](spec/06-metadata/4-gigs.md) | Gigs people chose to share, in each server's signed record | In use on humpback.network; between paired servers written, not yet in use |
 | [6.5. Records passed on](spec/06-metadata/5-records.md) | How the figures, the map, and gigs travel: each server passes on the signed records it holds | In use |
 | [6.6. Artist pictures](spec/06-metadata/6-pictures.md) | Which of a picture source's pictures people chose for an artist, and how they showed them, counted for what's popular, never agreed on | Written; not yet in use between servers |
+| [6.7. Album covers](spec/06-metadata/7-artwork.md) | Covers chosen from a cover source, sent as pictures between paired servers only, to fill gaps and as one more place to choose from | Written; not yet in use between servers |
 | [7. humpback.network](spec/07-humpback-network.md) | Servers finding each other without being paired | In use for finding each other |
 | [8. Rounds](spec/08-rounds.md) | How news spreads through a large network | The rules; in use for finding servers (page 7) |
 | [9. Earned trust](spec/09-earned-trust.md) | Answers by the bucket, checks, standing, stopping a server, doubts, and proof from two signed packs | In use |

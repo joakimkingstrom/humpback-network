@@ -11,7 +11,8 @@ nobody on it has chosen, as its admin decides.
 
 Only pictures anyone can fetch again from the same picture source, by their id, travel.
 Today that source is fanart.tv. No picture's bytes travel, only ids: a server fetches the
-picture itself, with its own access to the source. An id that the source doesn't list
+picture itself, with its own access to the source (album covers between paired servers are
+the one exception: [page 6.7](7-artwork.md)). An id that the source doesn't list
 for that artist is dropped, so counting can only bring forward one of the source's own
 pictures for the artist. Pictures a person uploaded or found elsewhere stay on the server
 they were chosen on.

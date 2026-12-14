@@ -65,7 +65,8 @@ person may do here.
 to request before requesting any of it. Asked after a hello, and now and then after that:
 
 ```json
-{"analysis": 97462, "said": 21380, "texts": 8204, "dials": 2, "gigs": 100, "figures": 2, "pictures": 1000}
+{"analysis": 97462, "said": 21380, "texts": 8204, "dials": 2, "gigs": 100, "figures": 2, "pictures": 1000,
+ "artwork": 1840}
 ```
 
 | Kind | Counted as |
@@ -77,6 +78,7 @@ to request before requesting any of it. Asked after a hello, and now and then af
 | `gigs` | Gigs from today on |
 | `figures` | Records of its figures and library shape it lets go out |
 | `pictures` | Artists' pictures chosen: a header picture and a round one count as two |
+| `artwork` | Albums it shares a cover for ([page 6.7](06-metadata/7-artwork.md)) |
 | `people` | Its people's accounts: only when it lets the asking server see who they are ([page 5](05-shared-libraries.md)) |
 
 A count is a whole number from 0 to 10⁹. `null` means the server doesn't share that kind

@@ -103,5 +103,10 @@
     "pack": "{\"from\":\"24f6ed6acbfe1009c030d7ca567c33ca\",\"items\":[[\"pictures/a74b1b7f-71a5-4011-9441-d0b5e4122711\",{\"background\":{\"id\":\"123456\",\"view\":{\"across\":0.55,\"spot\":0.42,\"zoom\":1.6}},\"logo\":{\"id\":\"98765\"},\"round\":{\"id\":\"98765\",\"transform\":{\"background\":\"#000000\",\"contrast\":1.0,\"fit\":true,\"greyscale\":false,\"invert\":false,\"tint\":null,\"white\":false,\"zoom\":1.0}}}]],\"made\":\"2026-12-13T10:00:00+00:00\"}",
     "signature": "ljpL8SgAbEIvPiqq3BcKdJrsgwaeXuZpEDagOeORV/v3+87hQrMurJJ/QYAx0n8lhDgT20WjkhlQQnqwTVfbCw==",
     "maker_key": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
+  },
+  "artwork_pack": {
+    "pack": "{\"from\":\"24f6ed6acbfe1009c030d7ca567c33ca\",\"items\":[[\"covers/b1392450-e666-3926-a536-22c65f834433\",{\"height\":1400,\"picture\":\"3f786850e387550fdab836ed7e6dc881de23001b\",\"source\":\"deezer\",\"width\":1400}]],\"made\":\"2026-12-14T10:00:00+00:00\"}",
+    "signature": "K7wWFwiquduPThccKSJn/nmqTgJu2+l7K/cerpbRZj8y75caynLC+xKKv6EDbDY9endVOeiczcNo4GWPx292Dg==",
+    "maker_key": "Kay64UG8yvCyLhqU000LxzYeUm0L/hLIl5S8kyKWbdc="
   }
 }
