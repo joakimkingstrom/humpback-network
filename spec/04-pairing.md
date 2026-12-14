@@ -58,6 +58,30 @@ Both servers now hold each other's key. A malformed request is answered `400`.
 `person` and `may` are filled in when the request is on a person's behalf: what that
 person may do here.
 
+## What's on offer
+
+`GET /federation/offer`, signed. How much of each kind of metadata
+([page 6](06-metadata.md)) the server gives the asking one, so its admin can decide what
+to take before taking any of it. Asked after a hello, and now and then after that:
+
+```json
+{"analysis": 97462, "said": 21380, "texts": 8204, "dials": 2, "gigs": 100, "figures": 2, "pictures": 1000}
+```
+
+| Kind | Counted as |
+|---|---|
+| `analysis` | Recordings with a sound analysis |
+| `said` | Artists it has similar artists for |
+| `texts` | Biographies, reviews and ratings |
+| `dials` | Dials its listeners have taught well enough to be given |
+| `gigs` | Gigs from today on |
+| `figures` | Records of its figures and library shape it lets go out |
+| `pictures` | Artists' pictures chosen: a header picture and a round one count as two |
+
+A count is a whole number from 0 to 10⁹. `null` means the server doesn't give that kind
+to the asking one. A kind the asking server doesn't know is left out; one that's missing
+is unknown, not none. Anything but an object of these is refused.
+
 ## Ending a pairing
 
 Ending is deleting the other server's key. From that moment nothing it signs is believed.
