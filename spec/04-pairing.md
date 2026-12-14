@@ -77,6 +77,7 @@ to take before taking any of it. Asked after a hello, and now and then after tha
 | `gigs` | Gigs from today on |
 | `figures` | Records of its figures and library shape it lets go out |
 | `pictures` | Artists' pictures chosen: a header picture and a round one count as two |
+| `people` | Its people's accounts: only when it lets the asking server see who they are ([page 5](05-shared-libraries.md)) |
 
 A count is a whole number from 0 to 10⁹. `null` means the server doesn't give that kind
 to the asking one. A kind the asking server doesn't know is left out; one that's missing
