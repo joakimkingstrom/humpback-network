@@ -18,6 +18,8 @@ The requests, all [signed](02-signed-requests.md) and on a person's behalf:
 |---|---|
 | `GET /federation/shares` | What is shared with whom at the asking server |
 | `POST /federation/shares/changed` | "Who it's shared with has changed": ask again |
+| `GET /federation/people` | The names its people sign in with, to pick from: only when its admin lets the asking server see them (else 403) |
+| `GET /federation/people/known?name=<name>` | Whether someone there signs in with that name, case aside: asked before sharing with it |
 | `GET /federation/catalogue` | Artists, albums and tracks, a page at a time |
 | `GET /federation/analysis` | The sound analysis of the library's tracks |
 | `GET /federation/picture/<sha1>` | A cover or an artist's picture |
