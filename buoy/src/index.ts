@@ -64,6 +64,11 @@ export class Buoy extends DurableObject<Env> {
         return socket ? { socket, peer: socket.deserializeAttachment() as Peer } : undefined
       },
       count: () => ctx.getWebSockets().length,
+      peers: () =>
+        ctx
+          .getWebSockets()
+          .filter((open) => open.readyState === WebSocket.OPEN)
+          .map((open) => open.deserializeAttachment() as Peer),
     }
     const later = (at: number) => {
       void storage.getAlarm().then((set) => (set === null || set > at ? storage.setAlarm(at) : undefined))
@@ -97,6 +102,7 @@ export class Buoy extends DurableObject<Env> {
         request.headers.get('humpback-box-signature') ?? '',
         now,
         request.headers.get('cf-connecting-ip'),
+        request.headers.get('humpback-open') === '1',
       )
     } catch (error) {
       // Whatever is wrong with a signature, the answer is the same.

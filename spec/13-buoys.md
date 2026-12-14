@@ -3,8 +3,10 @@
 *Written; no buoy is running yet.*
 
 A buoy lets servers reach each other with no address of their own. Each connects out to
-it, and it passes messages between them that it can't read. Buoys are relays; the name
-is for what's moored out on the water, where everyone can find it.
+it, and it passes messages between them that it can't read. It also introduces servers
+that take part to each other, so a new server can join humpback.network without knowing
+anyone. Buoys are relays; the name is for what's moored out on the water, where everyone
+can find it.
 
 The bytes a server signs and seals with here, `humpback-echo-box:` and `humpback-echo:`,
 keep the word buoys were first called by: what keys sign is never renamed.
@@ -28,6 +30,9 @@ headers carry the key others seal messages to:
 |---|---|
 | `Humpback-Box-Key` | An X25519 public key, base64 (32 bytes) |
 | `Humpback-Box-Signature` | Ed25519 by the network key over the bytes of `humpback-echo-box:` followed by the box key's 32 bytes, base64 |
+
+A server that takes part in humpback.network, and wants to be introduced to others, adds
+`Humpback-Open: 1`. Without it, the buoy passes its messages on but never introduces it.
 
 The buoy refuses:
 
@@ -79,6 +84,26 @@ or `malformed`.
 or `{"away": "<key id>"}`. The asker checks that `key` hashes to the key id and that
 `box_signature` is right, so the buoy can't put a key of its own in between.
 
+**Being introduced.** The text message `{"introduce": {}}` is answered with up to three
+servers that are connected with `Humpback-Open: 1`, never the asker:
+
+```json
+{ "introduced": [ { "key_id": "…", "key": "<base64>", "box": "<base64>",
+                    "box_signature": "<base64>", "group": "9f2c4e1a7b3d5f60" } ] }
+```
+
+Each entry is what `found` gives, checked the same way. The buoy picks them so that a
+burst of new servers can't fill an answer:
+
+- one it first saw more than 30 days ago;
+- one it first saw seven to 30 days ago;
+- one at random.
+
+It picks from different groups where it can, and gives fewer when it has fewer. Every
+answer is picked again, so asking again usually brings other servers. An introduced server
+is only a server to try: the asker meets it, checks it, and takes it up like any other
+server it was told of ([page 7](07-humpback-network.md#meeting)).
+
 `group` is which network the server connects from, as a group and nothing more: the same
 for every server connecting from one /16 (IPv4) or /48 (IPv6), told apart by a keyed hash
 whose key never leaves the buoy, so the address can't be had from it. It's what servers go
@@ -86,7 +111,7 @@ by to tell whether servers reached through the buoy are unrelated
 ([page 9](09-earned-trust.md)); `null` when the buoy can't tell.
 
 **Limits.** A message is at most 8 MiB and 21 bytes. Every message a key sends, looking
-up included, counts towards its day's allowance, in messages and in bytes; what it is sent
+up and asking to be introduced included, counts towards its day's allowance, in messages and in bytes; what it is sent
 doesn't. The buoy says the numbers in `hello`.
 
 ## Sealing
@@ -136,8 +161,10 @@ fetches itself.
 one), which keys send to which, how much and when. Not what is said.
 
 **Keeps**: for each key, today's counts; nonces, for ten minutes; the key it makes groups
-with. Nothing about who sends to whom, no addresses, and no logs. To a server that looks
-another up, it gives that server's `group`, never its address.
+with. For each server connected with `Humpback-Open: 1`, its key id and when it was first
+and last connected, until three days after it was last connected. Nothing about who sends
+to whom, no addresses, and no logs. To a server that looks another up, or is introduced to
+it, it gives that server's `group`, never its address.
 
 **Shows**, to anyone:
 

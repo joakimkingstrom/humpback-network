@@ -79,13 +79,13 @@ function hub(limits = LIMITS) {
   return new Hub(
     limits,
     store,
-    { find: (keyId) => held.get(keyId), count: () => held.size },
+    { find: (keyId) => held.get(keyId), count: () => held.size, peers: () => [...held.values()].map((one) => one.peer) },
     (at) => alarms.push(at),
   )
 }
 
-async function connect(buoy: Hub, who: Who, from: string | null = null): Promise<Line> {
-  const peer = await buoy.admit(await signer(await connecting(who), new Uint8Array(), Math.floor(Date.now() / 1000), TO), BOX, await boxSignature(who), NOW, from)
+async function connect(buoy: Hub, who: Who, from: string | null = null, open = false, now = NOW): Promise<Line> {
+  const peer = await buoy.admit(await signer(await connecting(who), new Uint8Array(), Math.floor(Date.now() / 1000), TO), BOX, await boxSignature(who), now, from, open)
   const socket = new Line()
   held.set(peer.keyId, { socket, peer })
   return socket
@@ -212,6 +212,90 @@ describe('messages', () => {
     // A new day, a new allowance.
     await buoy.message(held.get(A.key_id)!.peer, frame(1, B.key_id, 4), a, NOW + 24 * 3600 * 1000)
     expect(b.got).toHaveLength(3)
+  })
+})
+
+const DAY = 24 * 3600 * 1000
+
+/** A server already connected, wanting introducing or not, first connected `days` ago. */
+async function there(id: string, days: number, open = true, group: string | null = null) {
+  const keyId = id.repeat(32)
+  held.set(keyId, { socket: new Line(), peer: { keyId, key: BOX, box: BOX, boxSignature: BOX, group, open } })
+  if (open) await store.put(`k:${keyId}`, { first: NOW - days * DAY, last: NOW })
+  return keyId
+}
+
+describe('introducing', () => {
+  it('remembers a server that wants introducing, and only one that does', async () => {
+    const buoy = hub()
+    await connect(buoy, A, null, true)
+    await connect(buoy, B)
+    expect(await store.get(`k:${A.key_id}`)).toEqual({ first: NOW, last: NOW })
+    expect(await store.get(`k:${B.key_id}`)).toBeUndefined()
+    expect(held.get(A.key_id)!.peer.open).toBe(true)
+    // Connecting again keeps when it was first seen.
+    await connect(buoy, A, null, true, NOW + DAY)
+    expect(await store.get(`k:${A.key_id}`)).toEqual({ first: NOW, last: NOW + DAY })
+  })
+
+  it('introduces up to three, never the asker or one that doesn’t want introducing', async () => {
+    const buoy = hub({ ...LIMITS, messagesADay: 100 })
+    const a = await connect(buoy, A, null, true)
+    const old = [await there('1', 40), await there('2', 45)]
+    const middling = [await there('3', 10), await there('4', 20)]
+    const fresh = [await there('5', 0), await there('6', 1)]
+    const closed = await there('7', 50, false)
+    for (let round = 0; round < 20; round++) {
+      a.got = []
+      await buoy.message(held.get(A.key_id)!.peer, JSON.stringify({ introduce: {} }), a, NOW)
+      const met: string[] = a.said()[0].introduced.map((one: { key_id: string }) => one.key_id)
+      expect(met).toHaveLength(3)
+      expect(new Set(met).size).toBe(3)
+      expect(met).not.toContain(A.key_id)
+      expect(met).not.toContain(closed)
+      expect(met.some((id) => old.includes(id))).toBe(true)
+      expect(met.some((id) => middling.includes(id))).toBe(true)
+    }
+    expect(fresh).toHaveLength(2)
+    // It gives what lets the asker check each box key itself.
+    expect(a.said()[0].introduced[0]).toMatchObject({ key: BOX, box: BOX, box_signature: BOX })
+  })
+
+  it('picks servers from different networks where it can, and gives fewer when there are fewer', async () => {
+    const buoy = hub({ ...LIMITS, messagesADay: 100 })
+    const a = await connect(buoy, A, null, true)
+    await there('1', 40, true, 'g1')
+    await there('2', 40, true, 'g1')
+    await there('3', 0, true, 'g2')
+    for (let round = 0; round < 10; round++) {
+      a.got = []
+      await buoy.message(held.get(A.key_id)!.peer, JSON.stringify({ introduce: {} }), a, NOW)
+      const groups = a.said()[0].introduced.slice(0, 2).map((one: { group: string }) => one.group)
+      expect(new Set(groups).size).toBe(2)
+    }
+    held.clear()
+    const b = await connect(buoy, B, null, true)
+    await there('1', 40)
+    await buoy.message(held.get(B.key_id)!.peer, JSON.stringify({ introduce: {} }), b, NOW)
+    expect(b.said()[0].introduced).toHaveLength(1)
+  })
+
+  it('counts asking towards the day’s allowance', async () => {
+    const buoy = hub({ ...LIMITS, messagesADay: 1 })
+    const a = await connect(buoy, A, null, true)
+    await buoy.message(held.get(A.key_id)!.peer, JSON.stringify({ introduce: {} }), a, NOW)
+    await buoy.message(held.get(A.key_id)!.peer, JSON.stringify({ introduce: {} }), a, NOW)
+    expect(a.said()).toEqual([{ introduced: [] }, { refused: { to: null, kind: null, id: null, why: 'allowance' } }])
+  })
+
+  it('forgets a server three days after it was last connected', async () => {
+    const buoy = hub()
+    await connect(buoy, A, null, true)
+    await store.put(`k:${'9'.repeat(32)}`, { first: NOW - 50 * DAY, last: NOW - 2 * DAY })
+    await buoy.flush(NOW + 2 * DAY)
+    expect(await store.get(`k:${'9'.repeat(32)}`)).toBeUndefined()
+    // Still connected: kept, and marked seen.
+    expect(await store.get(`k:${A.key_id}`)).toEqual({ first: NOW, last: NOW + 2 * DAY })
   })
 })
 

@@ -2,7 +2,8 @@
 // servers, counting what each sends, and what it shows of itself (spec page 13).
 //
 // It never reads what it passes on, and keeps nothing about who sends to whom: only each
-// key's counts for today, and nonces for ten minutes.
+// key's counts for today, nonces for ten minutes, and when the servers that want introducing
+// were first and last connected, so it can introduce them to each other.
 
 import type { Signer } from './signed'
 
@@ -14,6 +15,11 @@ const NONCE_KEPT = 10 * 60 * 1000
 const FLUSH_AFTER = 60 * 1000
 const BOX_SIGNED = new TextEncoder().encode('humpback-echo-box:')
 const KEY_ID = /^[0-9a-f]{32}$/
+const DAY = 24 * 60 * 60 * 1000
+const MOST_MET = 3 // servers in one introduction
+const LONG_KNOWN = 30 * DAY
+const KNOWN = 7 * DAY
+const LET_GO = 3 * DAY // a server not connected for this long is forgotten
 
 /** A connected server, as kept with its connection. */
 export interface Peer {
@@ -22,6 +28,13 @@ export interface Peer {
   box: string
   boxSignature: string
   group: string | null // the network it connects from, as a group only (`group`)
+  open?: boolean // it wants introducing: it's introduced to others, and others to it
+}
+
+/** When a server that wants introducing was first and last connected. */
+interface Seen {
+  first: number
+  last: number
 }
 
 export interface Socket {
@@ -32,6 +45,7 @@ export interface Socket {
 export interface Sockets {
   find(keyId: string): { socket: Socket; peer: Peer } | undefined
   count(): number
+  peers(): Peer[]
 }
 
 /** Where the buoy keeps the little it keeps (the Durable Object's storage). */
@@ -128,7 +142,14 @@ export class Hub {
   }
 
   /** Whether a server may connect. Throws `Refused` when it may not. */
-  async admit(signer: Signer, box: string, boxSignature: string, now: number, from: string | null = null): Promise<Peer> {
+  async admit(
+    signer: Signer,
+    box: string,
+    boxSignature: string,
+    now: number,
+    from: string | null = null,
+    open = false,
+  ): Promise<Peer> {
     if (!(await boxSigned(signer.key, box, boxSignature))) throw new Refused(401, 'Not signed as it should be.')
     const nonce = `n:${signer.nonce}`
     if ((await this.store.get<number>(nonce)) !== undefined) throw new Refused(401, 'Not signed as it should be.')
@@ -143,7 +164,11 @@ export class Hub {
       throw new Refused(503, 'This buoy is full.')
     }
     used.connects += 1
-    return { keyId: signer.keyId, key: signer.key, box, boxSignature, group: await this.group(from) }
+    if (open) {
+      const seen = await this.store.get<Seen>(`k:${signer.keyId}`)
+      await this.store.put(`k:${signer.keyId}`, { first: seen?.first ?? now, last: now })
+    }
+    return { keyId: signer.keyId, key: signer.key, box, boxSignature, group: await this.group(from), open }
   }
 
   /** Which network an address connects from, as a group and nothing more: the same for
@@ -193,26 +218,19 @@ export class Hub {
       } catch {
         asked = null
       }
+      if (asked !== null && typeof asked === 'object' && 'introduce' in asked) {
+        if (this.over(used, size)) return refuse('allowance')
+        this.count(used, size)
+        const picked = await this.introduce(from, now)
+        reply.send(JSON.stringify({ introduced: picked.map(foundOf) }))
+        return
+      }
       const look = (asked as { look?: unknown } | null)?.look
       if (typeof look !== 'string' || !KEY_ID.test(look)) return refuse('malformed')
       if (this.over(used, size)) return refuse('allowance', look)
       this.count(used, size)
-      const found = this.sockets.find(look)
-      reply.send(
-        JSON.stringify(
-          found
-            ? {
-                found: {
-                  key_id: found.peer.keyId,
-                  key: found.peer.key,
-                  box: found.peer.box,
-                  box_signature: found.peer.boxSignature,
-                  group: found.peer.group ?? null,
-                },
-              }
-            : { away: look },
-        ),
-      )
+      const there = this.sockets.find(look)
+      reply.send(JSON.stringify(there ? { found: foundOf(there.peer) } : { away: look }))
       return
     }
 
@@ -236,6 +254,30 @@ export class Hub {
     }
   }
 
+  /** Up to three connected servers that want introducing, never the asker: one first
+   * connected more than thirty days ago, one seven to thirty days ago, and one at random,
+   * from different networks where it can. A burst of new servers can't fill an answer. */
+  async introduce(asker: Peer, now: number): Promise<Peer[]> {
+    const seen = await this.store.list<Seen>('k:')
+    const others = this.sockets.peers().filter((peer) => peer.open && peer.keyId !== asker.keyId)
+    const age = (peer: Peer) => now - (seen.get(`k:${peer.keyId}`)?.first ?? now)
+    const picked: Peer[] = []
+    const groups = new Set<string>()
+    const take = (pool: Peer[]) => {
+      const left = pool.filter((peer) => !picked.includes(peer))
+      const apart = left.filter((peer) => peer.group === null || !groups.has(peer.group))
+      const from = apart.length ? apart : left
+      if (!from.length || picked.length >= MOST_MET) return
+      const peer = from[Math.floor(Math.random() * from.length)] as Peer
+      picked.push(peer)
+      if (peer.group !== null) groups.add(peer.group)
+    }
+    take(others.filter((peer) => age(peer) > LONG_KNOWN))
+    take(others.filter((peer) => age(peer) >= KNOWN && age(peer) <= LONG_KNOWN))
+    while (picked.length < Math.min(MOST_MET, others.length)) take(others)
+    return picked
+  }
+
   private over(used: Used, size: number) {
     return used.messages + 1 > this.limits.messagesADay || used.bytes + size > this.limits.bytesADay
   }
@@ -245,15 +287,27 @@ export class Hub {
     used.bytes += size
   }
 
-  /** Today's counts kept, and nonces past their ten minutes let go. */
+  /** Today's counts kept, nonces past their ten minutes let go, and servers that want
+   * introducing forgotten three days after they were last connected. */
   async flush(now: number): Promise<void> {
     const counts = await this.today(now)
     this.dirty = false
     await this.store.put('counts', counts)
     const nonces = await this.store.list<number>('n:')
     const gone = [...nonces].filter(([, until]) => until <= now).map(([key]) => key)
+    const seen = await this.store.list<Seen>('k:')
+    for (const peer of this.sockets.peers()) {
+      const was = seen.get(`k:${peer.keyId}`)
+      if (peer.open && was) {
+        was.last = now
+        await this.store.put(`k:${peer.keyId}`, was)
+      }
+    }
+    gone.push(...[...seen].filter(([, was]) => was.last < now - LET_GO).map(([key]) => key))
     if (gone.length) await this.store.delete(gone)
-    if (nonces.size > gone.length) this.touch(now)
+    // (Connected servers are marked seen whenever this runs, so one is only let go once
+    // it has been away three days.)
+    if (nonces.size > gone.filter((key) => key.startsWith('n:')).length) this.touch(now)
   }
 
   /** What anyone may see of the buoy: never a key id or an address. */
@@ -271,6 +325,17 @@ export class Hub {
         bytes: all.reduce((sum, used) => sum + used.bytes, 0),
       },
     }
+  }
+}
+
+/** What the buoy says of a connected server: what lets the asker check its box key itself. */
+function foundOf(peer: Peer) {
+  return {
+    key_id: peer.keyId,
+    key: peer.key,
+    box: peer.box,
+    box_signature: peer.boxSignature,
+    group: peer.group ?? null,
   }
 }
 

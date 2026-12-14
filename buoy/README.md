@@ -4,7 +4,8 @@ The service behind [page 13 of the specification](../spec/13-buoys.md): servers 
 address of their own reach each other through it. Each connects out with a WebSocket,
 signed with its network key, and the buoy passes sealed messages between them. It can't
 read them, keeps no logs, and keeps nothing about who sends to whom: only each key's
-counts for today, and nonces for ten minutes.
+counts for today, nonces for ten minutes, and when servers that want introducing were
+first and last connected. It introduces those servers to each other, three at a time.
 
 It is one Cloudflare Worker and one Durable Object, which holds every connection. With
 the hibernation API, a buoy nobody is talking through costs nothing.
