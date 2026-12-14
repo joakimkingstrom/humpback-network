@@ -4,12 +4,12 @@
 outline.*
 
 A library is shared with named people at a paired server, never with a server as a whole,
-and never with servers that haven't been paired. A fixed, small number of people (ten) may
-be given a library, and a person accepts a fixed, small number (ten).
+and never with servers that haven't been paired. A library may be shared with a fixed, small number of people
+(ten), and a person accepts a fixed, small number of libraries (ten).
 
 **The catalogue is copied; the music isn't.** The receiving server keeps a copy of what the
 library holds, so its people can browse and search it as their own. A track is played
-straight from the giving server, with a short-lived link the receiving server asked for on
+straight from the sharing server, with a short-lived link the receiving server asked for on
 the listener's behalf. Nothing passes through the receiving server.
 
 The requests, all [signed](02-signed-requests.md) and on a person's behalf:
@@ -20,7 +20,7 @@ The requests, all [signed](02-signed-requests.md) and on a person's behalf:
 | `POST /federation/shares/changed` | "Who it's shared with has changed": ask again |
 | `GET /federation/people` | The names its people sign in with, to pick from: only when its admin lets the asking server see them (else 403) |
 | `GET /federation/people/known?name=<name>` | Whether someone there signs in with that name, case aside: asked before sharing with it |
-| `GET /federation/catalogue` | Artists, albums and tracks, a page at a time |
+| `GET /federation/catalogue` | Artists, albums, and tracks, a page at a time |
 | `GET /federation/analysis` | The sound analysis of the library's tracks |
 | `GET /federation/picture/<sha1>` | A cover or an artist's picture |
 | `POST /federation/stream` | A link to play one track, good for an hour |

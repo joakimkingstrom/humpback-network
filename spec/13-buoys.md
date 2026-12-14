@@ -142,7 +142,7 @@ buoy said the message was from, and answers, sealed to that server's box key:
 ```
 
 **What a server says of itself** through a buoy, at `GET /.well-known/humpback`, is its
-network key alone: never a name, an address or another key it has, which would tie it to
+network key alone: never a name, an address, or another key it has, which would tie it to
 the server known elsewhere. `open` is in `supports` while it takes part in humpback.network.
 
 ```json
@@ -155,10 +155,10 @@ What may be asked is what servers ask each other anyway, within the sizes each p
 gives. Never music and never images: artwork goes as a reference that each server
 fetches itself.
 
-## What a buoy sees, keeps and shows
+## What a buoy sees, keeps, and shows
 
 **Sees**: which keys connect and from which IP address (a VPN's, when the server uses
-one), which keys send to which, how much and when. Not what is said.
+one), which keys send to which, how much, and when. Not what is said.
 
 **Keeps**: for each key, today's counts; nonces, for ten minutes; the key it makes groups
 with. For each server connected with `Humpback-Open: 1`, its key id and when it was first

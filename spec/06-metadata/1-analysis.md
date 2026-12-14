@@ -1,8 +1,8 @@
 # 6.1. The sound analysis
 
 Analysing a library takes days: every track is decoded and run through models that turn
-its sound into numbers. A server that has done it can give what it worked out to servers
-that hold the same recordings, so they have "sounds like", radios and levelling long
+its sound into numbers. A server that has done it can share what it worked out with servers
+that hold the same recordings, so they have "sounds like", radios, and levelling long
 before their own analyser gets there, or with no analyser at all.
 
 Unlike an answer from a source ([page 9](../09-earned-trust.md)), an analysis can be checked
@@ -22,11 +22,11 @@ A model's name is the analyser's own name for it (for example
 `discogs_track_embeddings-effnet-bs64-1`). Besides the models, an analysis has a
 **version**: a number raised whenever the measurements or styles would come out
 differently. A server may hold several models' numbers for a track; it goes by one of
-them for each kind, and that is the one it gives.
+them for each kind, and that is the one it shares.
 
 ## What's on offer
 
-A server that gives its analysis says so in its record of itself
+A server that shares its analysis says so in its record of itself
 ([page 10](../10-census.md)), in one more field:
 
 ```json
@@ -37,8 +37,8 @@ A server that gives its analysis says so in its record of itself
 }
 ```
 
-`tracks` is how many recordings it has analysed and can give. The field is left out by a
-server that gives none. Since records are passed on ([page 6.5](5-records.md)), a server
+`tracks` is how many recordings it has analysed and can share. The field is left out by a
+server that shares none. Since records are passed on ([page 6.5](5-records.md)), a server
 learns which ways of analysing exist on the network, and how much there is of each,
 without asking anyone. Like everything in that record it is the server's word about
 itself, counted once the server has standing.
@@ -50,8 +50,8 @@ POST /federation/open/analysis
 ```
 
 signed like a meeting, with the asker's key in the body (`key`). Three of these follow a
-meeting without taking another place in the round ([limits](../03-limits.md)). What's given
-counts against the day's budget. A server that gives no analysis answers 404.
+meeting without taking another place in the round ([limits](../03-limits.md)). What's shared
+counts against the day's budget. A server that shares no analysis answers 404.
 
 Recordings are named by their **MusicBrainz recording ID**, and sorted into 256 buckets
 by the first byte of the SHA-256 of that ID (as text).
@@ -88,10 +88,10 @@ asker goes by for each kind (left out, or empty, by an asker that has none yet):
 `numbers` are little-endian 16-bit floats, base64. A kind is left out when the asker
 named another model for it than the giver's.
 
-A server gives **only its own analysis of its own files**. What it was given by others
+A server shares **only its own analysis of its own files**. What others shared with it
 isn't passed on, so a wrong analysis can't travel further than the server that made it.
 
-## Taking
+## Requesting
 
 - **Of whom.** Only of a server with standing, whose record says it has an analysis by
   the version and the `effnet_track` model the asker goes by. An asker with no analysis
@@ -110,24 +110,24 @@ them. That is the price of not fetching whole buckets of numbers that aren't nee
 
 ## Until the asker's own
 
-What's given stands in until the asker's own analyser has heard the track. Then:
+What's shared stands in until the asker's own analyser has heard the track. Then:
 
-1. Its own analysis takes the place of what was given.
-2. The given `effnet_track` numbers are held up against its own for the track, among up
+1. Its own analysis takes the place of what was shared.
+2. The shared `effnet_track` numbers are held up against its own for the track, among up
    to 50 other tracks of its own. If hardly any of those (a tenth at most) are more like
-   the track than the given numbers are, the answer was **right**, and counts for the
+   the track than the shared numbers are, the answer was **right**, and counts for the
    giver as a checked answer does. If half or more are, the numbers were some other
    music's: a **mismatch**, counted against the giver like a wrong answer from a source,
    with the same rules for stopping a server ([page 9](../09-earned-trust.md)). In between,
    nothing is said either way.
 
-A server that is stopped has everything it gave taken out; those tracks wait for the
+A server that is stopped has everything it shared removed; those tracks wait for the
 asker's own analyser, or for another server.
 
 A server that has analysed nothing of its own can't check, so one giver isn't enough for
-it. It holds what each server gives apart, each under the giver's own key, and goes by
+it. It holds what each server shares apart, each under the sharing server's own key, and goes by
 nothing of it until servers with standing on three unrelated networks
-([page 9](../09-earned-trust.md)) gave numbers alike for the track: a cosine of 0.9 or more
+([page 9](../09-earned-trust.md)) shared numbers alike for the track: a cosine of 0.9 or more
 between their numbers of the same model. It then uses the numbers most like the others'.
 The numbers needn't be the same to the letter: two masters of one recording differ a
 little. Once the server has analysed music of its own, one giver is enough again, since
@@ -146,7 +146,7 @@ POST /federation/open/dials
 ```
 
 signed like a meeting, with the asker's key in the body (`key`). One follows a meeting;
-what's given counts against the day's budget. A server that gives no analysis answers 404:
+what's shared counts against the day's budget. A server that shares no analysis answers 404:
 the dials go by the same choice.
 
 ```json
@@ -157,8 +157,8 @@ Each item is the dial, the model's name ([Models](#models)), how many answers na
 track, how often the dial agreed with answers it wasn't taught with (0 to 1), and the
 direction: a unit vector as little-endian float32s, in base64.
 
-A server gives a dial only once 20 answers or more named a track and its direction by
-CLAP's numbers alone agrees with 70% or more of the answers held back from it. It gives
+A server shares a dial only once 20 answers or more named a track and its direction by
+CLAP's numbers alone agrees with 70% or more of the answers held back from it. It shares
 **only what its own listeners taught**: the dial taught by its own answers alone, never
 one that went by the network.
 
@@ -179,10 +179,10 @@ them, and goes by it only while nothing taught at home agrees better.
 
 *Written; not yet in use between servers.*
 
-Paired servers ([page 4](../04-pairing.md)) give each other their analysis too, with no
+Paired servers ([page 4](../04-pairing.md)) share their analysis with each other too, with no
 library shared: by recording, as above, in signed requests
-([page 2](../02-signed-requests.md)). Each side has a switch for each pairing. A server gives
-its analysis to a paired server until its admin turns that off, and takes a paired
+([page 2](../02-signed-requests.md)). Each side has a switch for each pairing. A server shares
+its analysis with a paired server until its admin turns that off, and requests a paired
 server's only once its admin turns that on.
 
 ### The summary
@@ -191,7 +191,7 @@ server's only once its admin turns that on.
 GET /federation/analysis/summary[?known=<version>]
 ```
 
-What the server has to give: the recordings its own analyser has heard, in a Bloom filter
+What the server has to share: the recordings its own analyser has heard, in a Bloom filter
 over their recording IDs, made as metadata's summary is
 ([page 6](../06-metadata.md#the-summary)), with the version and models of its analysis:
 
@@ -206,9 +206,9 @@ over their recording IDs, made as metadata's summary is
 }
 ```
 
-`version` changes when what the server has to give does. Sent back as `known` when nothing
-has, the answer is only `version`, `"same": true` and `analysis`. A server that gives the
-asker nothing (its admin turned that off, or it has analysed nothing of its own) answers
+`version` changes when what the server has to share does. Sent back as `known` when nothing
+has, the answer is only `version`, `"same": true`, and `analysis`. A server that shares nothing
+with the asker (its admin turned that off, or it has analysed nothing of its own) answers
 `"count": 0` and `"analysis": null`.
 
 ### The analysis
@@ -227,9 +227,9 @@ answer is a **pack**, as metadata's are: one text, signed by the server that mad
 
 The text is `{"from": "<its key id>", "made": "<time>", "version": 1, "models": {…},
 "items": [ … ]}`, its items as [above](#asking). A pack is at most 8,000,000 characters.
-A server that gives the asker nothing answers 403.
+A server that shares nothing with the asker answers 403.
 
-### Taking
+### Requesting
 
 - **When.** Every hour at most. The asker asks for the recordings it holds that nothing
   has analysed yet, those the summary may hold. What the summary said "maybe" to and the
@@ -238,23 +238,23 @@ A server that gives the asker nothing answers 403.
   `from` is its key id.
 - **Believed at once**, when the pack was made by the version and `effnet_track` model the
   asker goes by. Its admin chose to trust that server. An asker with no analysis of its
-  own takes the first way of analysing it's given as its own, as above.
+  own takes the first way of analysing it receives as its own, as above.
 - **Checked** as [above](#until-the-askers-own), once the asker's own analyser hears the
   track, and counted for or against the pairing. When three or more were mismatches, and
-  more than a tenth of what was checked, everything the server gave is taken out and
-  nothing more is taken from it until the admin turns it on again.
-- **Taken out** whole too when the admin turns taking off, or the pairing ends from
+  more than a tenth of what was checked, everything the server shared is removed and
+  nothing more is requested from it until the admin turns it on again.
+- **Removed** whole too when the admin turns off requesting, or the pairing ends from
   either side.
 
-As on humpback.network, a server gives only its own analyser's work, so nothing given
+As on humpback.network, a server shares only its own analyser's work, so nothing shared
 between paired servers goes further. Asking tells the paired server which recordings the
 asker holds and hasn't analysed: the same price as above, paid to a server its admin
 chose.
 
 ### What listeners taught the dials
 
-With a switch of its own for each pairing, given until the admin turns it off and taken
-once the admin turns it on:
+With a switch of its own for each pairing, shared until the admin turns it off and
+requested once the admin turns it on:
 
 ```
 GET /federation/dials
@@ -268,13 +268,13 @@ The answer is a pack, signed over `humpback-dials:` and the text:
 
 The text is `{"from": "<its key id>", "made": "<time>", "items": [ … ]}`, its items as
 [above](#what-listeners-taught-the-dials), and as above only what the server's own
-listeners taught. 403 when it gives the asker nothing. The request names nothing, so
+listeners taught. 403 when it shares nothing with the asker. The request names nothing, so
 there's no summary.
 
 - **Taking**: once a day at most, read as above. What the server said before is replaced.
 - **Using it**: as above, and before what humpback.network agrees on. Several paired
   servers: the mean of their directions, at length one.
-- **Taken out** when the admin turns taking off, or the pairing ends: the dials go by
+- **Removed** when the admin turns off requesting, or the pairing ends: the dials go by
   what's left at their next update.
 
 Nothing can show a direction wrong (a dial's own answers only say how well it does), so

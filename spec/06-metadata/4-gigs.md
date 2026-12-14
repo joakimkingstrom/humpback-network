@@ -58,7 +58,7 @@ A server gathers the gigs its people share into one record and signs it:
 - The record is JSON with sorted keys and no spaces. The signature is Ed25519, by the
   server's key, over `humpback-gigs:` followed by the record's bytes.
 
-It is given to servers that meet this one and passed on by them as it was signed
+It is shared with servers that meet this one and passed on by them as it was signed
 ([page 6.5](5-records.md)), as kind `gigs`: so a gig reaches the network in a few rounds,
 not one meeting at a time.
 
@@ -77,7 +77,7 @@ ever the word of the server that signed it.
 
 - Gigs are shown only from servers with [standing](../09-earned-trust.md), from records no
   older than a week, and marked as shared by another server.
-- The same gig told of by several servers (the same day, first act and venue) is shown
+- The same gig told of by several servers (the same day, first act, and venue) is shown
   once.
 - A gig from another server is never put in a server's **own** record: that holds only
   what its own people shared. The other server's record is passed on whole, under that
@@ -93,11 +93,11 @@ learns where anyone is or what they listen to.
 
 *Written; not yet in use between servers.*
 
-Paired servers ([page 4](../04-pairing.md)) give each other their records too, in signed
+Paired servers ([page 4](../04-pairing.md)) share their records with each other too, in signed
 requests ([page 2](../02-signed-requests.md)), whether or not they take part in
 humpback.network. Each side has a switch for each pairing, as for the analysis
-([page 6.1](1-analysis.md#between-paired-servers)): given until the admin turns it off,
-taken once the admin turns it on.
+([page 6.1](1-analysis.md#between-paired-servers)): shared until the admin turns it off,
+requested once the admin turns it on.
 
 ```
 GET /federation/gigs
@@ -110,13 +110,13 @@ The answer is the server's own record, exactly as [above](#a-servers-record), si
 { "record": "<the record's text>", "signature": "<base64>" }
 ```
 
-403 when it gives the asker nothing. The request names nothing.
+403 when it shares nothing with the asker. The request names nothing.
 
 - **Taking**: every hour at most, read as above, signed with the paired server's own key,
   and kept when it's newer than the one held.
 - **Shown** as gigs from servers with standing are: from records no older than a week,
   marked as shared by another server, once where several tell of the same gig.
-- **Let go** when the admin turns taking off, or the pairing ends.
+- **Let go** when the admin turns off requesting, or the pairing ends.
 - Never passed on from there.
 
 ## Each person's choice

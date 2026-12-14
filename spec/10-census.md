@@ -3,7 +3,7 @@
 *In use, as each server's own view, with records passed on. A public page fed by an
 observer is still to come.*
 
-How many servers take part, and how many different tracks, albums and artists they hold
+How many servers take part, and how many different tracks, albums, and artists they hold
 between them, counted with no centre.
 
 ## A record each
@@ -28,9 +28,9 @@ record of itself about once an hour:
 | `key` | Its public key, base64: the key `from` is made from ([page 1](01-servers-and-keys.md)). So a server that has never met it can check the record. Records made before it was added leave it out |
 | `made` | When the record was made. Not in the future |
 | `version` | What the server runs, as it says: free text, 40 characters at most |
-| `counts` | Its library's tracks, albums and artists, and `answers`: what it has looked up at sources itself |
-| `sketches` | One for each of tracks, albums and artists (below) |
-| `analysis` | Left out, or what sound analysis the server has to give: its version, its models and how many recordings ([page 6.1](06-metadata/1-analysis.md)) |
+| `counts` | Its library's tracks, albums, and artists, and `answers`: what it has looked up at sources itself |
+| `sketches` | One for each of tracks, albums, and artists (below) |
+| `analysis` | Left out, or what sound analysis the server has to share: its version, its models, and how many recordings ([page 6.1](06-metadata/1-analysis.md)) |
 
 The record is JSON text, signed like a pack ([page 6](06-metadata.md)) but over
 `humpback-census:` followed by the text. It carries counts and sketches only: no name, no
@@ -38,7 +38,7 @@ address, nothing of what the library holds.
 
 ## Sketches
 
-Adding up every server's track count would count one track a thousand times. A sketch
+Adding up every server's track count would count one track 1,000 times. A sketch
 lets different things be counted across servers without anyone listing theirs.
 
 A sketch is a HyperLogLog with 1,024 registers, one byte each (so 1,024 bytes, then
@@ -56,16 +56,16 @@ within a few per cent. A sketch can't be turned back into a list of IDs.
 
 A register above 55 can't come from a hash: a record with one is refused.
 
-## Giving and taking
+## Sharing and requesting
 
-A server gives its record to servers that meet it, and they pass it on as it was signed
+A server shares its record with servers that meet it, and they pass it on as it was signed
 ([page 6.5](06-metadata/5-records.md)), as kind `census`.
 
 A server keeps a record when it reads as a record and the signature is by the server
 named in `from`: with the key it knows that server by, or, for a server it has never met,
 with the record's own `key`, which must be the one `from` is made from. It keeps one record
-a server, the newest. A record of a server never met is taken only from a server with
-standing ([below](#vouched-for)), and taking it doesn't make that server one to meet or
+a server, the newest. A record of a server never met is accepted only from a server with
+standing ([below](#vouched-for)), and accepting it doesn't make that server one to meet or
 ask.
 
 A server that would sooner not be counted leaves `census` out. That changes nothing else.
@@ -74,7 +74,7 @@ A server that would sooner not be counted leaves `census` out. That changes noth
 
 A record is a server's word about itself, and a sketch can be made up to look like a
 million tracks. So a server adds up its own record and those of servers that have
-**earned standing with it** ([page 9](09-earned-trust.md)); records older than thirty
+**earned standing with it** ([page 9](09-earned-trust.md)); records older than 30
 days aren't counted. A burst of new servers counts for nothing, as with metadata.
 
 ### Vouched for
@@ -84,8 +84,8 @@ A server passes on only its own records and those of servers with standing with 
 **vouches** for it. A record of a server the counting server hasn't checked itself, one it
 knows or one it has never met, is counted once **three servers with standing with it, on
 unrelated networks** ([page 9](09-earned-trust.md)), have each listed it within the last
-thirty days: the same rule as for agreeing on an answer. A server stopped here isn't
-counted, whoever vouches for it, and a vouch counts only while the server that gave it has
+30 days: the same rule as for agreeing on an answer. A server stopped here isn't
+counted, whoever vouches for it, and a vouch counts only while the server that shared it has
 standing.
 
 The figures are *as seen from one server*: two servers may show somewhat different
@@ -96,11 +96,11 @@ server showing them should say so.
 
 *Written; not yet in use between servers.*
 
-Paired servers ([page 4](04-pairing.md)) give each other their records too, in signed
+Paired servers ([page 4](04-pairing.md)) share their records with each other too, in signed
 requests ([page 2](02-signed-requests.md)), whether or not they take part in
 humpback.network. Each side has a switch for each pairing, as for the analysis
-([page 6.1](06-metadata/1-analysis.md#between-paired-servers)): given until the admin turns it off,
-taken once the admin turns it on. The same request gives the record of the library's
+([page 6.1](06-metadata/1-analysis.md#between-paired-servers)): shared until the admin turns it off,
+requested once the admin turns it on. The same request returns the record of the library's
 shape ([page 11](11-map.md#between-paired-servers)).
 
 ```
@@ -119,17 +119,17 @@ signature:
 ```
 
 Either is `null` when the server has none, or when its admin lets none go out: not
-counted, or not giving the library's shape. 403 when it gives the asker nothing. The
+counted, or not sharing the library's shape. 403 when it shares nothing with the asker. The
 request names nothing.
 
 - **Taking**: every hour at most. Each record is read as above, signed with the paired
   server's own key and named `from` it, and kept when it's newer than the one held. One
-  the server no longer gives goes.
+  the server no longer shares goes.
 - **Adding up**: a paired server's record is counted beside this server's own and those
-  of servers with standing, as soon as it's taken: the admin chose to take it. Records
-  older than thirty days aren't counted. A server that is both paired and met on
+  of servers with standing, as soon as it's requested: the admin chose to request it. Records
+  older than 30 days aren't counted. A server that is both paired and met on
   humpback.network counts once ([the network key](07-humpback-network.md#the-network-key)).
-- **Let go** when the admin turns taking off, or the pairing ends.
+- **Let go** when the admin turns off requesting, or the pairing ends.
 - Never passed on from there.
 
 A server off humpback.network shows its own figures and its paired servers': the same

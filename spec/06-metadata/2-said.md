@@ -1,4 +1,4 @@
-# 6.2. Similar artists, styles and moods
+# 6.2. Similar artists, styles, and moods
 
 Some of what's known about music has no source that can be asked again: which artists
 are like an artist, and the styles and moods of an artist or an album. A server has them
@@ -31,7 +31,7 @@ POST /federation/open/said
 
 signed like a meeting, with the asker's key in the body (`key`) and a `bucket` (0 to
 255): the first byte of the SHA-256 of the key's text. One of these follows a meeting
-without taking another place in the round ([limits](../03-limits.md)); what's given counts
+without taking another place in the round ([limits](../03-limits.md)); what's shared counts
 against the day's budget. A server that says nothing answers 404.
 
 ```json
@@ -41,10 +41,10 @@ against the day's budget. A server that says nothing answers 404.
 Everything the server says in that bucket, at most 1,000 keys. The request names no
 artist or album, so nothing in it says what the asker holds.
 
-A server gives **only its own word**: what its library came with. What it filled in from
+A server shares **only its own word**: what its library came with. What it filled in from
 other servers' agreement is never said on, so an agreement can't feed itself.
 
-## Taking
+## Requesting
 
 - Only of a server with standing ([page 9](../09-earned-trust.md)).
 - One bucket of one server once a week at most, the buckets with most use first.
@@ -84,7 +84,7 @@ recording's MusicBrainz ID. One follows a meeting.
 { "items": [["<recording id>", 184200], …] }
 ```
 
-At most 5,000 a bucket; only the server's own numbers, never one it took from the
+At most 5,000 a bucket; only the server's own numbers, never one it received from the
 network. Taken as above (servers with standing, a bucket a week, eight servers a
 recording, only recordings the asker has no number for).
 
@@ -97,12 +97,12 @@ counted, and can't move the result.
 
 *Written; not yet in use between servers.*
 
-Paired servers ([page 4](../04-pairing.md)) give each other the same: similar artists,
-styles, moods and popularity, in signed requests ([page 2](../02-signed-requests.md)).
-Between them it isn't agreement but one server's word, taken because an admin chose to.
+Paired servers ([page 4](../04-pairing.md)) share the same with each other: similar artists,
+styles, moods, and popularity, in signed requests ([page 2](../02-signed-requests.md)).
+Between them it isn't agreement but one server's word, accepted because an admin chose to.
 Each side has a switch for each pairing, as for the analysis
-([page 6.1](1-analysis.md#between-paired-servers)): given until the admin turns it off,
-taken once the admin turns it on.
+([page 6.1](1-analysis.md#between-paired-servers)): shared until the admin turns it off,
+requested once the admin turns it on.
 
 ```
 GET /federation/said/summary[?known=<version>]
@@ -117,7 +117,7 @@ for a recording's number:
 ```
 
 Sent back as `known` when nothing has changed, the answer is `{"version": …, "same":
-true}`. A server that gives the asker nothing answers with `"count": 0`.
+true}`. A server that shares nothing with the asker answers with `"count": 0`.
 
 ```
 POST /federation/said
@@ -132,8 +132,8 @@ and the text:
 
 The text is `{"from": "<its key id>", "made": "<time>", "items": [["similar/<id>",
 ["Thom Yorke", "Blur"]], ["popularity/<recording id>", 184200], …]}`: the keys asked for
-that it has its own word for, never what it filled in from elsewhere. 403 when it gives
-the asker nothing.
+that it has its own word for, never what it filled in from elsewhere. 403 when it shares
+nothing with the asker.
 
 - **Taking**: every hour at most, the keys the asker has a use for (as above: an artist
   or album with none of a kind, a track with no number) that the summary may hold. A
@@ -144,7 +144,7 @@ the asker nothing.
   of them say come first, then by where they stand in their lists; a number is the middle
   of theirs. It's marked as filled, so it's kept up as they change and never said on as
   the server's own.
-- **Taken out** when the admin turns taking off, or the pairing ends: what it filled goes,
+- **Removed** when the admin turns off requesting, or the pairing ends: what it filled goes,
   and is filled again only from what others say.
 
 Nothing can check it, so nothing goes further than one step.

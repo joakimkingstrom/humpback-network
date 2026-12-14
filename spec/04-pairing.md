@@ -38,8 +38,8 @@ The inviting server:
 1. Reads the signature as for any request, and checks it against the key *in the body*
    (the signer's key id must be that key's id).
 2. Refuses if the key is its own.
-3. Uses up the token: one that is unknown, used or expired is refused with `403`.
-4. Keeps the other server's name, address and key, and answers `200`:
+3. Uses up the token: one that is unknown, used, or expired is refused with `403`.
+4. Keeps the other server's name, address, and key, and answers `200`:
 
    ```json
    {"name": "Anna's music", "key_id": "<its key id>"}
@@ -61,8 +61,8 @@ person may do here.
 ## What's on offer
 
 `GET /federation/offer`, signed. How much of each kind of metadata
-([page 6](06-metadata.md)) the server gives the asking one, so its admin can decide what
-to take before taking any of it. Asked after a hello, and now and then after that:
+([page 6](06-metadata.md)) the server shares with the asking one, so its admin can decide what
+to request before requesting any of it. Asked after a hello, and now and then after that:
 
 ```json
 {"analysis": 97462, "said": 21380, "texts": 8204, "dials": 2, "gigs": 100, "figures": 2, "pictures": 1000}
@@ -72,14 +72,14 @@ to take before taking any of it. Asked after a hello, and now and then after tha
 |---|---|
 | `analysis` | Recordings with a sound analysis |
 | `said` | Artists it has similar artists for |
-| `texts` | Biographies, reviews and ratings |
-| `dials` | Dials its listeners have taught well enough to be given |
+| `texts` | Biographies, reviews, and ratings |
+| `dials` | Dials its listeners have taught well enough to be shared |
 | `gigs` | Gigs from today on |
 | `figures` | Records of its figures and library shape it lets go out |
 | `pictures` | Artists' pictures chosen: a header picture and a round one count as two |
 | `people` | Its people's accounts: only when it lets the asking server see who they are ([page 5](05-shared-libraries.md)) |
 
-A count is a whole number from 0 to 10⁹. `null` means the server doesn't give that kind
+A count is a whole number from 0 to 10⁹. `null` means the server doesn't share that kind
 to the asking one. A kind the asking server doesn't know is left out; one that's missing
 is unknown, not none. Anything but an object of these is refused.
 

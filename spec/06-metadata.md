@@ -3,11 +3,11 @@
 *In use between paired servers.*
 
 What one server has looked up at a source, another needn't. A server asks the servers it
-is paired with before it asks the source, and gives what it has looked up itself.
+is paired with before it asks the source, and shares what it has looked up itself.
 
 A **source** is anywhere a server looks metadata up. Today every kind below comes from
-MusicBrainz; other sources (LRCLIB for lyrics, SecondHandSongs for covers and so on) get
-kinds of their own as they're added. Nothing about claims, packs or checks is particular
+MusicBrainz; other sources (LRCLIB for lyrics, SecondHandSongs for covers, and so on) get
+kinds of their own as they're added. Nothing about claims, packs, or checks is particular
 to one source: a kind says which address it's asked at, and that's all.
 
 Taking another server's metadata is a choice its admin makes, server by server, and is off
@@ -135,7 +135,7 @@ Before asking for anything, a server fetches the other's summary of what it hold
 
   Bit `p` is bit `p mod 8` (counting from the lowest) of byte `p ÷ 8`.
 - A server asks only for keys whose places are all set. The filter never says "no" for a
-  key that is held; about one time in a hundred it says "maybe" for one that isn't.
+  key that is held; about one time in 100 it says "maybe" for one that isn't.
 
 ### The claims
 
@@ -154,7 +154,7 @@ simply absent.
 The receiver refuses the whole answer, and keeps nothing from it, unless:
 
 1. the signature is the sending server's, over `humpback-pack:` and the text;
-2. the text has `from`, `made` and `claims` and nothing else, and `from` is the sender;
+2. the text has `from`, `made`, and `claims`, and nothing else, and `from` is the sender;
 3. every claim was asked for, has its kind's `asked` address, and has exactly five fields;
 4. every value has its kind's shape, within its sizes.
 
@@ -162,7 +162,7 @@ The receiver refuses the whole answer, and keeps nothing from it, unless:
 
 *Added in draft 0.1.*
 
-A server also gives what it took from other servers, once it has had it for a while. The
+A server also shares what it received from other servers, once it has had it for a while. The
 time matters: it is how long that server's own checks had to catch a wrong answer.
 
 The asking server says how many days it wants (`held`, in the summary's query and the
@@ -201,7 +201,7 @@ From such a pack it keeps the claims it asked for and ignores the rest (a pack m
 someone else holds claims nobody here asked about). If any pack fails, nothing from the
 answer is kept.
 
-What is taken this way counts as the sending server's from then on: it is used and checked
+What is accepted this way counts as the sending server's from then on: it is used and checked
 as that server's own claims are, and a wrong one counts against the server that passed it
 on. It still records the maker, and a maker's pack can be passed on again by the same rule,
 waiting out the days at each server on the way.
@@ -210,15 +210,15 @@ waiting out the days at each server on the way.
 
 A server doesn't take another's word blindly.
 
-- About one claim in a hundred is also asked of the source, and a server's first claim
+- About one claim in 100 is also asked of the source, and a server's first claim
   always is.
 - A claim that doesn't match may be an honest edit at the source since. It is noted, the
   source's answer is used, and ten more of that server's claims are checked (first those
   from the same maker, when the claim was passed on).
 - A server with three or more mismatches that are more than a tenth of what was checked is
-  stopped: nothing more is taken until its admin says so. The signed packs with the
+  stopped: nothing more is requested until its admin says so. The signed packs with the
   mismatches are kept as evidence.
-- Everything a server gave can be taken out whole, because every claim keeps the server it
+- Everything a server shared can be removed whole, because every claim keeps the server it
   came from and the pack it came in.
 
 ### What counts as matching
@@ -227,7 +227,7 @@ A server doesn't take another's word blindly.
 |---|---|
 | `country` | The code is the same |
 | `members` | The same people, each with the same `current` |
-| `release` | Title, artist, label and each track's title are the same *text* (below); the type is the same; the first release date is the same or one says more of it than the other (`1997` and `1997-05-21`); the tracks are as many, with the same numbers; and at least half the genres given are still there (genres are votes, and drift) |
+| `release` | Title, artist, label, and each track's title are the same *text* (below); the type is the same; the first release date is the same or one says more of it than the other (`1997` and `1997-05-21`); the tracks are as many, with the same numbers; and at least half the genres given are still there (genres are votes, and drift) |
 | `cover` | `cover` and `work` are the same, and the artist named is among those the source lists |
 
 A check has three outcomes, not two:
@@ -235,7 +235,7 @@ A check has three outcomes, not two:
 - **same:** the rows above hold to the letter (genres aside);
 - **near:** they hold only by the looser reading below. The claim isn't right, so the
   checking server uses the source's own answer; but it must not count it towards stopping
-  the server that gave it, and needn't count it in that server's favour either;
+  the server that shared it, and needn't count it in that server's favour either;
 - **different:** a mismatch.
 
 **Near.** Sources are tidied all the time: an apostrophe added, an umlaut put right, a

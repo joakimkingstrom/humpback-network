@@ -8,7 +8,7 @@ Each server protects itself. No limit depends on another server behaving.
 
 A server answers each paired server a set number of requests an hour (600 unless its admin
 changes it; 0 answers nothing). Requests that come many at a time by their nature (a
-picture, a link to play a track) have an allowance of their own, twenty times that.
+picture, a link to play a track) have an allowance of their own, 20 times that.
 
 ## Busy, try later
 

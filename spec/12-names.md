@@ -101,7 +101,7 @@ nobody removes is cleared away within a day.
 - **It keeps no list for others to read.** Which names exist is not something it answers.
   (The certificate logs do, for names with a certificate.)
 - **It isn't an identity.** A person is known by their server's key. If the domain or the
-  service is ever lost, pairings, grants and standing are untouched; only the address
+  service is ever lost, pairings, grants, and standing are untouched; only the address
   needs replacing.
 
 ## Whoever runs it

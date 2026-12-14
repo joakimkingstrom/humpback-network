@@ -72,7 +72,7 @@ The receiver must refuse a request unless all of these hold:
 5. `created` is within 300 seconds of now.
 6. `keyid` is the key of a server it is paired with, and the signature checks out against
    that key.
-7. The nonce hasn't been seen from that server before. (Nonces need keeping for twenty
+7. The nonce hasn't been seen from that server before. (Nonces need keeping for 20
    minutes.)
 
 Whatever is wrong, the answer is the same `401`, so nothing is given away about which

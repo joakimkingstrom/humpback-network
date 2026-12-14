@@ -34,9 +34,9 @@ With these rules, on made-up networks:
 | 1,000 servers | 6 |
 | 10,000 servers | 8 |
 | 1,000, a fifth of them never answering | 6 |
-| 1,000, a fifth of them asking fifty servers a round and giving nothing | 9 |
+| 1,000, a fifth of them asking 50 servers a round and sharing nothing | 9 |
 
-No server answered more than six exchanges in any round. When a thousand servers all
+No server answered more than six exchanges in any round. When 1,000 servers all
 wanted the same new thing at once, about ten asked the source.
 
 The simulation covers load. It does not cover servers that pass on false packs; that is

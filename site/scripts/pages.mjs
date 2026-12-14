@@ -93,7 +93,7 @@ write(
 
 write(
   'about.md',
-  { title: 'About this specification', description: quoted('Examples, conventions and the licence.') },
+  { title: 'About this specification', description: quoted('Examples, conventions, and the licence.') },
   ['Examples', 'Conventions', 'Licence'].map((title) => `## ${title}\n\n${links(section(title), '')}`).join('\n\n'),
 )
 

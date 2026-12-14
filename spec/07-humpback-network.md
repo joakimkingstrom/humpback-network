@@ -120,7 +120,7 @@ asked through the buoy it names, never looked up. Any other a server must fetch 
 
 - over `https`;
 - when every address the host name resolves to is on the public internet (not private,
-  loopback, link-local or reserved ranges), connecting to an address it checked, not to a
+  loopback, link-local, or reserved ranges), connecting to an address it checked, not to a
   second lookup's answer;
 - without following redirects;
 - with short time limits and a cap on the size of the answer.
@@ -154,14 +154,14 @@ the same rules as any other: found at its address, with its key, saying it takes
 
 A server's admin may block another server by its key (by its address too, before it's met:
 the key found there is what's blocked; a buoy address names it). A blocked server is treated as one stopped for its
-answers ([page 9](09-earned-trust.md)): it's no neighbour, it's asked nothing, what it gave
-is taken out, and its requests are answered `403`, `meet` included. Unlike a stop, a block
+answers ([page 9](09-earned-trust.md)): it's no neighbour, it's asked nothing, what it shared
+is removed , and its requests are answered `403`, `meet` included. Unlike a stop, a block
 can be undone. A block is the admin's own: it isn't passed on.
 
 ## The day's budget
 
 What a server does with the network, asking and answering, may be held to a budget a day.
-The reference server counts megabytes, given and taken together (1,000 a day unless its
+The reference server counts megabytes, shared and requested together (1,000 a day unless its
 admin changes it), and requests, asked and answered together (50,000). With either spent
 it asks nobody until the next day (UTC) and answers `429` with `Retry-After` until then.
 So that strangers can't spend it all, servers without standing ([page 9](09-earned-trust.md))
@@ -182,8 +182,8 @@ it has itself seen of it ([page 9](09-earned-trust.md)):
 | `new` | None of the asker's answers has been checked there yet, or it isn't known there |
 | `checking` | Some have been checked, not enough for standing |
 | `standing` | It has standing there |
-| `long_standing` | It has had standing there for ninety days or more |
-| `doubted` | An answer of its didn't match the source there in the last fourteen days |
+| `long_standing` | It has had standing there for 90 days or more |
+| `doubted` | An answer of its didn't match the source there in the last 14 days |
 
 A server stopped there is answered `403` and told nothing more. The word is the answering
 server's own view; there is no rank for all. Counts aren't told: a server that knew how

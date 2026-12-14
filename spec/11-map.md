@@ -62,15 +62,15 @@ may make a record of its library's shape and sign it:
 
 - **`shares`** is one unsigned 16-bit number a cell, base64. They add up to exactly 65,535.
 - **An album counts once.** Each of an album's tracks carries an equal part of it, to the
-  cell the track falls in; a track with no album counts as one. A forty-track box set
+  cell the track falls in; a track with no album counts as one. A 40-track box set
   weighs what a single does.
 - **`albums`** is how many albums were counted. A library with fewer than 50 makes no
   record: its shape would say too much about what is in it.
 - The record is JSON with sorted keys and no spaces. The signature is Ed25519, by the
   server's key, over `humpback-map:` followed by the record's bytes.
 
-It is given to servers that meet this one and passed on by them as it was signed
-([page 6.5](06-metadata/5-records.md)), as kind `map`. A server whose admin has said no gives none.
+It is shared with servers that meet this one and passed on by them as it was signed
+([page 6.5](06-metadata/5-records.md)), as kind `map`. A server whose admin has said no shares none.
 
 A reader must refuse a record that isn't signed by the server named in `from`, whose shares
 don't add up, that says fewer than 50 albums, or whose time has no time zone or is more
@@ -80,12 +80,12 @@ than five minutes ahead.
 
 **The middle value** (the median) of that cell's share across the records a server holds
 from servers with [standing](09-earned-trust.md) there, of the same world, no older than
-thirty days. Not the sum:
+30 days. Not the sum:
 
 - a few servers can't make a cell look full, whatever they say of themselves,
-- a library of a million albums weighs what one of a thousand does.
+- a library of a million albums weighs what one of 1,000 does.
 
-A server keeps at most a thousand records. That many give the world's shares as well as
+A server keeps at most 1,000 records. That many give the world's shares as well as
 all of them would, so what a server holds doesn't grow with the network.
 
 Fewer than three records make no world to compare with.
@@ -103,18 +103,18 @@ worked out on its own server and is nobody else's business: nothing of it is sen
 A paired server's record of its library's shape comes in the same request as its census
 record ([page 10](10-census.md#between-paired-servers)), with the same switches. It's read
 and refused as [above](#a-servers-record), kept when it's newer than the one held, let go
-when the admin turns taking off or the pairing ends, and never passed on from there.
+when the admin turns off requesting or the pairing ends, and never passed on from there.
 
-Once taken, it is one of the records the world's share of a cell is the middle value of,
-beside those of servers with standing: the admin chose to take it. A server that is both
+Once requested, it is one of the records the world's share of a cell is the middle value of,
+beside those of servers with standing: the admin chose to request it. A server that is both
 paired and met on humpback.network counts once. Fewer than three records still make no
-world, so a server off humpback.network shows gaps once three paired servers have given
+world, so a server off humpback.network shows gaps once three paired servers have shared
 their shapes.
 
 ## What a record tells
 
 What kinds of music a library has much of, to about a thousandth of the map. Not which
-albums, artists or tracks, and not how many tracks. It is as public as the census record:
+albums, artists, or tracks, and not how many tracks. It is as public as the census record:
 any server of the network may come to hold it.
 
 ## Still to come

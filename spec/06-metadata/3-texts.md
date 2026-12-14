@@ -1,4 +1,4 @@
-# 6.3. Biographies, reviews and ratings
+# 6.3. Biographies, reviews, and ratings
 
 What's written about an artist or an album comes from a source that can be asked, such
 as Wikipedia. Asking takes several requests (from the MusicBrainz ID to the page, then
@@ -16,13 +16,13 @@ A key names an artist or an album by MusicBrainz ID: `artist/<artist id>` or
 
 | Field | |
 |---|---|
-| source | Where the text is from: `wikipedia`, `lastfm`, `discogs` or `critiquebrainz` |
+| source | Where the text is from: `wikipedia`, `lastfm`, `discogs`, or `critiquebrainz` |
 | language | `en` so far |
 | revision | The revision of the source's page the text was taken from, as the source gives it; empty where it gives none |
 | hash | SHA-256, in hex, of the page's address, a line feed, and the text, as UTF-8 |
 | length | Characters in the text, 20,000 at most |
 
-What each source's text is, its address, its revision and its licence:
+What each source's text is, its address, its revision, and its licence:
 
 | Source | About | Text | Address | Revision | Licence |
 |---|---|---|---|---|---|
@@ -40,8 +40,8 @@ POST /federation/open/texts
 ```
 
 signed like a meeting, with the asker's key in the body (`key`). Two of these follow a
-meeting without taking another place in the round ([limits](../03-limits.md)); what's given
-counts against the day's budget. A server that gives no texts answers 404.
+meeting without taking another place in the round ([limits](../03-limits.md)); what's shared
+counts against the day's budget. A server that shares no texts answers 404.
 
 **A bucket of the list**: `bucket` (0 to 255), the first byte of the SHA-256 of the
 key's text.
@@ -65,12 +65,12 @@ Creative Commons licence (`CC BY…` with a version); the other sources' are fix
 This request does name the artists and albums. A server that would rather not say can
 turn taking off and ask the source itself.
 
-A server gives **only texts it fetched from the source itself**, never one it took from
+A server shares **only texts it fetched from the source itself**, never one it received from
 another server, so an agreement can't feed itself. Texts from elsewhere (brought over
 from another program, written by a person) aren't passed on at all: passing a text on is
 publishing it, and only the source's licence says that's allowed.
 
-## Taking
+## Requesting
 
 - Only of a server with standing ([page 9](../09-earned-trust.md)).
 - One bucket of one server once a week at most, the buckets with most use first.
@@ -118,7 +118,7 @@ POST /federation/open/ratings
 
 signed like a meeting, with the asker's key in the body (`key`) and a `bucket`: the first
 byte of the SHA-256 of the album's MusicBrainz ID (release group). One follows a meeting;
-what's given counts against the day's budget. A server that gives no texts answers 404:
+what's shared counts against the day's budget. A server that shares no texts answers 404:
 ratings go by the same choice.
 
 ```json
@@ -130,7 +130,7 @@ Each item is the album, the source (`critiquebrainz` or `discogs` so far), the r
 only when it is the source's own page for the album
 (`https://critiquebrainz.org/release-group/<id>`, `https://www.discogs.com/master/<n>`),
 so no server can send a listener anywhere else. At most 5,000 a bucket, and only ratings
-the server looked up itself, never one it took from the network.
+the server looked up itself, never one it received from the network.
 
 Taken as texts are: of servers with standing, a bucket of a server once a week at most,
 only albums the asker has, eight servers' word an album and source at most.
@@ -150,11 +150,11 @@ replaced. When a server is stopped, the ratings that came with its word go.
 
 *Written; not yet in use between servers.*
 
-Paired servers ([page 4](../04-pairing.md)) give each other texts and ratings too, in signed
+Paired servers ([page 4](../04-pairing.md)) share texts and ratings with each other too, in signed
 requests ([page 2](../02-signed-requests.md)). Between them it isn't agreement but one
-server's word, taken because an admin chose to. Each side has a switch for each pairing,
-as for the analysis ([page 6.1](1-analysis.md#between-paired-servers)): given until the
-admin turns it off, taken once the admin turns it on. Texts are still held up against
+server's word, accepted because an admin chose to. Each side has a switch for each pairing,
+as for the analysis ([page 6.1](1-analysis.md#between-paired-servers)): shared until the
+admin turns it off, requested once the admin turns it on. Texts are still held up against
 the source.
 
 ```
@@ -165,7 +165,7 @@ A summary of the keys the server has something of its own for, made as metadata'
 ([page 6](../06-metadata.md#the-summary)) and answered as on
 [page 6.2](2-said.md#between-paired-servers). A key is the source, a colon, and what it's
 about: `wikipedia:artist/<id>` or `critiquebrainz:album/<id>` for a text,
-`discogs:rating/<release group id>` for a rating. A server that gives the asker nothing
+`discogs:rating/<release group id>` for a rating. A server that shares nothing with the asker
 answers with `"count": 0`.
 
 ```
@@ -188,27 +188,27 @@ and what the server has for it:
 ["discogs:rating/<id>", { "rating": 8.6, "votes": 412, "page": "https://www.discogs.com/master/<n>" }]
 ```
 
-Only what it fetched or looked up itself, never what it took from humpback.network or
-another paired server. 403 when it gives the asker nothing.
+Only what it fetched or looked up itself, never what it received from humpback.network or
+another paired server. 403 when it shares nothing with the asker.
 
 - **Taking**: every hour at most, the keys the asker has a use for that the summary may
-  hold: texts as [above](#taking), and ratings of its albums from sources it hasn't
-  switched off, where it found none itself. Not what a paired server gave already. A
+  hold: texts as [above](#requesting), and ratings of its albums from sources it hasn't
+  switched off, where it found none itself. Not what a paired server shared already. A
   bucket's leftovers aren't asked for again for a week, unless the summary changes.
 - **Read strictly**, as above: a text's page has to be the source's and its licence one
   it can be shown under; a rating above 0 and at most 10, with at least one vote, and its
   page kept only when it's the source's page for the album.
 - **Using it**: as [above](#using-it), before what humpback.network agrees on, which
-  doesn't replace it. It's marked as from that server, so it's never given on as the
+  doesn't replace it. It's marked as from that server, so it's never passed on as the
   asker's own, and the source is asked when it would be due, as for texts from the
   network.
 - **Checking**: a few texts an hour are fetched from the source, as [above](#checking).
   Where the page is still at the revision given, the text has to be the same to the
   letter, and counts for or against the pairing. When three or more were mismatches, and
-  more than a tenth of what was checked, everything the server gave is taken out and
-  nothing more is taken from it until the admin turns it on again. Ratings aren't judged:
+  more than a tenth of what was checked, everything the server shared is removed and
+  nothing more is requested from it until the admin turns it on again. Ratings aren't judged:
   the source's own replaces them once it's asked.
-- **Taken out** when the admin turns taking off, or the pairing ends from either side.
+- **Removed** when the admin turns off requesting, or the pairing ends from either side.
 
 Asking names the artists and albums the asker has no text or rating for: the same price
 as above, paid to a server its admin chose.

@@ -20,7 +20,7 @@ A person has one account, on their own server. Elsewhere they are `name@server`.
 server never makes an account for them: it believes a request is on a person's behalf
 because that person's server signed it (see [signed requests](02-signed-requests.md)).
 
-A person's name is 1 to 255 characters with no whitespace, `@`, `"` or `\`.
+A person's name is 1 to 255 characters with no whitespace, `@`, `"`, or `\`.
 
 ## What a server says of itself
 
