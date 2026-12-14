@@ -1,6 +1,6 @@
 // Checking that a request was signed by the server it says it is from: the network's one
 // way of signing (spec page 2), with two differences. `Humpback-To` is the service's word,
-// such as `echo` (the service has no key of its own), and the signer's public key comes along in
+// such as `buoy` (the service has no key of its own), and the signer's public key comes along in
 // `Humpback-Key`, since the service has never met the server before. The key needn't be
 // covered by the signature: it has to hash to the key id that is.
 

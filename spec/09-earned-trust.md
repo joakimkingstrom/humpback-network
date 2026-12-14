@@ -134,8 +134,8 @@ with standing give it alike, from unrelated networks**:
   servers share, such as `humpback.network`, a dynamic-DNS name or `co.uk`, the label
   before it is the owner's). Being related carries over: a server on one's network and
   under another's name makes all three one. A server whose address can't be resolved
-  doesn't count. A server reached through an echo goes by the group the echo puts it in
-  ([page 13](13-echoes.md)), and by no name; one the echo gives no group doesn't count.
+  doesn't count. A server reached through a buoy goes by the group the buoy puts it in
+  ([page 13](13-buoys.md)), and by no name; one the buoy gives no group doesn't count.
 
 This is only what a server can see for itself. One person running servers on different
 networks under different names looks unrelated; what holds that back is the cost of

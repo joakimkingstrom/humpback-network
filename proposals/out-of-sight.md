@@ -2,7 +2,7 @@
 
 *A proposal, 13 December 2026. Not part of the specification, and nothing here is built.
 Its companion is [Through friends](through-friends.md). Revised the same day with your
-design: paired servers directly, everything else through echoes (7) from a container of
+design: paired servers directly, everything else through buoys (7) from a container of
 its own, a key for the network (6), and signing in with OIDC (1).*
 
 How a server can take part without giving away where it is, and how the network can be
@@ -12,7 +12,7 @@ opened without anybody publishing their own server.
 now:
 
 - **1**, Cloudflare Access in front, with service tokens between friends;
-- **7**, echoes (relays), for friends who can't reach each other.
+- **7**, buoys (relays), for friends who can't reach each other.
 
 The rest are for when humpback.network itself opens.
 
@@ -40,7 +40,7 @@ And somebody has to publish the first address before anyone can get in.
 | 4 | Telling servers apart | Hidden servers neither break agreement nor make it cheap | Page 9 | Medium |
 | 5 | Asking only | Taking part with no address at all | Page 7; a setting | Small |
 | 6 | A key for the network | Nothing links the server on the network to the one its friends know | Page 1; a second key | Medium |
-| 7 | Echoes (relays) | Reaching the network without a domain, a tunnel, an open port or giving away an address | A new page; a container; a service | Large |
+| 7 | Buoys (relays) | Reaching the network without a domain, a tunnel, an open port or giving away an address | A new page; a container; a service | Large |
 | 8 | Meeting points | Getting in without anybody publishing their own server | Page 7; a service | Medium |
 
 ## Who sees what
@@ -161,7 +161,7 @@ buckets, and the rest.
 
 **Other ways to have a second address**: Tailscale Funnel on a second Tailscale node (it
 has its own name, and the home IP stays hidden), a small virtual server forwarding over
-WireGuard, or an echo (7). A name under `humpback.network`
+WireGuard, or a buoy (7). A name under `humpback.network`
 ([page 12](../spec/12-names.md)) points straight at an IP, so it hides nothing.
 
 **Spec.**
@@ -200,7 +200,7 @@ SOCKS5 it sends the address itself; with HTTP it sends CONNECT to the address an
 for the name. The local resolver learns which network hosts the server looks up, but not
 what it asks them.
 
-**In a container of its own.** With echoes (7), everything for the network leaves from a
+**In a container of its own.** With buoys (7), everything for the network leaves from a
 second container, and the proxy setting goes there.
 
 **It never goes round the proxy.** When the proxy can't be reached, network requests fail
@@ -288,7 +288,7 @@ With 3, the network sees a key and nothing else.
 sends neither is asking only: it's never named in `servers` and never taken up. The same
 goes for the request bodies on pages 9 and 6.5 to 17.
 
-A network of askers alone would have nothing to ask. Echoes and meeting points (7 and 8)
+A network of askers alone would have nothing to ask. Buoys and meeting points (7 and 8)
 make giving easy enough that asking only should stay the exception.
 
 ## 6. A key for the network
@@ -315,13 +315,13 @@ starts its standing again.
 **Decided** (13 December): every server gets one. It's kept in the network's own container
 (7), apart from the server's own key.
 
-## 7. Echoes
+## 7. Buoys
 
-*Rewritten 13 December 2026 with your design. Relays are called echoes; "buoy" is kept for
+*Rewritten 13 December 2026 with your design. Relays are called buoys; "buoy" is kept for
 something else.*
 
 For reaching the rest of the network without a domain, a tunnel or an open port, and
-without giving away an address. Paired servers still reach each other directly. An echo is
+without giving away an address. Paired servers still reach each other directly. A buoy is
 for everything else, and for friends who can't reach each other.
 
 **A container of its own.** Network traffic leaves from a second container next to
@@ -330,62 +330,62 @@ Humpback, which may have its own address on the home network (Docker's `macvlan`
 router, should there ever be a problem. The container holds:
 
 - the network key (6), never the server's own key, which stays with Humpback for pairing;
-- the connection out to an echo;
+- the connection out to a buoy;
 - the proxy setting (3), for leaving through a VPN as well.
 
 Humpback hands it what the network asks for and what it's willing to give, over Docker's
 internal network.
 
-**Connecting.** The container opens a WebSocket out to `wss://echo.humpback.network/connect`,
+**Connecting.** The container opens a WebSocket out to `wss://buoy.humpback.network/connect`,
 the request signed with the network key as on [page 2](../spec/02-signed-requests.md),
-with `Humpback-To: echo`. Servers connected to the echo reach each other by network key
-id, in messages down those connections ([page 13](../spec/13-echoes.md)). Servers with an
-address of their own asking one that has only an echo (an address `/r/<network key id>`
-at the echo) come later.
+with `Humpback-To: buoy`. Servers connected to the buoy reach each other by network key
+id, in messages down those connections ([page 13](../spec/13-buoys.md)). Servers with an
+address of their own asking one that has only a buoy (an address `/r/<network key id>`
+at the buoy) come later.
 
 **Encrypted end to end.** Requests today are signed but not encrypted, and what a server
-asks about (which recordings, which albums) says what its library holds. Through an echo,
+asks about (which recordings, which albums) says what its library holds. Through a buoy,
 each request and answer is encrypted to the other server (HPKE, RFC 9180), to an X25519
-key published beside its network key and signed by it. The echo sees only:
+key published beside its network key and signed by it. The buoy sees only:
 
 - which network keys talk to each other,
 - how much, and when.
 
-Not paths, not what's asked, not what's answered. Each end talks only to the echo, so
-neither sees the other's IP. The echo sees the container's IP, or a VPN's exit when the
+Not paths, not what's asked, not what's answered. Each end talks only to the buoy, so
+neither sees the other's IP. The buoy sees the container's IP, or a VPN's exit when the
 container uses one (3).
 
 **What goes through.** Metadata only: packs, records, the analysis, texts and ratings,
 dials. Never music, and never images: artwork goes as a reference (the source and the
 image's id there, at iTunes or the Cover Art Archive, say), and each server fetches the
 image itself. Friends who can't reach each other can give each other metadata through an
-echo, but not play each other's music.
+buoy, but not play each other's music.
 
 - A message is at most 8 MB, the largest pack the spec allows. (A Durable Object takes
   WebSocket messages of up to 32 MiB.)
-- Each kind keeps to the size its page gives it. The echo can't read what it passes, so
+- Each kind keeps to the size its page gives it. The buoy can't read what it passes, so
   the server receiving it refuses anything larger.
-- Each network key has a day's allowance at the echo, as well as its own budget.
+- Each network key has a day's allowance at the buoy, as well as its own budget.
 
 **Logging nothing, and how anyone would know.** Cheapest first:
 
-1. **Encryption**, as above, leaves an echo little to log: key ids, sizes and times.
-2. **Reproducible builds.** The echo's code is in this repo, and anyone who builds it
+1. **Encryption**, as above, leaves a buoy little to log: key ids, sizes and times.
+2. **Reproducible builds.** The buoy's code is in this repo, and anyone who builds it
    gets the same image hash. Every hash deployed goes into a public log (Sigstore's
-   Rekor) and onto the echo's public page. That shows what's said to run; it's still
+   Rekor) and onto the buoy's public page. That shows what's said to run; it's still
    trust.
-3. **Hardware attestation**, later. An echo on a confidential VM (AMD SEV-SNP or Intel
+3. **Hardware attestation**, later. A buoy on a confidential VM (AMD SEV-SNP or Intel
    TDX) or in an AWS Nitro Enclave: the chip signs a hash of what is running, and a
-   server checks that it matches a reproducible build before connecting. The echo's key is
+   server checks that it matches a reproducible build before connecting. The buoy's key is
    made inside and can't be copied out. That's proof, trusting the chip's maker. It costs
-   more, and Cloudflare Workers can't do it. Worth it once a foundation runs the echoes.
+   more, and Cloudflare Workers can't do it. Worth it once a foundation runs the buoys.
 
-**Open about itself.** A public page on humpback.network for each echo: its build hash,
+**Open about itself.** A public page on humpback.network for each buoy: its build hash,
 version, servers connected, traffic by the hour and uptime. Never key ids or addresses.
 
 **Who runs them.** You, to begin with. If it grows, a foundation paid for by donations.
-Anyone may run an echo, and a server chooses which it uses; `echo.humpback.network` is the
-default. An echo may refuse a key.
+Anyone may run a buoy, and a server chooses which it uses; `buoy.humpback.network` is the
+default. A buoy may refuse a key.
 
 **Traffic.** Estimates from the sizes the spec allows. Nothing has run between real
 servers yet, so these are orders of magnitude; Humpback already counts megabytes a day, so
@@ -406,10 +406,10 @@ real figures will follow.
 
 At 10,000 servers the records need a cap, as the map already has (a thousand).
 
-**Cost.** An echo only copies bytes, so it needs little computing. Prices as of mid-2026,
+**Cost.** A buoy only copies bytes, so it needs little computing. Prices as of mid-2026,
 to be checked before deciding:
 
-- **A small VPS** (2 vCPUs, 4 GB) with an echo written in Go or Rust holds thousands of
+- **A small VPS** (2 vCPUs, 4 GB) with a buoy written in Go or Rust holds thousands of
   connections. Hetzner's EU cloud servers include 20 TB of traffic a month, so about €5 to
   €10 a month covers up to roughly 10,000 servers. A second one stands by.
 - **Cloudflare Workers with Durable Objects**: no servers to look after and no charge for
@@ -420,7 +420,7 @@ to be checked before deciding:
 
 **Decided** (13 December): Cloudflare to begin with, a Hetzner VPS later.
 
-**Built to be cheap on Cloudflare.** Both servers already hold a WebSocket to the echo, so
+**Built to be cheap on Cloudflare.** Both servers already hold a WebSocket to the buoy, so
 a request and its answer can travel as WebSocket messages rather than as requests, and
 Cloudflare bills incoming WebSocket messages at one request for every twenty. With every
 connection held by one Durable Object (or a few, each for a share of the keys), passing a
@@ -433,7 +433,7 @@ for traffic. At 1,000 servers, about 3 million requests a day, each a message th
 answer back, come to about 9 million billed requests a month, about $1.20 over the plan.
 One object kept busy all month uses about 330,000 GB-s, inside what's included. So about
 $5 to $7 a month. On the free plan, which now has Durable Objects with daily limits
-that stop rather than bill, an echo has room for about 300 servers at no cost. One object takes about a thousand messages a second (a soft limit);
+that stop rather than bill, a buoy has room for about 300 servers at no cost. One object takes about a thousand messages a second (a soft limit);
 1,000 servers need about 70 on average.
 
 **Keeping the bill in hand.**
@@ -441,7 +441,7 @@ that stop rather than bill, an echo has room for about 300 servers at no cost. O
 - **Spending limits** on the account: one for Workers and one for Durable Objects. Past
   the amount set, new invocations are blocked (stored data still costs, a few cents).
 
-- **The echo's own limits**: each network key's day's allowance (messages and megabytes),
+- **The buoy's own limits**: each network key's day's allowance (messages and megabytes),
   kept in the Durable Object; a most number of keys connected at once; new keys refused
   past it.
 - **A rate limiting rule** in front of the Worker, for the connecting address
@@ -451,7 +451,7 @@ that stop rather than bill, an echo has room for about 300 servers at no cost. O
 
 Attestation when a foundation takes over.
 
-**Nothing else changes.** To other servers an echo's address is an address with a path,
+**Nothing else changes.** To other servers a buoy's address is an address with a path,
 which page 2 already allows, since what's signed is the path from `/federation` on. They
 meet it, ask it and judge it like any other server.
 
@@ -543,7 +543,7 @@ naming them. Nobody's own server is published.
 
 **Your own server.**
 
-- An echo (7), from a container of its own; or a network address on your Cloudflare
+- A buoy (7), from a container of its own; or a network address on your Cloudflare
   Tunnel (2), if you'd rather.
 - Its own key (6).
 - Asking through Gluetun (3).
@@ -560,8 +560,8 @@ proxy (3).
 With friends first, as [Through friends](through-friends.md) suggests:
 
 1. **Access in front** (1): the docs now, then service tokens between friends.
-2. **The network's container, its key and echoes** (6 and 7): the container and key, then
-   encryption between servers, then one echo, run by you.
+2. **The network's container, its key and buoys** (6 and 7): the container and key, then
+   encryption between servers, then one buoy, run by you.
 
 When humpback.network is to open:
 

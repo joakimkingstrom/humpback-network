@@ -29,7 +29,7 @@ async function connecting(who: Who, to = TO, nonce?: string): Promise<Request> {
   const params = `(${covered.map((name) => `"${name}"`).join(' ')});created=${Math.floor(Date.now() / 1000)};nonce="${nonce ?? `nonce-for-a-test-${String(count++).padStart(4, '0')}`}";keyid="${who.key_id}";alg="ed25519";tag="humpback"`
   const values: Record<string, string> = { '@method': 'GET', '@path': '/connect', '@query': '?', 'humpback-to': to }
   const base = [...covered.map((name) => `"${name}": ${values[name]}`), `"@signature-params": ${params}`].join('\n')
-  return new Request('https://echo.humpback.network/connect', {
+  return new Request('https://buoy.humpback.network/connect', {
     headers: {
       upgrade: 'websocket',
       'humpback-to': to,
@@ -84,8 +84,8 @@ function hub(limits = LIMITS) {
   )
 }
 
-async function connect(echo: Hub, who: Who, from: string | null = null): Promise<Line> {
-  const peer = await echo.admit(await signer(await connecting(who), new Uint8Array(), Math.floor(Date.now() / 1000), TO), BOX, await boxSignature(who), NOW, from)
+async function connect(buoy: Hub, who: Who, from: string | null = null): Promise<Line> {
+  const peer = await buoy.admit(await signer(await connecting(who), new Uint8Array(), Math.floor(Date.now() / 1000), TO), BOX, await boxSignature(who), NOW, from)
   const socket = new Line()
   held.set(peer.keyId, { socket, peer })
   return socket
@@ -108,9 +108,9 @@ beforeEach(() => {
 
 describe('connecting', () => {
   it('lets a server in with its signed box key, and tells it its allowance', async () => {
-    const echo = hub()
-    await connect(echo, A)
-    const hello = JSON.parse(await echo.hello(A.key_id, NOW))
+    const buoy = hub()
+    await connect(buoy, A)
+    const hello = JSON.parse(await buoy.hello(A.key_id, NOW))
     expect(hello).toEqual({
       hello: {
         key_id: A.key_id,
@@ -121,47 +121,47 @@ describe('connecting', () => {
     })
   })
 
-  it('checks the signature is for the echo', async () => {
+  it('checks the signature is for the buoy', async () => {
     await expect(signer(await connecting(A, 'names'), new Uint8Array(), Math.floor(Date.now() / 1000), TO)).rejects.toThrow()
   })
 
   it('refuses a box key the network key didn’t sign, and a nonce that comes again', async () => {
-    const echo = hub()
+    const buoy = hub()
     const who = await signer(await connecting(A, TO, 'the-same-nonce-twice'), new Uint8Array(), Math.floor(Date.now() / 1000), TO)
-    await expect(echo.admit(who, BOX, await boxSignature(B), NOW)).rejects.toThrow(Refused)
-    await echo.admit(who, BOX, await boxSignature(A), NOW)
-    await expect(echo.admit(who, BOX, await boxSignature(A), NOW)).rejects.toThrow(Refused)
+    await expect(buoy.admit(who, BOX, await boxSignature(B), NOW)).rejects.toThrow(Refused)
+    await buoy.admit(who, BOX, await boxSignature(A), NOW)
+    await expect(buoy.admit(who, BOX, await boxSignature(A), NOW)).rejects.toThrow(Refused)
     expect(await boxSigned(A.key, BOX, await boxSignature(A))).toBe(true)
   })
 
   it('takes no more than it has room for, and not too many connections a day', async () => {
-    const echo = hub({ ...LIMITS, mostConnected: 1 })
-    await connect(echo, A)
-    await expect(connect(echo, B)).rejects.toMatchObject({ status: 503 })
-    await connect(echo, A) // the same server again takes its own place
-    await connect(echo, A)
-    await expect(connect(echo, A)).rejects.toMatchObject({ status: 429 })
+    const buoy = hub({ ...LIMITS, mostConnected: 1 })
+    await connect(buoy, A)
+    await expect(connect(buoy, B)).rejects.toMatchObject({ status: 503 })
+    await connect(buoy, A) // the same server again takes its own place
+    await connect(buoy, A)
+    await expect(connect(buoy, A)).rejects.toMatchObject({ status: 429 })
   })
 })
 
 describe('messages', () => {
   it('passes a request on with the sender’s key id in place of the receiver’s, and the answer back', async () => {
-    const echo = hub()
-    const a = await connect(echo, A)
-    const b = await connect(echo, B)
-    await echo.message(held.get(A.key_id)!.peer, frame(1, B.key_id, 7), a, NOW)
+    const buoy = hub()
+    const a = await connect(buoy, A)
+    const b = await connect(buoy, B)
+    await buoy.message(held.get(A.key_id)!.peer, frame(1, B.key_id, 7), a, NOW)
     expect(b.got).toEqual([frame(1, A.key_id, 7)])
-    await echo.message(held.get(B.key_id)!.peer, frame(2, A.key_id, 7, [9]).buffer, b, NOW)
+    await buoy.message(held.get(B.key_id)!.peer, frame(2, A.key_id, 7, [9]).buffer, b, NOW)
     expect(a.got).toEqual([frame(2, B.key_id, 7, [9])])
   })
 
   it('says when the receiver isn’t there, or the message isn’t one', async () => {
-    const echo = hub()
-    const a = await connect(echo, A)
-    await echo.message(held.get(A.key_id)!.peer, frame(1, B.key_id, 3), a, NOW)
-    await echo.message(held.get(A.key_id)!.peer, frame(5, B.key_id, 4), a, NOW)
-    await echo.message(held.get(A.key_id)!.peer, new Uint8Array(4), a, NOW)
-    await echo.message(held.get(A.key_id)!.peer, 'hello?', a, NOW)
+    const buoy = hub()
+    const a = await connect(buoy, A)
+    await buoy.message(held.get(A.key_id)!.peer, frame(1, B.key_id, 3), a, NOW)
+    await buoy.message(held.get(A.key_id)!.peer, frame(5, B.key_id, 4), a, NOW)
+    await buoy.message(held.get(A.key_id)!.peer, new Uint8Array(4), a, NOW)
+    await buoy.message(held.get(A.key_id)!.peer, 'hello?', a, NOW)
     expect(a.said()).toEqual([
       { refused: { to: B.key_id, kind: 1, id: 3, why: 'away' } },
       { refused: { to: B.key_id, kind: 5, id: 4, why: 'malformed' } },
@@ -171,11 +171,11 @@ describe('messages', () => {
   })
 
   it('looks a server up, giving what lets the asker check its box key itself', async () => {
-    const echo = hub()
-    const a = await connect(echo, A)
-    await connect(echo, B)
-    await echo.message(held.get(A.key_id)!.peer, JSON.stringify({ look: B.key_id }), a, NOW)
-    await echo.message(held.get(A.key_id)!.peer, JSON.stringify({ look: 'f'.repeat(32) }), a, NOW)
+    const buoy = hub()
+    const a = await connect(buoy, A)
+    await connect(buoy, B)
+    await buoy.message(held.get(A.key_id)!.peer, JSON.stringify({ look: B.key_id }), a, NOW)
+    await buoy.message(held.get(A.key_id)!.peer, JSON.stringify({ look: 'f'.repeat(32) }), a, NOW)
     const [found, away] = a.said()
     expect(found.found).toMatchObject({ key_id: B.key_id, key: B.key, box: BOX })
     expect(await boxSigned(found.found.key, found.found.box, found.found.box_signature)).toBe(true)
@@ -188,48 +188,48 @@ describe('messages', () => {
     expect(rangeOf('2001:db8::1')).toBe('2001:db8:0::/48')
     expect(rangeOf('::1')).toBe('0:0:0::/48')
     for (const bad of ['300.1.1.1', 'nonsense', '1::2::3', '']) expect(rangeOf(bad)).toBeNull()
-    const echo = hub()
-    const a = await connect(echo, A, '203.0.113.9')
-    await connect(echo, B, '203.0.7.1')
+    const buoy = hub()
+    const a = await connect(buoy, A, '203.0.113.9')
+    await connect(buoy, B, '203.0.7.1')
     const group = held.get(A.key_id)!.peer.group
     expect(group).toMatch(/^[0-9a-f]{16}$/)
     expect(held.get(B.key_id)!.peer.group).toBe(group) // (one /16)
     expect(group).not.toContain('203')
-    expect(await echo.group('198.51.100.1')).not.toBe(group)
-    await echo.message(held.get(A.key_id)!.peer, JSON.stringify({ look: B.key_id }), a, NOW)
+    expect(await buoy.group('198.51.100.1')).not.toBe(group)
+    await buoy.message(held.get(A.key_id)!.peer, JSON.stringify({ look: B.key_id }), a, NOW)
     expect(a.said()[0].found.group).toBe(group)
   })
 
   it('stops a sender at its day’s allowance, and counts only what it sends', async () => {
-    const echo = hub({ ...LIMITS, messagesADay: 2 })
-    const a = await connect(echo, A)
-    const b = await connect(echo, B)
-    for (const id of [1, 2, 3]) await echo.message(held.get(A.key_id)!.peer, frame(1, B.key_id, id), a, NOW)
+    const buoy = hub({ ...LIMITS, messagesADay: 2 })
+    const a = await connect(buoy, A)
+    const b = await connect(buoy, B)
+    for (const id of [1, 2, 3]) await buoy.message(held.get(A.key_id)!.peer, frame(1, B.key_id, id), a, NOW)
     expect(b.got).toHaveLength(2)
     expect(a.said()).toEqual([{ refused: { to: B.key_id, kind: 1, id: 3, why: 'allowance' } }])
-    expect(JSON.parse(await echo.hello(B.key_id, NOW)).hello.used).toEqual({ messages: 0, bytes: 0 })
-    await expect(connect(echo, A)).rejects.toMatchObject({ status: 429 })
+    expect(JSON.parse(await buoy.hello(B.key_id, NOW)).hello.used).toEqual({ messages: 0, bytes: 0 })
+    await expect(connect(buoy, A)).rejects.toMatchObject({ status: 429 })
     // A new day, a new allowance.
-    await echo.message(held.get(A.key_id)!.peer, frame(1, B.key_id, 4), a, NOW + 24 * 3600 * 1000)
+    await buoy.message(held.get(A.key_id)!.peer, frame(1, B.key_id, 4), a, NOW + 24 * 3600 * 1000)
     expect(b.got).toHaveLength(3)
   })
 })
 
 describe('what it keeps and shows', () => {
   it('keeps today’s counts and lets nonces go, and shows no key ids', async () => {
-    const echo = hub()
-    const a = await connect(echo, A)
-    await connect(echo, B)
-    await echo.message(held.get(A.key_id)!.peer, frame(1, B.key_id, 1), a, NOW)
+    const buoy = hub()
+    const a = await connect(buoy, A)
+    await connect(buoy, B)
+    await buoy.message(held.get(A.key_id)!.peer, frame(1, B.key_id, 1), a, NOW)
     expect(alarms.length).toBeGreaterThan(0)
-    await echo.flush(NOW + 11 * 60 * 1000)
+    await buoy.flush(NOW + 11 * 60 * 1000)
     expect([...store.items.keys()]).toEqual(['counts'])
     const again = hub()
     const stats = await again.stats(NOW)
     expect(stats).toEqual({
-      service: 'humpback echo',
+      service: 'humpback buoy',
       build: 'abc123',
-      about: 'humpback.network, page 13 of the specification: Echoes',
+      about: 'humpback.network, page 13 of the specification: Buoys',
       connected: 2,
       today: { keys: 2, messages: 1, bytes: 24 },
     })

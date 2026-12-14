@@ -199,8 +199,8 @@ proxy. Its operator is trusted the way the names service's is.
 *Added 13 December 2026.*
 
 Servers otherwise send each other no files. Paired servers are the exception, for artwork
-and images like it (album covers, artist pictures): sent directly, never through an echo
-([Out of sight, 7](out-of-sight.md#7-echoes)) and never to servers that aren't paired.
+and images like it (album covers, artist pictures): sent directly, never through a buoy
+([Out of sight, 7](out-of-sight.md#7-buoys)) and never to servers that aren't paired.
 
 - **A switch for each pairing**, as for the other kinds: given until turned off, taken once
   turned on.
@@ -238,8 +238,8 @@ and key for the network, and asking through a proxy.
 3. **Passing on** for the analysis and the rest, with step counts and waits.
 4. **Bridges**: Humpback's bridge mode and standing invites.
 5. **Cloudflare Access between friends**, with service tokens
-   ([Out of sight, 1](out-of-sight.md#1-cloudflare-access-in-front)), and **echoes** (relays) for
-   friends who can't reach each other ([Out of sight, 7](out-of-sight.md#7-echoes)).
+   ([Out of sight, 1](out-of-sight.md#1-cloudflare-access-in-front)), and **buoys** (relays) for
+   friends who can't reach each other ([Out of sight, 7](out-of-sight.md#7-buoys)).
 
 ## For you to decide
 

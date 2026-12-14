@@ -1,5 +1,5 @@
-// Humpback echo: servers with no address of their own reach each other through it
-// (spec page 13). Each connects out with a WebSocket, signed with its network key; the echo
+// Humpback buoy: servers with no address of their own reach each other through it
+// (spec page 13). Each connects out with a WebSocket, signed with its network key; the buoy
 // passes sealed messages between them and can't read them.
 //
 // One Durable Object holds every connection, with the hibernation API: while nothing is
@@ -11,7 +11,7 @@ import { Hub, Refused, type Peer, type Sockets, type Store, TO } from './hub'
 import { BadSignature, signer } from './signed'
 
 export interface Env {
-  ECHO: DurableObjectNamespace<Echo>
+  BUOY: DurableObjectNamespace<Buoy>
   MESSAGES_A_DAY: string
   MB_A_DAY: string
   CONNECTS_A_DAY: string
@@ -30,20 +30,20 @@ export default {
     const path = new URL(request.url).pathname
     if (path === '/' && request.method === 'GET') {
       return json({
-        service: 'humpback echo',
+        service: 'humpback buoy',
         about: 'Servers with no address of their own reach each other through it, sealed so it can’t read them.',
         connect: '/connect',
         stats: '/stats',
       })
     }
     if ((path === '/connect' || path === '/stats') && request.method === 'GET') {
-      return env.ECHO.get(env.ECHO.idFromName('echo')).fetch(request)
+      return env.BUOY.get(env.BUOY.idFromName('buoy')).fetch(request)
     }
     return json({ detail: 'Nothing here.' }, 404)
   },
 } satisfies ExportedHandler<Env>
 
-export class Echo extends DurableObject<Env> {
+export class Buoy extends DurableObject<Env> {
   private readonly hub: Hub
 
   constructor(ctx: DurableObjectState, env: Env) {

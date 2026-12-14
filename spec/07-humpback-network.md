@@ -18,7 +18,7 @@ Two things hold for every server of humpback.network, whatever is added later:
 A server may take part with a key of its own for humpback.network, apart from the one its
 paired servers know it by: its **network key**. It shows it as `network` in
 [what it publishes of itself](01-servers-and-keys.md); with no `network` there, its `key`
-is its network key. Through an [echo](13-echoes.md) the network key is the only key a
+is its network key. Through a [buoy](13-buoys.md) the network key is the only key a
 server shows.
 
 Everything on humpback.network goes by the network key: requests are signed with it and
@@ -33,22 +33,22 @@ server takes the one met at the address it's paired at to be it, and counts it o
 ## Addresses
 
 A server of humpback.network is reached either at its own address, `https://…`, or through
-an [echo](13-echoes.md), at an **echo address**:
+a [buoy](13-buoys.md), at a **buoy address**:
 
 ```
-echo://echo.humpback.network/56475aa75463474c0285df5dbf2bcab7
+buoy://buoy.humpback.network/56475aa75463474c0285df5dbf2bcab7
 ```
 
-that is, `echo://`, the echo's host (and port, if not the usual one), `/`, and its network
-key id. A request to `<echo address>/federation/…` goes through that echo, sealed to that
-key, as the path `/federation/…` (page 13). A server that can't reach that echo can't reach
-the server; the reference server reaches servers on the echo it uses itself.
+that is, `buoy://`, the buoy's host (and port, if not the usual one), `/`, and its network
+key id. A request to `<buoy address>/federation/…` goes through that buoy, sealed to that
+key, as the path `/federation/…` (page 13). A server that can't reach that buoy can't reach
+the server; the reference server reaches servers on the buoy it uses itself.
 
-Which way it's reached is the server's own choice. Taken through an echo, it ties its
-network key to nothing: it gives its echo address where an address goes, no name, and
+Which way it's reached is the server's own choice. Taken through a buoy, it ties its
+network key to nothing: it gives its buoy address where an address goes, no name, and
 doesn't show the network key or `open` in what it publishes at its own address. It needs no
 address of its own that others can reach, and no port open. The reference server takes part
-through the echo unless its admin chooses otherwise.
+through the buoy unless its admin chooses otherwise.
 
 ## Meeting
 
@@ -62,7 +62,7 @@ addressed to the neighbour's network key id, with the body:
 ```
 
 `key` is what counts; `name` and `address` are only what the asking server says of itself.
-Through an echo it leaves `name` out and gives its echo address. Every other request of
+Through a buoy it leaves `name` out and gives its buoy address. Every other request of
 humpback.network carries the same three in its body.
 
 The two need never have met: the request carries the key it is signed with, and a key's
@@ -87,8 +87,8 @@ The answering server must:
 ```
 
 `servers` names up to three of its neighbours, picked at random from those it has itself
-reached, never the asker; their addresses may be echo addresses. `name` is left out by a
-server reached through an echo.
+reached, never the asker; their addresses may be buoy addresses. `name` is left out by a
+server reached through a buoy.
 
 No nonce needs keeping for this request: the answer holds nothing that isn't for any
 server of the network or for the asker itself, and a server is answered once a round.
@@ -100,22 +100,22 @@ server learns of others only from the ones it chose to ask.
 
 A server told of becomes a neighbour only after the asking server has:
 
-1. checked the address is `https`, with a host and no query, or an echo address naming
+1. checked the address is `https`, with a host and no query, or a buoy address naming
    the key id it was told;
-2. fetched `<address>/.well-known/humpback` itself (through the echo, for an echo
+2. fetched `<address>/.well-known/humpback` itself (through the buoy, for a buoy
    address);
 3. found there, as its network key, the key whose id it was told, and `open` in
    `supports`.
 
-A server reached through an echo has no name to show; the reference server shows the first
+A server reached through a buoy has no name to show; the reference server shows the first
 twelve characters of its key id, as [names](12-names.md) do.
 
 It then asks it in later rounds like any other neighbour.
 
 ## Addresses from strangers
 
-An address learnt from another server is untrusted input. An echo address is only ever
-asked through the echo it names, never looked up. Any other a server must fetch only:
+An address learnt from another server is untrusted input. A buoy address is only ever
+asked through the buoy it names, never looked up. Any other a server must fetch only:
 
 - over `https`;
 - when every address the host name resolves to is on the public internet (not private,
@@ -158,7 +158,7 @@ gives an address.
 ## Blocking
 
 A server's admin may block another server by its key (by its address too, before it's met:
-the key found there is what's blocked; an echo address names it). A blocked server is treated as one stopped for its
+the key found there is what's blocked; a buoy address names it). A blocked server is treated as one stopped for its
 answers ([page 9](09-earned-trust.md)): it's no neighbour, it's asked nothing, what it gave
 is taken out, and its requests are answered `403`, `meet` included. Unlike a stop, a block
 can be undone. A block is the admin's own: it isn't passed on.

@@ -1,11 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "humpback-echo",
+  "name": "humpback-buoy",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
-  // The echo answers at echo.humpback.network. Deploying adds that one DNS record.
-  "routes": [{ "pattern": "echo.humpback.network", "custom_domain": true }],
-  // An echo keeps no logs: nothing it does is written anywhere.
+  // The buoy answers at buoy.humpback.network. Deploying adds that one DNS record.
+  "routes": [{ "pattern": "buoy.humpback.network", "custom_domain": true }],
+  // A buoy keeps no logs: nothing it does is written anywhere.
   "observability": { "enabled": false },
   "vars": {
     // What one key may send in a day: messages (looking up included) and bytes.
@@ -19,6 +19,6 @@
     "BUILD": "unknown"
   },
   // One object holds every connection, so passing a message on is a step inside it.
-  "durable_objects": { "bindings": [{ "name": "ECHO", "class_name": "Echo" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Echo"] }]
+  "durable_objects": { "bindings": [{ "name": "BUOY", "class_name": "Buoy" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Buoy"] }]
 }

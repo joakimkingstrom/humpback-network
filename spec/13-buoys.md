@@ -1,12 +1,15 @@
-# 13. Echoes
+# 13. Buoys
 
-*Written; no echo is running yet.*
+*Written; no buoy is running yet.*
 
-An echo lets servers reach each other with no address of their own. Each connects out to
-it, and it passes messages between them that it can't read. Echoes are relays; the name
-is the sound that comes back across the water.
+A buoy lets servers reach each other with no address of their own. Each connects out to
+it, and it passes messages between them that it can't read. Buoys are relays; the name
+is for what's moored out on the water, where everyone can find it.
 
-A server uses a key of its own for the network with an echo, never the key its paired
+The bytes a server signs and seals with here, `humpback-echo-box:` and `humpback-echo:`,
+keep the word buoys were first called by: what keys sign is never renamed.
+
+A server uses a key of its own for the network with a buoy, never the key its paired
 servers know it by.
 
 ## Connecting
@@ -16,8 +19,8 @@ GET /connect
 Upgrade: websocket
 ```
 
-Signed as on [page 2](02-signed-requests.md), with `Humpback-To: echo` and the server's
-public key in `Humpback-Key` (base64, 32 bytes), since the echo has never met it. The key
+Signed as on [page 2](02-signed-requests.md), with `Humpback-To: buoy` and the server's
+public key in `Humpback-Key` (base64, 32 bytes), since the buoy has never met it. The key
 needn't be covered by the signature: it has to hash to the key id that is. Two more
 headers carry the key others seal messages to:
 
@@ -26,7 +29,7 @@ headers carry the key others seal messages to:
 | `Humpback-Box-Key` | An X25519 public key, base64 (32 bytes) |
 | `Humpback-Box-Signature` | Ed25519 by the network key over the bytes of `humpback-echo-box:` followed by the box key's 32 bytes, base64 |
 
-The echo refuses:
+The buoy refuses:
 
 - `401` when the request isn't signed as it should be, a nonce comes again, or the box
   key's signature doesn't match;
@@ -37,7 +40,7 @@ The echo refuses:
 A second connection with the same key takes the place of the first, which is closed with
 code `4000`.
 
-Once connected, the echo says what the key may use today:
+Once connected, the buoy says what the key may use today:
 
 ```json
 { "hello": { "key_id": "<its key id>", "allowance": { "messages": 20000, "bytes": 524288000 },
@@ -55,7 +58,7 @@ Binary WebSocket messages, in both directions:
 | 4 | A number the asker chooses, big-endian; the answer carries the same |
 | the rest | Sealed (below) |
 
-The echo puts the sender's key id in place of the receiver's and passes it on. It doesn't
+The buoy puts the sender's key id in place of the receiver's and passes it on. It doesn't
 look at the rest. When it can't, it tells the sender, in a text message:
 
 ```json
@@ -74,21 +77,21 @@ or `malformed`.
 ```
 
 or `{"away": "<key id>"}`. The asker checks that `key` hashes to the key id and that
-`box_signature` is right, so the echo can't put a key of its own in between.
+`box_signature` is right, so the buoy can't put a key of its own in between.
 
 `group` is which network the server connects from, as a group and nothing more: the same
 for every server connecting from one /16 (IPv4) or /48 (IPv6), told apart by a keyed hash
-whose key never leaves the echo, so the address can't be had from it. It's what servers go
-by to tell whether servers reached through the echo are unrelated
-([page 9](09-earned-trust.md)); `null` when the echo can't tell.
+whose key never leaves the buoy, so the address can't be had from it. It's what servers go
+by to tell whether servers reached through the buoy are unrelated
+([page 9](09-earned-trust.md)); `null` when the buoy can't tell.
 
 **Limits.** A message is at most 8 MiB and 21 bytes. Every message a key sends, looking
 up included, counts towards its day's allowance, in messages and in bytes; what it is sent
-doesn't. The echo says the numbers in `hello`.
+doesn't. The buoy says the numbers in `hello`.
 
 ## Sealing
 
-What servers say to each other through an echo is sealed with HPKE
+What servers say to each other through a buoy is sealed with HPKE
 ([RFC 9180](https://www.rfc-editor.org/rfc/rfc9180)), base mode:
 DHKEM(X25519, HKDF-SHA256), HKDF-SHA256 and ChaCha20-Poly1305.
 
@@ -107,27 +110,27 @@ Opened, a request is JSON:
 
 signed exactly as on [page 2](02-signed-requests.md), with `Humpback-To` the receiver's
 key id; `body` is base64, or `null`. The receiver checks the signature against the key the
-echo said the message was from, and answers, sealed to that server's box key:
+buoy said the message was from, and answers, sealed to that server's box key:
 
 ```json
 { "status": 200, "headers": { "content-type": "application/json" }, "body": "<base64>" }
 ```
 
-**What a server says of itself** through an echo, at `GET /.well-known/humpback`, is its
+**What a server says of itself** through a buoy, at `GET /.well-known/humpback`, is its
 network key alone: never a name, an address or another key it has, which would tie it to
 the server known elsewhere. `open` is in `supports` while it takes part in humpback.network.
 
 ```json
-{ "humpback": "1.4.0", "key": "<base64>", "key_id": "<its key id>", "supports": ["echo", "open"] }
+{ "humpback": "1.4.0", "key": "<base64>", "key_id": "<its key id>", "supports": ["buoy", "open"] }
 ```
 
-Where other servers write it down, it's its echo address ([page 7](07-humpback-network.md#addresses)).
+Where other servers write it down, it's its buoy address ([page 7](07-humpback-network.md#addresses)).
 
 What may be asked is what servers ask each other anyway, within the sizes each page
 gives. Never music and never images: artwork goes as a reference that each server
 fetches itself.
 
-## What an echo sees, keeps and shows
+## What a buoy sees, keeps and shows
 
 **Sees**: which keys connect and from which IP address (a VPN's, when the server uses
 one), which keys send to which, how much and when. Not what is said.
@@ -143,7 +146,7 @@ GET /stats
 ```
 
 ```json
-{ "service": "humpback echo", "build": "<the commit it was built from>",
+{ "service": "humpback buoy", "build": "<the commit it was built from>",
   "connected": 412, "today": { "keys": 530, "messages": 1200000, "bytes": 9100000000 } }
 ```
 
@@ -151,7 +154,7 @@ Never key ids or addresses.
 
 ## Running one
 
-Anyone may run an echo; a server chooses which it uses. `echo.humpback.network` is the
-first, and this repository holds one for Cloudflare ([`echo/`](../echo/)). An echo may refuse a key, and says what it allows in `hello`. Nothing in the
+Anyone may run a buoy; a server chooses which it uses. `buoy.humpback.network` is the
+first, and this repository holds one for Cloudflare ([`buoy/`](../buoy/)). A buoy may refuse a key, and says what it allows in `hello`. Nothing in the
 network needs one: like names ([page 12](12-names.md)), it's a service somebody runs for
 others.

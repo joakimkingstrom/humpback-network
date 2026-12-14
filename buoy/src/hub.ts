@@ -1,4 +1,4 @@
-// The echo's work, apart from Cloudflare: letting a server in, passing messages between
+// The buoy's work, apart from Cloudflare: letting a server in, passing messages between
 // servers, counting what each sends, and what it shows of itself (spec page 13).
 //
 // It never reads what it passes on, and keeps nothing about who sends to whom: only each
@@ -6,7 +6,7 @@
 
 import type { Signer } from './signed'
 
-export const TO = 'echo'
+export const TO = 'buoy'
 const HEAD = 21 // kind (1), key id (16), number (4)
 const MOST_SEALED = 8 * 1024 * 1024
 const MOST_TEXT = 1024
@@ -28,13 +28,13 @@ export interface Socket {
   send(data: string | ArrayBuffer | Uint8Array): void
 }
 
-/** The connections the echo holds. */
+/** The connections the buoy holds. */
 export interface Sockets {
   find(keyId: string): { socket: Socket; peer: Peer } | undefined
   count(): number
 }
 
-/** Where the echo keeps the little it keeps (the Durable Object's storage). */
+/** Where the buoy keeps the little it keeps (the Durable Object's storage). */
 export interface Store {
   get<T>(key: string): Promise<T | undefined>
   put(key: string, value: unknown): Promise<void>
@@ -140,7 +140,7 @@ export class Hub {
       throw new Refused(429, "Today's allowance is used up.")
     }
     if (!this.sockets.find(signer.keyId) && this.sockets.count() >= this.limits.mostConnected) {
-      throw new Refused(503, 'This echo is full.')
+      throw new Refused(503, 'This buoy is full.')
     }
     used.connects += 1
     return { keyId: signer.keyId, key: signer.key, box, boxSignature, group: await this.group(from) }
@@ -148,7 +148,7 @@ export class Hub {
 
   /** Which network an address connects from, as a group and nothing more: the same for
    * addresses in one /16 (IPv4) or /48 (IPv6), told apart by a keyed hash whose key never
-   * leaves the echo. Servers use it to tell whether others are unrelated (spec page 9);
+   * leaves the buoy. Servers use it to tell whether others are unrelated (spec page 9);
    * nobody can tell the address from it. Null when the address can't be read. */
   async group(address: string | null): Promise<string | null> {
     const range = address ? rangeOf(address) : null
@@ -256,14 +256,14 @@ export class Hub {
     if (nonces.size > gone.length) this.touch(now)
   }
 
-  /** What anyone may see of the echo: never a key id or an address. */
+  /** What anyone may see of the buoy: never a key id or an address. */
   async stats(now: number) {
     const counts = await this.today(now)
     const all = Object.values(counts.keys)
     return {
-      service: 'humpback echo',
+      service: 'humpback buoy',
       build: this.limits.build,
-      about: 'humpback.network, page 13 of the specification: Echoes',
+      about: 'humpback.network, page 13 of the specification: Buoys',
       connected: this.sockets.count(),
       today: {
         keys: all.length,
