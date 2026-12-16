@@ -41,7 +41,7 @@ And somebody has to publish the first address before anyone can get in.
 | 5 | Asking only | Taking part with no address at all | Page 7; a setting | Small |
 | 6 | A key for the network | Nothing links the server on the network to the one its friends know | Page 1; a second key | Medium |
 | 7 | Buoys (relays) | Reaching the network without a domain, a tunnel, an open port or giving away an address | A new page; a container; a service | Large |
-| 8 | ~~Meeting points~~ | Dropped: buoys introduce servers to each other (page 13) | | |
+| 8 | ~~Meeting points~~ | Dropped: buoys introduce servers to each other (page 12) | | |
 
 ## Who sees what
 
@@ -161,8 +161,7 @@ buckets, and the rest.
 
 **Other ways to have a second address**: Tailscale Funnel on a second Tailscale node (it
 has its own name, and the home IP stays hidden), a small virtual server forwarding over
-WireGuard, or a buoy (7). A name under `humpback.network`
-([page 12](../spec/12-names.md)) points straight at an IP, so it hides nothing.
+WireGuard, or a buoy (7).
 
 **Spec.**
 
@@ -338,7 +337,7 @@ internal network.
 **Connecting.** The container opens a WebSocket out to `wss://buoy.humpback.network/connect`,
 the request signed with the network key as on [page 2](../spec/02-signed-requests.md),
 with `Humpback-To: buoy`. Servers connected to the buoy reach each other by network key
-id, in messages down those connections ([page 13](../spec/13-buoys.md)). Servers with an
+id, in messages down those connections ([page 12](../spec/12-buoys.md)). Servers with an
 address of their own asking one that has only a buoy (an address `/r/<network key id>`
 at the buoy) come later.
 
@@ -460,7 +459,7 @@ it describes a service somebody runs for others that nothing in the network need
 ## 8. Meeting points (dropped)
 
 Dropped on 14 December 2026, along with the starting list. Buoys introduce the servers
-connected to them to each other instead (page 13, *Being introduced*), with the same rules
+connected to them to each other instead (page 12, *Being introduced*), with the same rules
 meeting points would have had: up to three servers an answer, one known for over 30 days,
 one for seven to 30 days, and one at random, from different networks where possible. A
 new server joins through its buoy, a paired server, or an address its admin enters.

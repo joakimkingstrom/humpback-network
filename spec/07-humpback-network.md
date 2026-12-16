@@ -18,7 +18,7 @@ Two things hold for every server of humpback.network, whatever is added later:
 A server may take part with a key of its own for humpback.network, apart from the one its
 paired servers know it by: its **network key**. It shows it as `network` in
 [what it publishes of itself](01-servers-and-keys.md); with no `network` there, its `key`
-is its network key. Through a [buoy](13-buoys.md) the network key is the only key a
+is its network key. Through a [buoy](12-buoys.md) the network key is the only key a
 server shows.
 
 Everything on humpback.network goes by the network key: requests are signed with it and
@@ -33,7 +33,7 @@ server takes the one met at the address it's paired at to be it, and counts it o
 ## Addresses
 
 A server of humpback.network is reached either at its own address, `https://…`, or through
-a [buoy](13-buoys.md), at a **buoy address**:
+a [buoy](12-buoys.md), at a **buoy address**:
 
 ```
 buoy://buoy.humpback.network/56475aa75463474c0285df5dbf2bcab7
@@ -41,7 +41,7 @@ buoy://buoy.humpback.network/56475aa75463474c0285df5dbf2bcab7
 
 that is, `buoy://`, the buoy's host (and port, if not the usual one), `/`, and its network
 key id. A request to `<buoy address>/federation/…` goes through that buoy, sealed to that
-key, as the path `/federation/…` (page 13). A server that can't reach that buoy can't reach
+key, as the path `/federation/…` (page 12). A server that can't reach that buoy can't reach
 the server; the reference server reaches servers on the buoy it uses itself.
 
 Which way it's reached is the server's own choice. Taken through a buoy, it ties its
@@ -109,7 +109,7 @@ A server told of becomes a neighbour only after the asking server has:
    `supports`.
 
 A server reached through a buoy has no name to show; the reference server shows the first
-twelve characters of its key id, as [names](12-names.md) do.
+twelve characters of its key id.
 
 It then asks it in later rounds like any other neighbour.
 
@@ -141,7 +141,7 @@ takes the first 32 bits of its key id modulo 300 as the second within each five 
 
 A server needs somewhere to start. There are three ways in:
 
-- **Through its buoy.** A server connected to a [buoy](13-buoys.md) asks it to introduce
+- **Through its buoy.** A server connected to a [buoy](12-buoys.md) asks it to introduce
   servers that take part, whenever it has room for neighbours. Each answer names up to
   three, picked again every time.
 - **Through a paired server** that takes part.

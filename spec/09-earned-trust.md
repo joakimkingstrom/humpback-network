@@ -135,7 +135,7 @@ with standing give it alike, from unrelated networks**:
   before it is the owner's). Being related carries over: a server on one's network and
   under another's name makes all three one. A server whose address can't be resolved
   doesn't count. A server reached through a buoy goes by the group the buoy puts it in
-  ([page 13](13-buoys.md)), and by no name; one the buoy gives no group doesn't count.
+  ([page 12](12-buoys.md)), and by no name; one the buoy gives no group doesn't count.
 
 This is only what a server can see for itself. One person running servers on different
 networks under different names looks unrelated; what holds that back is the cost of

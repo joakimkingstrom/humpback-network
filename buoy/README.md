@@ -1,6 +1,6 @@
 # Humpback buoy
 
-The service behind [page 13 of the specification](../spec/13-buoys.md): servers with no
+The service behind [page 12 of the specification](../spec/12-buoys.md): servers with no
 address of their own reach each other through it. Each connects out with a WebSocket,
 signed with its network key, and the buoy passes sealed messages between them. It can't
 read them, keeps no logs, and keeps nothing about who sends to whom: only each key's

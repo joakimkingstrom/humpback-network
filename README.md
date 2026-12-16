@@ -73,8 +73,7 @@ parts will change. Each page says what's in use and what's only planned.
 | [9. Earned trust](spec/09-earned-trust.md) | Answers by the bucket, checks, standing, stopping a server, doubts, and proof from two signed packs | In use |
 | [10. The network's figures](spec/10-census.md) | Each server's signed record of itself, counting different tracks without lists, and records vouched for by three servers with standing | In use, as each server's own view; between paired servers written, not yet in use |
 | [11. The network's map](spec/11-map.md) | A shared map of sound, each server's signed record of its library's shape, and gaps | In use, as each server's own view; between paired servers written, not yet in use |
-| [12. Names](spec/12-names.md) | A name under `humpback.network` for a server that asks, and its own https certificate | Written; not yet running |
-| [13. Buoys](spec/13-buoys.md) | Servers with no address reach each other through a service they connect out to, sealed so it can't read them, and are introduced to each other there | Written; not yet running |
+| [12. Buoys](spec/12-buoys.md) | Servers with no address reach each other through a service they connect out to, sealed so it can't read them, and are introduced to each other there | Written; not yet running |
 
 ## Examples
 

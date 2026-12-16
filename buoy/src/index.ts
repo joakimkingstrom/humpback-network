@@ -1,5 +1,5 @@
 // Humpback buoy: servers with no address of their own reach each other through it
-// (spec page 13). Each connects out with a WebSocket, signed with its network key; the buoy
+// (spec page 12). Each connects out with a WebSocket, signed with its network key; the buoy
 // passes sealed messages between them and can't read them.
 //
 // One Durable Object holds every connection, with the hibernation API: while nothing is

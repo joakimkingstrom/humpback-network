@@ -1,5 +1,5 @@
 // The buoy's work, apart from Cloudflare: letting a server in, passing messages between
-// servers, counting what each sends, and what it shows of itself (spec page 13).
+// servers, counting what each sends, and what it shows of itself (spec page 12).
 //
 // It never reads what it passes on, and keeps nothing about who sends to whom: only each
 // key's counts for today, nonces for ten minutes, and when the servers that want introducing
@@ -317,7 +317,7 @@ export class Hub {
     return {
       service: 'humpback buoy',
       build: this.limits.build,
-      about: 'humpback.network, page 13 of the specification: Buoys',
+      about: 'humpback.network, page 12 of the specification: Buoys',
       connected: this.sockets.count(),
       today: {
         keys: all.length,

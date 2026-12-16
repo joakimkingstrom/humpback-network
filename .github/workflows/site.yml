@@ -4,7 +4,7 @@ name: Site
 # Workers, when the specification or the site changes on main, and by hand.
 #
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN (a token with "Workers Scripts: Edit")
-# and CLOUDFLARE_ACCOUNT_ID. The names service (names/) is not deployed from here.
+# and CLOUDFLARE_ACCOUNT_ID.
 on:
   push:
     branches: [main]

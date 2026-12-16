@@ -1,4 +1,4 @@
-# 13. Buoys
+# 12. Buoys
 
 *Written; no buoy is running yet.*
 
@@ -183,5 +183,4 @@ Never key ids or addresses.
 
 Anyone may run a buoy; a server chooses which it uses. `buoy.humpback.network` is the
 first, and this repository holds one for Cloudflare ([`buoy/`](../buoy/)). A buoy may refuse a key, and says what it allows in `hello`. Nothing in the
-network needs one: like names ([page 12](12-names.md)), it's a service somebody runs for
-others.
+network needs one: it's a service somebody runs for others.

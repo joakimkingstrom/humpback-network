@@ -5,7 +5,7 @@
 An album's cover is the one thing servers send each other as a picture, not a fact or an
 id. It goes only **between paired servers** ([page 4](../04-pairing.md)), in signed
 requests ([page 2](../02-signed-requests.md)), straight from one to the other: never
-through a buoy ([page 13](../13-buoys.md)), never passed on, and never to a server it isn't
+through a buoy ([page 12](../12-buoys.md)), never passed on, and never to a server it isn't
 paired with.
 
 A cover isn't a fact either, so nothing is agreed on. A server says which covers its
