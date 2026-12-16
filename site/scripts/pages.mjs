@@ -75,6 +75,9 @@ write(
     - text: Read the specification
       link: /spec/01-servers-and-keys/
       icon: right-arrow
+    - text: How it works
+      link: /how-it-works/
+      variant: minimal
     - text: About it
       link: /about/
       variant: minimal`,
@@ -97,4 +100,11 @@ write(
   ['Examples', 'Conventions', 'Licence'].map((title) => `## ${title}\n\n${links(section(title), '')}`).join('\n\n'),
 )
 
-console.log(`${pages.length} pages of the specification, the home page and About.`)
+// How the network works: written in src/extra/, with its picture (src/components/).
+write(
+  'how-it-works.mdx',
+  { title: 'How the network works', description: quoted('Paired servers, humpback.network, how an answer earns trust, and buoys, in one picture.') },
+  fs.readFileSync(path.resolve(here, '../src/extra/how-it-works.mdx'), 'utf8'),
+)
+
+console.log(`${pages.length} pages of the specification, the home page, How it works, and About.`)

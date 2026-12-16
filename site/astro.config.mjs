@@ -21,6 +21,7 @@ export default defineConfig({
 			expressiveCode: { defaultProps: { wrap: true } },
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/joakimkingstrom/humpback-network' }],
 			sidebar: [
+				{ label: 'How the network works', slug: 'how-it-works' },
 				{ label: 'The specification', items: specSidebar() },
 				{ label: 'About this specification', slug: 'about' },
 			],

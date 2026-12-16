@@ -1,0 +1,26 @@
+import NetworkDiagram from '../../components/NetworkDiagram.astro';
+
+Servers meet in two ways. Paired servers know each other because their admins chose to. On humpback.network, servers find each other by themselves, and are believed about nothing until they've earned it.
+
+<NetworkDiagram />
+
+## Paired servers
+
+An admin sends an [invite link](/spec/04-pairing/) however they like. The link names the inviting server's key, so nobody in between can answer in its place. From then on, every request is [signed](/spec/02-signed-requests/) and addressed to one key. Pairing shares nothing by itself: [libraries](/spec/05-shared-libraries/), [metadata](/spec/06-metadata/), and the rest are each switched on separately.
+
+## humpback.network
+
+A server that [joins](/spec/07-humpback-network/) keeps about eight neighbours. In each [round](/spec/08-rounds/), every five minutes, it compares notes with two of them. That's enough for news to reach a thousand servers in about six rounds, without any server doing much.
+
+## How an answer earns trust
+
+A server only shares what it looked up at the source itself, in a pack it signs. Whoever holds the pack can tell who vouched for it, however many servers it passed through.
+
+- **Checked:** about one answer in 100 is asked of the source again. A server's first answer always is.
+- **Standing:** a server [earns it](/spec/09-earned-trust/) with 50 answers that matched the source, over at least 21 days. Each server judges this for itself.
+- **Agreed:** an answer from servers nobody introduced is used once three with standing, on unrelated networks, give it alike.
+- **Stopped:** a run of mismatches stops a server, and what it shared is removed.
+
+## Buoys
+
+A server with no address of its own connects out to a [buoy](/spec/12-buoys/), so no port is opened. The buoy passes on messages sealed for one server alone, and can't read them. It also introduces up to three servers to one that's new, and never gives out an address.
