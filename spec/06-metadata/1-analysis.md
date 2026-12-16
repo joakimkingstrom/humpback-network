@@ -125,13 +125,13 @@ A server that is stopped has everything it shared removed; those tracks wait for
 asker's own analyser, or for another server.
 
 A server that has analysed nothing of its own can't check, so one giver isn't enough for
-it. It holds what each server shares apart, each under the sharing server's own key, and goes by
-nothing of it until servers with standing on three unrelated networks
-([page 9](../09-earned-trust.md)) shared numbers alike for the track: a cosine of 0.9 or more
-between their numbers of the same model. It then uses the numbers most like the others'.
-The numbers needn't be the same to the letter: two masters of one recording differ a
-little. Once the server has analysed music of its own, one giver is enough again, since
-it can check.
+it. It holds what each server shares apart, under the sharing server's own key. It goes by
+none of it until servers with standing on three unrelated networks ([page
+9](../09-earned-trust.md)) have shared numbers alike for the track: a cosine of 0.9 or
+more between their numbers of the same model. It then uses the numbers most like the
+others'. The numbers needn't be the same to the letter: two masters of one recording
+differ a little. Once the server has analysed music of its own, one giver is enough again,
+since it can check.
 
 ## What listeners taught the dials
 
@@ -162,7 +162,7 @@ CLAP's numbers alone agrees with 70% or more of the answers held back from it. I
 **only what its own listeners taught**: the dial taught by its own answers alone, never
 one that went by the network.
 
-**Taking**: of servers with standing, once a week each. Kept are only the two dials, in the
+**Requesting**: of servers with standing, once a week each. Kept are only the two dials, in the
 model the asker goes by, with 20 answers or more and an agreement of 0.6 or more; between
 16 and 4,096 numbers, finite, and at length one when kept. What a server said before is
 replaced.
@@ -271,7 +271,7 @@ The text is `{"from": "<its key id>", "made": "<time>", "items": [ … ]}`, its 
 listeners taught. 403 when it shares nothing with the asker. The request names nothing, so
 there's no summary.
 
-- **Taking**: once a day at most, read as above. What the server said before is replaced.
+- **Requesting**: once a day at most, read as above. What the server said before is replaced.
 - **Using it**: as above, and before what humpback.network agrees on. Several paired
   servers: the mean of their directions, at length one.
 - **Removed** when the admin turns off requesting, or the pairing ends: the dials go by

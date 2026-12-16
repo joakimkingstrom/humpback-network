@@ -9,7 +9,7 @@ thousands needs news to spread without any server doing much. It spreads in roun
 
 ## The rules
 
-- **A round is five minutes.** In each round a server picks two of its neighbours at random
+- **A round is five minutes.** In each round a server chooses two of its neighbours at random
   and compares notes with each: what each holds that the other lacks.
 - **A server keeps about eight neighbours.** It learns of new servers only from the ones it
   chose to ask, and from its buoy's introductions, never from servers that ask it. Now and then (one exchange in ten) a new

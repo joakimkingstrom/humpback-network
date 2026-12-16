@@ -85,11 +85,11 @@ drops anything that isn't a picture.
 
 ## Requesting
 
-- **Taking**: every hour at most, the albums the asker has that the summary may hold. A
+- **Requesting**: every hour at most, the albums the asker has that the summary may hold. A
   bucket's leftovers aren't asked for again for a week, unless the summary changes. What
   the server no longer says is let go.
 - A picture is fetched only when it's used: for one of the asker's gaps, below, or when
-  one of its people picks it.
+  one of its people chooses it.
 
 ## Using it
 
@@ -108,8 +108,8 @@ and one not measured yet waits until it is. The reference server fills at most 2
 albums an hour.
 
 Everywhere else, a paired server's cover is offered to the server's people as one more
-source, under the paired server's name, and counted when it looks for the best match: the
-biggest cover of that very album, at least 1,000 pixels square.
+source, under the paired server's name. It's also counted when the server looks for the
+best match: the biggest cover of that very album, at least 1,000 pixels square.
 
 **Removed** when the admin turns off requesting, or the pairing ends: what the server said
 goes. Covers already on albums stay, like any cover chosen there.

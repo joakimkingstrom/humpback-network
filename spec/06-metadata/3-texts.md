@@ -5,9 +5,9 @@ as Wikipedia. Asking takes several requests (from the MusicBrainz ID to the page
 the page), to sources that ask to be asked slowly. So servers pass on the texts they
 fetched themselves.
 
-A text is long and anybody could have written it, so it is treated more carefully than a
-release answer: a text is **used only where several servers with standing give the very
-same one**, and it is then **checked against the source**.
+A text is long and anybody could have written it, so it's treated more carefully than a
+release answer. It's **used only where several servers with standing share the very same
+one**, and then **checked against the source**.
 
 ## What's listed
 
@@ -95,11 +95,12 @@ address and text hash to what was agreed and the address is a page of that sourc
 ## Checking
 
 A few texts an hour, the asker fetches from the source itself, of the sources it asks
-itself. Where the page is still at the revision listed, the text has to be the same to the letter: then it counts as a
-checked answer for every server that listed it, and otherwise as a mismatch against each
-([page 9](../09-earned-trust.md): evidence, and the rules for stopping a server). Where the
-page has moved on, or the source gives no revision, nothing is judged. Either way the source's answer is the asker's own
-from then on, and what others listed of that key is let go.
+itself. Where the page is still at the revision listed, the text has to be the same to the
+letter. Then it counts as a checked answer for every server that listed it. Otherwise, it
+counts as a mismatch against each ([page 9](../09-earned-trust.md): evidence, and the
+rules for stopping a server). Where the page has moved on, or the source gives no
+revision, nothing is judged. Either way the source's answer is the asker's own from then
+on, and what others listed of that key is let go.
 
 ## Using it
 
@@ -191,13 +192,13 @@ and what the server has for it:
 Only what it fetched or looked up itself, never what it received from humpback.network or
 another paired server. 403 when it shares nothing with the asker.
 
-- **Taking**: every hour at most, the keys the asker has a use for that the summary may
+- **Requesting**: every hour at most, the keys the asker has a use for that the summary may
   hold: texts as [above](#requesting), and ratings of its albums from sources it hasn't
   switched off, where it found none itself. Not what a paired server shared already. A
   bucket's leftovers aren't asked for again for a week, unless the summary changes.
-- **Read strictly**, as above: a text's page has to be the source's and its licence one
-  it can be shown under; a rating above 0 and at most 10, with at least one vote, and its
-  page kept only when it's the source's page for the album.
+- **Read strictly**, as above. A text's page has to be the source's, and its licence one
+  it can be shown under. A rating has to be above 0 and at most 10, with at least one
+  vote. Its page is kept only when it's the source's page for the album.
 - **Using it**: as [above](#using-it), before what humpback.network agrees on, which
   doesn't replace it. It's marked as from that server, so it's never passed on as the
   asker's own, and the source is asked when it would be due, as for texts from the

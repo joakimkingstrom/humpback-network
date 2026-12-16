@@ -5,11 +5,11 @@ a wrong one, are still to come.*
 
 Upcoming gigs that people chose to share, passed between servers.
 
-A gig here is whatever a person chose to share: one they typed in, one from a calendar,
-or one a gig service found for them. The protocol doesn't say where a gig came from and
-puts no rule on it. Listings from a gig service come under that service's terms, which
-often don't allow passing them on; whether to share those is for the person sharing and
-the server's admin to answer for, and software should tell them so where they choose.
+A gig here is whatever a person chose to share: one they typed in, one from a calendar, or
+one a gig service found for them. The protocol doesn't say where a gig came from and puts
+no rule on it. Listings from a gig service come under that service's terms, which often
+don't allow passing them on. Whether to share those is for the person sharing and the
+server's admin to answer for. Software should tell them so where they choose.
 
 ## A server's record
 
@@ -112,7 +112,7 @@ The answer is the server's own record, exactly as [above](#a-servers-record), si
 
 403 when it shares nothing with the asker. The request names nothing.
 
-- **Taking**: every hour at most, read as above, signed with the paired server's own key,
+- **Requesting**: every hour at most, read as above, signed with the paired server's own key,
   and kept when it's newer than the one held.
 - **Shown** as gigs from servers with standing are: from records no older than a week,
   marked as shared by another server, once where several tell of the same gig.

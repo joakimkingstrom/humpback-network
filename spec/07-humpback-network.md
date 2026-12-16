@@ -21,11 +21,11 @@ paired servers know it by: its **network key**. It shows it as `network` in
 is its network key. Through a [buoy](12-buoys.md) the network key is the only key a
 server shows.
 
-Everything on humpback.network goes by the network key: requests are signed with it and
-addressed to it, servers are told of and blocked by its id, and the records a server gives
-([census](10-census.md), [map](11-map.md), [gigs](06-metadata/4-gigs.md)) are signed with
-it and name it as `from`. Below, "its key" means that key. What paired servers exchange
-stays signed with the key they're paired by.
+Everything on humpback.network goes by the network key. Requests are signed with it and
+addressed to it, and servers are told of and blocked by its id. The records a server
+shares ([census](10-census.md), [map](11-map.md), [gigs](06-metadata/4-gigs.md)) are
+signed with it, and name it as `from`. Below, "its key" means that key. What paired
+servers exchange stays signed with the key they're paired by.
 
 A server that is both paired and met on humpback.network is the one server: the reference
 server takes the one met at the address it's paired at to be it, and counts it once.
@@ -86,7 +86,7 @@ The answering server must:
 }
 ```
 
-`servers` names up to three of its neighbours, picked at random from those it has itself
+`servers` names up to three of its neighbours, chosen at random from those it has itself
 reached, never the asker; their addresses may be buoy addresses. `name` is left out by a
 server reached through a buoy.
 
@@ -129,10 +129,11 @@ Otherwise any server of the network could point another at its own home network.
 
 ## Neighbours
 
-By the [rounds](08-rounds.md) rules: about eight, one swapped for a newly heard-of server
-about one exchange in ten; one that doesn't answer is left for a round, then two, then
-four, and stops being a neighbour after three in a row. A server may remember more servers
-than it has neighbours (the reference server keeps up to 500), to fill places that come free.
+By the [rounds](08-rounds.md) rules: about eight, with one swapped for a newly heard-of
+server about one exchange in ten. One that doesn't answer is left for a round, then two,
+then four. After three in a row, it stops being a neighbour. A server may remember more
+servers than it has neighbours (the reference server keeps up to 500), to fill places that
+come free.
 
 When each server's round falls should differ from server to server. The reference server
 takes the first 32 bits of its key id modulo 300 as the second within each five minutes.
@@ -143,7 +144,7 @@ A server needs somewhere to start. There are three ways in:
 
 - **Through its buoy.** A server connected to a [buoy](12-buoys.md) asks it to introduce
   servers that take part, whenever it has room for neighbours. Each answer names up to
-  three, picked again every time.
+  three, chosen again every time.
 - **Through a paired server** that takes part.
 - **At an address its admin enters**, its own or a buoy address.
 
@@ -155,18 +156,19 @@ the same rules as any other: found at its address, with its key, saying it takes
 A server's admin may block another server by its key (by its address too, before it's met:
 the key found there is what's blocked; a buoy address names it). A blocked server is treated as one stopped for its
 answers ([page 9](09-earned-trust.md)): it's no neighbour, it's asked nothing, what it shared
-is removed , and its requests are answered `403`, `meet` included. Unlike a stop, a block
+is removed, and its requests are answered `403`, `meet` included. Unlike a stop, a block
 can be undone. A block is the admin's own: it isn't passed on.
 
 ## The day's budget
 
 What a server does with the network, asking and answering, may be held to a budget a day.
-The reference server counts megabytes, shared and requested together (1,000 a day unless its
-admin changes it), and requests, asked and answered together (50,000). With either spent
-it asks nobody until the next day (UTC) and answers `429` with `Retry-After` until then.
-So that strangers can't spend it all, servers without standing ([page 9](09-earned-trust.md))
-may spend only part of it: the reference server answers them `429` once three quarters of
-either half is spent, keeping the rest for its own asking and for servers with standing.
+The reference server counts megabytes, shared and requested together (1,000 a day unless
+its admin changes it), and requests, asked and answered together (50,000). With either
+spent it asks nobody until the next day (UTC) and answers `429` with `Retry-After` until
+then. So that strangers can't spend it all, servers without standing ([page
+9](09-earned-trust.md)) may spend only part of it. The reference server answers them `429`
+once three quarters of either half is spent. The rest is kept for its own asking, and for
+servers with standing.
 
 The answer to a meeting may also carry `doubts`: answers the answering server's own checks
 found wrong ([page 9](09-earned-trust.md)). A server that doesn't know a field ignores it.
@@ -196,7 +198,7 @@ After a meeting the asking server may ask for signed records: the answering serv
 
 Leaving is turning it off: `open` goes from `supports`, `meet` answers `404`, and the
 server asks nothing of the others. They let it go after three rounds unanswered. Whether
-it keeps what it learnt of them is its own business: one that means to come back may keep
-the list and, when it does, try each server afresh (checking it as it would a server newly
-told of, if it had been let go). The reference server keeps the list until its admin
+it keeps what it learnt of them is its own business. One that means to come back may keep
+the list. When it comes back, it tries each server afresh, and checks one it had let go as
+it would a server newly told of. The reference server keeps the list until its admin
 chooses to forget it.

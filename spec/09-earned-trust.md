@@ -63,14 +63,17 @@ to send as `after` for the following page, or `null` when there is no more.
 
 **Places.** Bucket requests in the round of a meeting are part of that exchange: up to
 four follow a meeting without taking another place. An asking server takes about two
-pages' worth of answers (400) a meeting: several small buckets from a small server, or
-part of one big bucket from a big one, which it goes on with (`after`) at its next
-meeting with that server. A server that hasn't met
-this round takes a place for its first page, by the same rules as a meeting.
+pages' worth of answers (400) a meeting. That's several small buckets from a small server,
+or part of one big bucket from a big one, continued (`after`) at its next meeting with
+that server. A server that hasn't met this round takes a place for its first page, by the
+same rules as a meeting.
 
-The asking server must refuse a page when the signature isn't the answering server's, the
-pack's `from` isn't its key id, a claim is from another bucket, out of order, or not after
-`after`, or a claim's `asked` isn't the address its kind has.
+The asking server must refuse a page when:
+
+- the signature isn't the answering server's;
+- the pack's `from` isn't its key id;
+- a claim is from another bucket, out of order, or not after `after`;
+- a claim's `asked` isn't the address its kind has.
 
 ## What the asking server does with it
 
@@ -107,12 +110,12 @@ cost weeks and real lookups, so 1,000 new servers have none between them.
 
 An answer that is only *near* (a spelling, an accent, a date's exactness) is never held
 against a server. One that doesn't match at all may still be an honest edit at the source
-since. A run of them isn't. A server is **stopped** at three mismatches that are more
-than a tenth of what was checked, or at five mismatches within 14 days however many
-of its answers matched before: a long good record doesn't buy a run of lies. Stopped
+since. A run of them isn't. A server is **stopped** at three mismatches that are more than
+a tenth of what was checked. It's also stopped at five mismatches within 14 days, however
+many of its answers matched before: a long good record doesn't buy a run of lies. Stopped
 means:
 
-- what it shared is removed ;
+- what it shared is removed;
 - it is no neighbour, and isn't taken up again when another server tells of it;
 - nothing more is asked of it, and its requests for buckets get `403`;
 - the signed packs holding the mismatches are kept. A pack is signed by its maker, so it
@@ -128,14 +131,14 @@ with standing give it alike, from unrelated networks**:
 - *alike*: the answers are the *same* as each other by [page 6](06-metadata.md), not
   merely *near*;
 - *unrelated networks*: the servers' addresses resolve into different ranges, a /16 for
-  IPv4 and a /32 for IPv6, **and** they're under different names. 1,000 servers at
-  one hosting company count as one, and so do `a.example.org` and `b.example.org`
-  wherever they're hosted (the name is the last two labels; under a name many people's
-  servers share, such as `humpback.network`, a dynamic-DNS name, or `co.uk`, the label
-  before it is the owner's). Being related carries over: a server on one's network and
-  under another's name makes all three one. A server whose address can't be resolved
-  doesn't count. A server reached through a buoy goes by the group the buoy puts it in
-  ([page 12](12-buoys.md)), and by no name; one the buoy gives no group doesn't count.
+  IPv4 and a /32 for IPv6, **and** they're under different names. 1,000 servers at one
+  hosting company count as one, and so do `a.example.org` and `b.example.org` wherever
+  they're hosted. The name is the last two labels, or the last three under a name many
+  people's servers share, such as a dynamic-DNS name or `co.uk`. Being related carries
+  over: a server on one's network and under another's name makes all three one. A server
+  whose address can't be resolved doesn't count. A server reached through a buoy goes by
+  the group the buoy puts it in ([page 12](12-buoys.md)), and by no name; one the buoy
+  gives no group doesn't count.
 
 This is only what a server can see for itself. One person running servers on different
 networks under different names looks unrelated; what holds that back is the cost of
@@ -148,9 +151,8 @@ Three is the reference server's figure; a server may ask for more, never fewer t
 gives an answer to the key that is *different* from the others' (not merely *near*), the
 key has no agreed answer, whichever side is bigger. The server asks the source itself, as
 it would have without the network. So three servers that earned standing and then lie
-together can't outvote the honest ones; the most a server with standing can do by lying
-is make others look things up themselves, until its own answers are checked and it is
-stopped.
+together can't outvote the honest ones. The most a server with standing can do by lying is
+make others look things up themselves, until its own answers are checked and it's stopped.
 
 What a server does with an agreed answer is its own business. The reference server is
 cautious with it:
@@ -204,7 +206,7 @@ The answer to a meeting ([page 7](07-humpback-network.md)) may carry:
 ```
 
 At most 20, the newest first, from the last 14 days. `pack` may be left out; when
-it's there, the teller keeps that pack as evidence and gives it on request
+it's there, the teller keeps that pack as evidence and shares it on request
 ([below](#proof)).
 
 - **First-hand only.** A server tells of mismatches its own checks found. It never passes
@@ -233,12 +235,14 @@ checks judge it: answers off by a spelling, an accent, or a date's exactness are
 A server must therefore never sign two answers for one lookup. Reading an old answer
 again in another way (after an upgrade, say) means asking the source again.
 
-**Found** when a server gives another an answer it already gave it for the same lookup,
-but different; or by putting a doubt's pack beside an answer held from the same server
-for the same key; or when told of a proof.
+**Found** in three ways:
+
+- a server gives another an answer to a lookup it already answered for it, but different;
+- a doubt's pack is put beside an answer held from the same server for the same key;
+- a server is told of a proof.
 
 **What it does.** The server proved to lie is stopped at once, whatever its record and
-standing: nothing more is asked of it or answered to it, and what it shared is removed .
+standing: nothing more is asked of it or answered to it, and what it shared is removed.
 Both packs are kept.
 
 **Told on.** Unlike a doubt, a proof may be passed on, by anyone. The answer to a meeting
@@ -250,10 +254,10 @@ may carry up to five, the newest first, from the last 30 days:
 ]
 ```
 
-A server hearing of one that it doesn't hold, about a server it knows and that isn't
-the teller or itself, asks the teller for the packs, checks them against the maker's key
-as it knows it, and acts on them only if they prove it. It asks for four packs a meeting
-at most, so a server telling of made-up proofs costs it one request.
+A server may hear of a proof it doesn't hold, about a server it knows other than the
+teller or itself. It then asks the teller for the packs, checks them against the maker's
+key as it knows it, and acts on them only if they prove it. It asks for four packs a
+meeting at most, so a server telling of made-up proofs costs it one request.
 
 ```
 POST /federation/open/packs
@@ -268,19 +272,22 @@ pack names. The answer is those packs, exactly as signed:
 
 Only packs kept as evidence of a mismatch or as part of a proof are shared; any other is
 left out. It is part of the meeting's exchange (one request follows a meeting), and what's
-shared counts against the day's budget. The answers are `404` when the server doesn't take
-part, `400` when it isn't such a request, `401` when it isn't signed as it should be, `403`
-to a server it has stopped, and `429` with `Retry-After` when there's no place this round
-or the day's budget is spent.
+shared counts against the day's budget. The answers are:
+
+- `404` when the server doesn't take part;
+- `400` when it isn't such a request;
+- `401` when it isn't signed as it should be;
+- `403` to a server it has stopped;
+- `429` with `Retry-After` when there's no place this round, or the day's budget is spent.
 
 ## Three attacks
 
 What the rules above are for. The reference server's trial script
 (`backend/scripts/open_network_trial.py`) runs all three between real servers.
 
-- **A burst of new servers** that all say the same wrong thing. None has standing, so
-  their answers are agreed by nobody however many they are and however long they're held;
-  they aren't in the network's figures ([page 10](10-census.md)); and they can't fill the
+- **A burst of new servers** that all say the same wrong thing. None has standing. So
+  their answers are agreed by nobody, however many they are and however long they're held.
+  They aren't in the network's figures ([page 10](10-census.md)), and they can't fill the
   places kept for a key against servers with standing. Their answers are checked like any
   others, and each is stopped at its third mismatch.
 - **A server that earns standing, then lies.** While it stands, whatever it says
@@ -293,12 +300,15 @@ What the rules above are for. The reference server's trial script
   truth. A server careful to give each lie its own `fetched` leaves no proof, and is
   stopped by the checks of those it lied to.
 
-Not covered: a server that surrounds a new one so that it never hears of honest servers
-(the new one then agrees on nothing, and looks everything up itself, which is where it
-started); and enough servers earning standing honestly over weeks, on unrelated networks,
-to then lie alike about a key no honest server with standing holds an answer to. The
-second is why the reference server only offers agreed answers for review, and fills blanks
-only with what is established.
+Not covered:
+
+- A server that surrounds a new one so that it never hears of honest servers. The new one
+  then agrees on nothing, and looks everything up itself, which is where it started.
+- Enough servers earning standing honestly over weeks, on unrelated networks, to then lie
+  alike about a key no honest server with standing holds an answer to.
+
+The second is why the reference server only offers agreed answers for review, and fills
+blanks only with what is established.
 
 ## Still to come
 

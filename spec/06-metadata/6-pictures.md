@@ -105,11 +105,11 @@ admin decides what the counts are for:
 - **Most popular**: the most chosen picture, shown as most chose to show it. With none
   chosen anywhere, a wide picture or logo is the source's own first; a round picture is
   made only from what servers chose.
-- **Random popular**: one of the five most popular, picked at random and kept until a
-  person there has it picked again (for the artist, or for every artist).
-- **Shuffle**: any of the pictures, picked at random again as often as the admin sets.
+- **Random popular**: one of the five most popular, chosen at random and kept until a
+  person there has it chosen again (for the artist, or for every artist).
+- **Shuffle**: any of the pictures, chosen at random again as often as the admin sets.
 
-The reference server's shuffle picks a wide picture and a logo from all the source's
+The reference server's shuffle chooses a wide picture and a logo from all the source's
 pictures for the artist, each visit, or hourly, daily, weekly, or monthly, and a round
 picture from every recipe counted, at most hourly. A round picture is made only for an
 artist with no picture of its own, in its files or anywhere else.
@@ -153,7 +153,7 @@ The text is `{"from": "<its key id>", "made": "<time>", "items": [["pictures/<id
 {…}], …]}`, compact JSON with sorted keys: the keys asked for that it has choices for.
 403 when it shares nothing with the asker.
 
-- **Taking**: every hour at most, the artists the asker has that the summary may hold.
+- **Requesting**: every hour at most, the artists the asker has that the summary may hold.
   A bucket's leftovers aren't asked for again for a week, unless the summary changes.
 - **Removed** when the admin turns off requesting, or the pairing ends: the server's
   choices go, and everything is counted again without them.

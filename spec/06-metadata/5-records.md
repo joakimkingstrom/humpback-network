@@ -57,9 +57,12 @@ A pair the server doesn't hold is left out. The answer holds at most about 600,0
 of records (one record always goes); what's left is asked for at a later meeting, of this
 server or another. What's shared counts against the sharing server's budget for the day.
 
-The answers are `404` when the server doesn't take part, `401` when the request isn't
-signed as it should be, `403` to a server it has stopped, and `429` with `Retry-After`
-when there's no place this round or the day's budget is spent.
+The answers are:
+
+- `404` when the server doesn't take part;
+- `401` when the request isn't signed as it should be;
+- `403` to a server it has stopped;
+- `429` with `Retry-After` when there's no place this round, or the day's budget is spent.
 
 ## What a server passes on
 
@@ -99,7 +102,7 @@ of, then the ones it is furthest behind on.
 
 ## What this doesn't do
 
-It doesn't reach strangers. A record gets to a server only by way of servers that trust
-its maker, and is used only by servers that trust its maker themselves, with one exception:
+It doesn't reach strangers. A record reaches a server only through servers that trust its
+maker, and is used only by servers that trust its maker themselves. The one exception is
 the figures, counted on the word of three servers with standing on unrelated networks
 ([page 10](../10-census.md#vouched-for)). The map and gigs aren't shown that way.

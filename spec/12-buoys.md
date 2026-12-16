@@ -92,22 +92,22 @@ servers that are connected with `Humpback-Open: 1`, never the asker:
                     "box_signature": "<base64>", "group": "9f2c4e1a7b3d5f60" } ] }
 ```
 
-Each entry is what `found` gives, checked the same way. The buoy picks them so that a
+Each entry is what `found` gives, checked the same way. The buoy chooses them so that a
 burst of new servers can't fill an answer:
 
 - one it first saw more than 30 days ago;
 - one it first saw seven to 30 days ago;
 - one at random.
 
-It picks from different groups where it can, and gives fewer when it has fewer. Every
-answer is picked again, so asking again usually brings other servers. An introduced server
+It chooses from different groups where it can, and gives fewer when it has fewer. Every
+answer is chosen again, so asking again usually brings other servers. An introduced server
 is only a server to try: the asker meets it, checks it, and takes it up like any other
 server it was told of ([page 7](07-humpback-network.md#meeting)).
 
-`group` is which network the server connects from, as a group and nothing more: the same
-for every server connecting from one /16 (IPv4) or /48 (IPv6), told apart by a keyed hash
-whose key never leaves the buoy, so the address can't be had from it. It's what servers go
-by to tell whether servers reached through the buoy are unrelated
+`group` is which network the server connects from, as a group and nothing more. It's the
+same for every server connecting from one /16 (IPv4) or /48 (IPv6), and told apart by a
+keyed hash whose key never leaves the buoy. So the address can't be worked out from it.
+It's what servers go by to tell whether servers reached through the buoy are unrelated
 ([page 9](09-earned-trust.md)); `null` when the buoy can't tell.
 
 **Limits.** A message is at most 8 MiB and 21 bytes. Every message a key sends, looking

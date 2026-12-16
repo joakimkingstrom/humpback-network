@@ -61,12 +61,12 @@ A register above 55 can't come from a hash: a record with one is refused.
 A server shares its record with servers that meet it, and they pass it on as it was signed
 ([page 6.5](06-metadata/5-records.md)), as kind `census`.
 
-A server keeps a record when it reads as a record and the signature is by the server
-named in `from`: with the key it knows that server by, or, for a server it has never met,
-with the record's own `key`, which must be the one `from` is made from. It keeps one record
-a server, the newest. A record of a server never met is accepted only from a server with
-standing ([below](#vouched-for)), and accepting it doesn't make that server one to meet or
-ask.
+A server keeps a record when it reads as a record and the signature is by the server named
+in `from`. For a server it knows, that's checked with the key it knows that server by. For
+a server it has never met, it's checked with the record's own `key`, which must be the one
+`from` is made from. It keeps one record a server, the newest. A record of a server never
+met is accepted only from a server with standing ([below](#vouched-for)), and accepting it
+doesn't make that server one to meet or ask.
 
 A server that would sooner not be counted leaves `census` out. That changes nothing else.
 
@@ -79,14 +79,14 @@ days aren't counted. A burst of new servers counts for nothing, as with metadata
 
 ### Vouched for
 
-A server passes on only its own records and those of servers with standing with it
-([page 6.5](06-metadata/5-records.md)), so a server with standing that lists a record
-**vouches** for it. A record of a server the counting server hasn't checked itself, one it
-knows or one it has never met, is counted once **three servers with standing with it, on
-unrelated networks** ([page 9](09-earned-trust.md)), have each listed it within the last
-30 days: the same rule as for agreeing on an answer. A server stopped here isn't
-counted, whoever vouches for it, and a vouch counts only while the server that shared it has
-standing.
+A server passes on only its own records and those of servers with standing with it ([page
+6.5](06-metadata/5-records.md)), so a server with standing that lists a record **vouches**
+for it. Some records are of servers the counting server hasn't checked itself, whether it
+knows them or has never met them. Such a record is counted once **three servers with
+standing with it, on unrelated networks** ([page 9](09-earned-trust.md)), have each listed
+it within the last 30 days. That's the same rule as for agreeing on an answer. A server
+stopped here isn't counted, whoever vouches for it, and a vouch counts only while the
+server that shared it has standing.
 
 The figures are *as seen from one server*: two servers may show somewhat different
 totals, and one that has just joined sees itself and how many records are waiting. A
@@ -122,7 +122,7 @@ Either is `null` when the server has none, or when its admin lets none go out: n
 counted, or not sharing the library's shape. 403 when it shares nothing with the asker. The
 request names nothing.
 
-- **Taking**: every hour at most. Each record is read as above, signed with the paired
+- **Requesting**: every hour at most. Each record is read as above, signed with the paired
   server's own key and named `from` it, and kept when it's newer than the one held. One
   the server no longer shares goes.
 - **Adding up**: a paired server's record is counted beside this server's own and those

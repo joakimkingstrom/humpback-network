@@ -135,7 +135,7 @@ The text is `{"from": "<its key id>", "made": "<time>", "items": [["similar/<id>
 that it has its own word for, never what it filled in from elsewhere. 403 when it shares
 nothing with the asker.
 
-- **Taking**: every hour at most, the keys the asker has a use for (as above: an artist
+- **Requesting**: every hour at most, the keys the asker has a use for (as above: an artist
   or album with none of a kind, a track with no number) that the summary may hold. A
   bucket's leftovers aren't asked for again for a week, unless the summary changes. Names
   are read as above, numbers as whole numbers from 0 to 10¹¹.

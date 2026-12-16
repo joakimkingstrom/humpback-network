@@ -10,8 +10,8 @@ MusicBrainz; other sources (LRCLIB for lyrics, SecondHandSongs for covers, and s
 kinds of their own as they're added. Nothing about claims, packs, or checks is particular
 to one source: a kind says which address it's asked at, and that's all.
 
-Taking another server's metadata is a choice its admin makes, server by server, and is off
-until then. Giving needs no switch: a paired server may always ask.
+Requesting another server's metadata is a choice its admin makes, server by server, and is
+off until then. Sharing needs no switch: a paired server may always ask.
 
 ## Claims
 
@@ -184,10 +184,15 @@ passed on, and the claims answer may carry three more fields:
 - `vouch`: the sending server's word for since when it has had each pack, as a text it
   signs over `humpback-vouch:` followed by the text.
 
-**A server passes a pack on only if** it has had it for at least `held` days, still takes
-metadata from the server it got it from, has found nothing wrong in it, and neither made
-it itself nor would be sending it back to its maker or to the server it came from. It
-passes on only for keys it has no claim of its own for.
+**A server passes a pack on only if:**
+
+- it has held it for at least `held` days;
+- it still requests metadata from the server it got it from;
+- it has found nothing wrong in it;
+- it didn't make it itself;
+- it wouldn't be sending it back to its maker, or to the server it came from.
+
+It passes on only for keys it has no claim of its own for.
 
 **A server takes a passed pack only if:**
 
@@ -247,8 +252,9 @@ and:
    punctuation or spaces);
 2. the folded texts are equal; or
 3. they are within a few single-letter edits of each other (a letter added, dropped or
-   changed, or two neighbouring letters swapped): one for a folded text of 8 letters or more, a twentieth of the longer one's
-   length when that is more. Shorter texts must be equal once folded.
+   changed, or two neighbouring letters swapped). For a folded text of 8 letters or more,
+   that's one edit, or a twentieth of the longer one's length when that is more. Shorter
+   texts must be equal once folded.
 
 A text against no text is never near. A server may be stricter than this, never looser.
 
