@@ -10,47 +10,52 @@
 How the servers of the Humpback network talk to each other, written down so that any
 software can take part.
 
-The Humpback network joins self-hosted music servers. Admins can pair two servers, which
-then share what they have looked up: metadata from sources like MusicBrainz, so each thing
-is looked up once between them. Between friends, paired servers can also let named people
-play from each other's libraries. Servers that haven't been paired can find each other on
-humpback.network. There's no central service: no directory, no accounts anywhere but on
-your own server, and nothing the network stops working without.
+The Humpback network joins self-hosted music servers:
+
+- **Paired servers share what they've looked up**, such as metadata from sources like
+  MusicBrainz, so each thing is looked up once between them. An admin pairs two servers.
+- **Friends can play from each other's libraries**, once their servers are paired and a
+  library is shared with them by name.
+- **Servers that haven't been paired can find each other** on humpback.network.
+- **There's no central service**: no directory, no accounts anywhere but on your own
+  server, and nothing the network needs in order to work.
 
 **The aim.** Add your music to an app that speaks the network, and leave the fiddly part
-to it. As long as your files or folders say which recordings they are (their MusicBrainz
-IDs), the rest fills in automatically: tags, album covers, artists' pictures, logos, and
+to the app. If your files or folders say which recordings they are (their MusicBrainz
+IDs), the rest fills in by itself: tags, album covers, artists' pictures, logos, and
 everything else that's known about the music. It comes from sources like MusicBrainz, and
-from what other servers have already found. None of it is destructive. Every change is kept
-as a version, so you can always see where something came from and go back to what was
-there. Whatever you chose yourself comes first.
+from what other servers have already found.
+
+Nothing is overwritten. Every change is kept as a version, so you can always see where
+something came from, and go back to what was there. Whatever you chose yourself comes
+first.
 
 **What it's for.**
 
 - **Going easy on the sources.** Communities keep sources like MusicBrainz and fanart.tv
   going, and every music server leans on them. On the network, they stay the source of
-  truth: every answer began at one of them and is checked against it. They're spared
-  handing the same answer to every server that asks. A thing is looked up once, and then
-  travels from server to server.
+  truth: every answer began at one of them, and is checked against it. A thing is looked
+  up once and then travels from server to server, so the source isn't asked again by
+  every server.
 - **Making your own music server easier to keep.** What one server has looked up, the
   next needn't. A new library fills in faster, a server asks less and waits less, and the
   work one self-hoster's server has done is there for the rest.
 - **Making something good to listen with, together.** People who run their own music
-  servers, helping each other to a way of listening that's theirs. A library that's yours,
-  with the extras a streaming service offers (what's out there, what's on near you, and
-  what you're missing). They come from each other, not from a company that decides what
-  gets heard and what an artist is paid for it.
+  servers, helping each other to a way of listening that's their own: a library that's
+  yours, with the extras a streaming service offers. What's out there, what's on near you,
+  and what you're missing come from each other, not from a company that decides what gets
+  heard and what an artist is paid for it.
 - **Sharing what the music sounds like.** Working out what a track sounds like takes a
-  computer a while. Once done, servers can share it, and what people have taught their
-  servers about sound, so everyone's radios and playlists get better. Between friends'
-  libraries, the analysis travels today; the rest is where this is going.
+  computer a while. Once that's done, servers can share it, and what people have taught
+  their servers about sound, so everyone's radios and playlists get better. Today the
+  analysis travels between friends' libraries. The rest is where this is going.
 
 This repository holds the specification, worked examples, and a small checker. It's for
 anyone writing a server, a plug-in, or a tool that speaks the same protocol.
 
 ## Status: draft 0.1
 
-This describes the network as it works today. It's a draft: nothing here is frozen, and
+This describes the network as it works today. It's a draft: nothing here is final, and
 parts will change. Each page says what's in use and what's only planned.
 
 | Page | What | State |
@@ -77,10 +82,15 @@ parts will change. Each page says what's in use and what's only planned.
 
 ## Examples
 
-[`examples/vectors.json`](examples/vectors.json) has test keys, two signed requests with
-their signature bases, a meeting on humpback.network, a signed pack, a pack passed on, a
-pack of analysis, a summary, and a key change.
-[`examples/verify.py`](examples/verify.py) checks all of them with only the `cryptography`
+[`examples/vectors.json`](examples/vectors.json) has worked examples of:
+
+- Test keys.
+- Two signed requests, with their signature bases.
+- A meeting on humpback.network.
+- A signed pack, a pack passed on, and a pack of analysis.
+- A summary, and a key change.
+
+[`examples/verify.py`](examples/verify.py) checks all of them, with only the `cryptography`
 package:
 
 ```sh
@@ -88,13 +98,13 @@ pip install cryptography
 python examples/verify.py
 ```
 
-An implementation that builds the same signature bases and accepts the same signatures
-reads and signs as this specification says.
+If your implementation builds the same signature bases, and accepts the same signatures,
+it reads and signs as this specification says.
 
 ## The site
 
-[humpback.network](https://humpback.network) is this specification as a site. It's built
-from these files on every change (`site/`): nothing is written twice.
+[humpback.network](https://humpback.network) is this specification as a website. It's
+made from these files on every change (see `site/`), so nothing is written twice.
 
 ```sh
 cd site && npm install && npm run dev
@@ -110,13 +120,14 @@ cd site && npm install && npm run dev
   checked against the source at random.
 - **Music is never copied between servers.** Libraries are shared with named people, as
   streams, and only between servers their admins paired.
-- **Each server looks after itself.** Limits are enforced by the server they protect.
+- **Each server looks after itself.** The server that a limit protects is the one that
+  enforces it.
 
 ## Conventions
 
 - JSON, UTF-8. Times are ISO 8601 with a time zone. Keys and signatures are standard base64
   (with padding). Hashes are SHA-256, in lower-case hex.
-- "Must", "should", and "may" mean what they usually mean in specifications.
+- "Must", "should", and "may" mean what they usually mean in a specification.
 - All paths are relative to a server's address, which may include a path of its own
   (`https://example.org/music`). Signatures cover the path without it.
 - *The reference server* is the first server written to this text. Where a page gives its
@@ -125,14 +136,15 @@ cd site && npm install && npm run dev
 
 ## Licence
 
-The specification and everything else written here is under
-[Creative Commons Attribution 4.0](LICENSE): use it, change it, and build on it, for any
-purpose, as long as you say where it came from. The code and data in [`examples/`](examples/)
-are under the [MIT licence](examples/LICENSE).
-The logos in [`branding/`](branding/) are not: they are under their own
-[brand licence](branding/LICENSE), which lets anyone use them for the Humpback network but not
-for anything else. Software that takes part may show them to say so: see
-[`branding/README.md`](branding/README.md) for the marks and which to use where.
+- **The specification**, and everything else written here, is under
+  [Creative Commons Attribution 4.0](LICENSE). Use it, change it, and build on it, for any
+  purpose, as long as you say where it came from.
+- **The code and data in [`examples/`](examples/)** are under the
+  [MIT licence](examples/LICENSE).
+- **The logos in [`branding/`](branding/)** are under their own
+  [brand licence](branding/LICENSE). Anyone can use them for the Humpback network, but not
+  for anything else. Software that takes part may show them to say so: see
+  [`branding/README.md`](branding/README.md) for the marks, and which to use where.
 
-Neither puts any condition on software that implements the protocol: a server written from
-this text may be under any licence.
+None of these puts any condition on software that implements the protocol. A server
+written from this text may be under any licence.
