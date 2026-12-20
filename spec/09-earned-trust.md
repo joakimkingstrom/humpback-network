@@ -29,7 +29,7 @@ POST /federation/open/claims
 ```
 
 Signed like a meeting ([page 7](07-humpback-network.md)): with the asking server's key, which
-it sends in the body, and no nonce.
+it sends in the body, and answered once, as a meeting is.
 
 ```json
 {

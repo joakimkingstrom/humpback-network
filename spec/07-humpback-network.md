@@ -90,8 +90,10 @@ The answering server must:
 reached, never the asker; their addresses may be buoy addresses. `name` is left out by a
 server reached through a buoy.
 
-No nonce needs keeping for this request: the answer holds nothing that isn't for any
-server of the network or for the asker itself, and a server is answered once a round.
+A request is answered once. The answering server keeps the SHA-256 of each answered
+request's signature for 20 minutes, and answers the same signature again with `401`. That
+keeps nothing of the asker: a signature is new with each request. Every other request of the
+open network is answered once in the same way.
 
 **The answering server keeps nothing of the asker.** Not its address, not its name. A
 server learns of others only from the ones it chose to ask, and from its buoy's
