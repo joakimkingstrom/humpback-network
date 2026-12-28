@@ -69,9 +69,21 @@ what was filled stays as it is.
 
 ## How popular a track is
 
-A count of listeners, as a library got it from wherever it came from. It's in no file,
-so it travels the same way, with one difference: it's a number that moves, and servers
-got theirs at different times, so it's agreed **with a margin**.
+A count of listeners is in no file, so it travels the same way, with one difference: it's
+a number that moves, and servers got theirs at different times, so it's agreed **with a
+margin**.
+
+There are two, which can't be compared, and so are never mixed:
+
+| In the answer | What it counts |
+|---|---|
+| `items` | Listeners as a library got them from wherever it came from |
+| `listenbrainz` | Listeners on ListenBrainz, from servers that asked it themselves |
+
+ListenBrainz's data is in the public domain, so it can be passed on. **What a server asked
+another source for itself is never shared** where that source's terms don't allow it,
+whether by itself or combined with other numbers: a combined number is derived from it, and
+can give it away.
 
 ```
 POST /federation/open/popularity
@@ -81,17 +93,21 @@ signed and limited as above, with a `bucket`: the first byte of the SHA-256 of t
 recording's MusicBrainz ID. One follows a meeting.
 
 ```json
-{ "items": [["<recording id>", 184200], …] }
+{
+  "items": [["<recording id>", 184200], …],
+  "listenbrainz": [["<recording id>", 2310], …]
+}
 ```
 
-At most 5,000 a bucket; only the server's own numbers, never one it received from the
-network. Taken as above (servers with standing, a bucket a week, eight servers a
-recording, only recordings the asker has no number for).
+At most 5,000 of each a bucket; only the server's own numbers, never one it received from
+the network. A server may leave `listenbrainz` out, and one that doesn't know it ignores
+it. Taken as above (servers with standing, a bucket a week, eight servers a recording and
+kind of number, only recordings the asker has no such number for).
 
-**Agreeing**: each network's value is the middle of what its servers say. With the
-middle of those as the reference, the networks within a factor of two of it agree; when
-they are three or more, the number used is the middle of theirs. A server far off isn't
-counted, and can't move the result.
+**Agreeing**, for each kind by itself: each network's value is the middle of what its
+servers say. With the middle of those as the reference, the networks within a factor of
+two of it agree; when they are three or more, the number used is the middle of theirs. A
+server far off isn't counted, and can't move the result.
 
 ## Between paired servers
 
@@ -110,7 +126,7 @@ GET /federation/said/summary[?known=<version>]
 
 A summary of the keys the server has its own word for, made as metadata's is
 ([page 6](../06-metadata.md#the-summary)). Keys are as above, and `popularity/<recording id>`
-for a recording's number:
+and `listenbrainz/<recording id>` for a recording's two numbers:
 
 ```json
 { "version": "<64 hex>", "same": false, "count": 5120, "hashes": 7, "bits": "<base64>" }
