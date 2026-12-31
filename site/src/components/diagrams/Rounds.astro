@@ -1,0 +1,28 @@
+---
+import Figure from './Figure.astro'
+import Rings from './Rings.astro'
+
+// Sixteen servers in a ring, and which exchanges carried the news in each round: every
+// server that has it compares notes with two others.
+const COUNT = 16
+const rounds = [
+	[[0, 5], [0, 11]],
+	[[0, 8], [0, 13], [5, 1], [5, 10], [11, 3], [11, 15]],
+	[[0, 4], [1, 6], [3, 7], [8, 2], [10, 14], [13, 9], [15, 12]],
+]
+const known = [new Set([0])]
+for (const links of rounds) known.push(new Set([...known[known.length - 1], ...links.map(([, to]) => to)]))
+const news = { rounds, known, count: COUNT }
+---
+
+<Figure
+	label="Sixteen servers in a ring. One has news. After one round three servers have it, after two rounds nine, and after three rounds all sixteen."
+	caption="An example with 16 servers. In each round, every server that has the news compares notes with two others. Only the exchanges that carried it are drawn."
+>
+	<svg slot="wide" viewBox="0 0 720 222" aria-hidden="true">
+		<Rings {...news} at={[120, 360, 600]} cy={84} r={72} dot={7.5} text={194} />
+	</svg>
+	<svg slot="narrow" viewBox="0 0 340 160" aria-hidden="true">
+		<Rings {...news} at={[56, 170, 284]} cy={54} r={46} dot={5} text={130} short />
+	</svg>
+</Figure>

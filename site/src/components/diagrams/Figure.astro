@@ -1,0 +1,103 @@
+---
+// One picture and what it shows. Each picture is drawn twice, for a wide page and for a
+// phone, and only the one that fits is shown. Colours come from the site's theme.
+const { label, caption } = Astro.props
+---
+
+<figure class="nd not-content">
+	<div class="nd-wide" role="img" aria-label={label}><slot name="wide" /></div>
+	<div class="nd-narrow" role="img" aria-label={label}><slot name="narrow" /></div>
+	<figcaption>{caption}</figcaption>
+</figure>
+
+<style is:global>
+	.nd {
+		container-type: inline-size;
+		margin-block: 2rem 2.25rem;
+	}
+	.nd svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-inline: auto;
+	}
+	.nd-wide svg {
+		max-width: 45rem;
+	}
+	.nd-narrow svg {
+		max-width: 26rem;
+	}
+	.nd-wide {
+		display: none;
+	}
+	@container (min-width: 40rem) {
+		.nd-wide {
+			display: block;
+		}
+		.nd-narrow {
+			display: none;
+		}
+	}
+	.nd figcaption {
+		margin-top: 1rem;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		line-height: 1.5;
+		text-wrap: pretty;
+	}
+	.nd text {
+		fill: var(--sl-color-gray-2);
+		font-size: 13px;
+	}
+	.nd text.title {
+		fill: var(--sl-color-white);
+		font-size: 14.5px;
+		font-weight: 600;
+	}
+	.nd text.key {
+		fill: var(--sl-color-accent);
+		font-weight: 600;
+	}
+	.nd .box {
+		fill: color-mix(in srgb, var(--sl-color-white) 6%, var(--sl-color-bg));
+		stroke: color-mix(in srgb, var(--sl-color-white) 34%, var(--sl-color-bg));
+		stroke-width: 1.25;
+	}
+	.nd .box.strong {
+		fill: color-mix(in srgb, var(--sl-color-accent) 14%, var(--sl-color-bg));
+		stroke: var(--sl-color-accent);
+		stroke-width: 1.75;
+	}
+	.nd .wire {
+		fill: none;
+		stroke: color-mix(in srgb, var(--sl-color-white) 58%, var(--sl-color-bg));
+		stroke-width: 1.5;
+	}
+	.nd .wire.key {
+		stroke: var(--sl-color-accent);
+		stroke-width: 2.25;
+	}
+	.nd .wire.dashed {
+		stroke-dasharray: 6 4;
+	}
+	.nd .faint {
+		fill: none;
+		stroke: color-mix(in srgb, var(--sl-color-white) 22%, var(--sl-color-bg));
+		stroke-width: 1.25;
+	}
+	.nd .head {
+		fill: color-mix(in srgb, var(--sl-color-white) 58%, var(--sl-color-bg));
+	}
+	.nd .head.key,
+	.nd .dot.key {
+		fill: var(--sl-color-accent);
+	}
+	.nd .dot {
+		fill: var(--sl-color-bg);
+		stroke: color-mix(in srgb, var(--sl-color-white) 50%, var(--sl-color-bg));
+		stroke-width: 1.5;
+	}
+	.nd .dot.key {
+		stroke: var(--sl-color-accent);
+	}
+</style>

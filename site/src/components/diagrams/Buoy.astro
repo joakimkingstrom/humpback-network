@@ -1,0 +1,59 @@
+---
+import Arrows from './Arrows.astro'
+import Box from './Box.astro'
+import Figure from './Figure.astro'
+
+// The water, as one line of small waves from x to x, and the buoy that floats on it.
+const waves = (from: number, to: number, y: number) =>
+	`M${from} ${y}` + Array.from({ length: Math.floor((to - from) / 24) }, () => 'q6 -5 12 0t12 0').join('')
+const hull = 'M-46 0 H46 L34 24 Q32 28 27 28 H-27 Q-32 28 -34 24 Z'
+const tower = 'M-28 0 L-13 -72 H13 L28 0 Z'
+---
+
+<Figure
+	label="Anna's server and Ben's server each connect out to a buoy. A message sealed for Ben's server goes from Anna's server through the buoy, which passes it on still sealed."
+	caption="Both servers connect out, so neither opens a port or learns the other’s address. The message goes through the buoy, but only the server it’s sealed for can open it."
+>
+	<svg slot="wide" viewBox="0 0 720 206" aria-hidden="true">
+		<Arrows id="bw" />
+		<path d={waves(12, 708, 136)} class="faint" />
+		<g transform="translate(360 126)">
+			<path d={hull} class="box strong" />
+			<path d={tower} class="box strong" />
+			<circle cy="-82" r="7" class="dot key" />
+		</g>
+		<Box x={2} y={54} w={160} title="Anna’s server" sub="no open port" />
+		<Box x={558} y={54} w={160} title="Ben’s server" sub="no open port" />
+		<path d="M168 74 H551" class="wire key dashed" marker-end="url(#bwkey)" />
+		<text x="252" y="62" class="key" text-anchor="middle">sealed for Ben’s server</text>
+		<text x="468" y="62" class="key" text-anchor="middle">still sealed</text>
+		<path d="M168 96 H330" class="wire" marker-end="url(#bw)" />
+		<path d="M552 96 H390" class="wire" marker-end="url(#bw)" />
+		<text x="252" y="115" text-anchor="middle">connects out</text>
+		<text x="468" y="115" text-anchor="middle">connects out</text>
+		<text x="360" y="178" class="title" text-anchor="middle">Buoy</text>
+		<text x="360" y="197" text-anchor="middle">passes it on, can’t read it</text>
+	</svg>
+	<svg slot="narrow" viewBox="0 0 340 270" aria-hidden="true">
+		<Arrows id="bn" />
+		<path d={waves(14, 326, 200)} class="faint" />
+		<g transform="translate(170 190)">
+			<path d={hull} class="box strong" />
+			<path d={tower} class="box strong" />
+			<circle cy="-82" r="7" class="dot key" />
+		</g>
+		<Box x={2} y={4} w={126} title="Anna’s server" sub="no open port" />
+		<Box x={212} y={4} w={126} title="Ben’s server" sub="no open port" />
+		<path d="M92 64 V126 Q92 140 106 140 H234 Q248 140 248 126 V66" class="wire key dashed" marker-end="url(#bnkey)" />
+		<text x="82" y="96" class="key" text-anchor="end">sealed</text>
+		<text x="82" y="113" class="key" text-anchor="end">for Ben’s</text>
+		<text x="258" y="96" class="key">still</text>
+		<text x="258" y="113" class="key">sealed</text>
+		<path d="M12 64 V152 Q12 162 22 162 H142" class="wire" marker-end="url(#bn)" />
+		<path d="M328 64 V152 Q328 162 318 162 H198" class="wire" marker-end="url(#bn)" />
+		<text x="72" y="181" text-anchor="middle">connects out</text>
+		<text x="268" y="181" text-anchor="middle">connects out</text>
+		<text x="170" y="242" class="title" text-anchor="middle">Buoy</text>
+		<text x="170" y="261" text-anchor="middle">passes it on, can’t read it</text>
+	</svg>
+</Figure>

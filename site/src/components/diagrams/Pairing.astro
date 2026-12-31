@@ -1,0 +1,47 @@
+---
+import Arrows from './Arrows.astro'
+import Box from './Box.astro'
+import Figure from './Figure.astro'
+---
+
+<Figure
+	label="Anna's server makes an invite link. Anna sends it to Ben, who pastes it into their own server. The two servers then send each other signed requests."
+	caption="The invite link goes from person to person, outside the network. It names the key to expect, so nobody in between can pose as Anna’s server."
+>
+	<svg slot="wide" viewBox="0 0 720 228" aria-hidden="true">
+		<Arrows id="pw" />
+		<Box x={30} y={6} w={200} h={52} title="Anna" sub="admin" person />
+		<Box x={490} y={6} w={200} h={52} title="Ben" sub="admin" person />
+		<path d="M236 32 H484" class="wire key dashed" marker-end="url(#pwkey)" />
+		<text x="360" y="22" class="key" text-anchor="middle">invite link with the server’s key</text>
+		<text x="360" y="52" text-anchor="middle">sent however they like</text>
+		<path d="M130 160 V64" class="wire" marker-end="url(#pw)" />
+		<text x="142" y="116">makes the link</text>
+		<path d="M590 64 V160" class="wire" marker-end="url(#pw)" />
+		<text x="578" y="116" text-anchor="end">pastes it in</text>
+		<Box x={30} y={166} w={200} title="Anna’s server" sub="has its own key" />
+		<Box x={490} y={166} w={200} title="Ben’s server" sub="has its own key" />
+		<path d="M236 188 H484" class="wire" marker-end="url(#pw)" />
+		<path d="M484 200 H236" class="wire" marker-end="url(#pw)" />
+		<text x="360" y="178" text-anchor="middle">signed requests, both ways</text>
+		<text x="360" y="220" text-anchor="middle">each addressed to one key</text>
+	</svg>
+	<svg slot="narrow" viewBox="0 0 340 228" aria-hidden="true">
+		<Arrows id="pn" />
+		<Box x={2} y={6} w={118} h={52} title="Anna" sub="admin" person />
+		<Box x={220} y={6} w={118} h={52} title="Ben" sub="admin" person />
+		<path d="M125 32 H215" class="wire key dashed" marker-end="url(#pnkey)" />
+		<text x="170" y="22" class="key" text-anchor="middle">invite link</text>
+		<text x="170" y="52" text-anchor="middle">with the key</text>
+		<path d="M61 160 V64" class="wire" marker-end="url(#pn)" />
+		<text x="72" y="116">makes the link</text>
+		<path d="M279 64 V160" class="wire" marker-end="url(#pn)" />
+		<text x="268" y="116" text-anchor="end">pastes it in</text>
+		<Box x={2} y={166} w={118} title="Anna’s server" sub="its own key" />
+		<Box x={220} y={166} w={118} title="Ben’s server" sub="its own key" />
+		<path d="M125 188 H215" class="wire" marker-end="url(#pn)" />
+		<path d="M215 200 H125" class="wire" marker-end="url(#pn)" />
+		<text x="170" y="178" text-anchor="middle">signed</text>
+		<text x="170" y="220" text-anchor="middle">requests</text>
+	</svg>
+</Figure>
