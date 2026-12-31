@@ -2,7 +2,7 @@
 
 What's written about an artist or an album comes from a source that can be asked, such
 as Wikipedia. Asking takes several requests (from the MusicBrainz ID to the page, then
-the page), to sources that ask to be asked slowly. So servers pass on the texts they
+the page), and the sources want requests to come slowly. So servers pass on the texts they
 fetched themselves.
 
 A text is long and anybody could have written it, so it's treated more carefully than a
@@ -63,7 +63,7 @@ The last is the text's licence. Only CritiqueBrainz's is taken from it, and only
 Creative Commons licence (`CC BY…` with a version); the other sources' are fixed.
 
 This request does name the artists and albums. A server that would rather not say can
-turn taking off and ask the source itself.
+turn requesting off and ask the source itself.
 
 A server shares **only texts it fetched from the source itself**, never one it received from
 another server, so an agreement can't feed itself. Texts from elsewhere (brought over
@@ -74,27 +74,27 @@ publishing it, and only the source's licence says that's allowed.
 
 - Only of a server with standing ([page 9](../09-earned-trust.md)).
 - One bucket of one server once a week at most, the buckets with most use first.
-- Kept are only listings of keys the asker has a use for: its artists and albums with no
-  text of their own, from sources it hasn't switched off and hasn't asked about them
-  itself. (A server that can't ask a source, as Last.fm without a key, still takes its
-  texts.) Eight servers'
-  listings a key at most. What a server no longer lists in a bucket is let go.
+- The asker keeps only listings it has a use for: of its artists and albums with no text
+  of their own, from sources it hasn't switched off and hasn't asked about them itself. (A
+  server that can't ask a source, such as Last.fm without a key, still accepts its texts.)
+  It keeps at most eight servers' listings for each key. What a server no longer lists in
+  a bucket is let go.
 
 ## Agreeing
 
 A text counts when servers with standing on **three unrelated networks** list the same
 revision with the same hash (networks as on [page 9](../09-earned-trust.md)). Where several
-revisions are agreed on, the newest (by number where the revision is one). A source with
-no revision (Discogs): the text the most networks agree on. Where servers with standing list **different hashes
-for one revision**, somebody is wrong: nothing is agreed for that key, whichever side is
-bigger.
+revisions are agreed on, the newest (by number where the revision is one). For a
+source with no revision (Discogs), it's the text that the most networks agree on. Where
+servers with standing list **different hashes for one revision**, somebody is wrong, so
+nothing is agreed for that key, whichever side is bigger.
 
 Only then is the text itself asked for, of a server that lists it, and used only if its
 address and text hash to what was agreed and the address is a page of that source.
 
 ## Checking
 
-A few texts an hour, the asker fetches from the source itself, of the sources it asks
+The asker fetches a few texts an hour from the source itself, for the sources it asks
 itself. Where the page is still at the revision listed, the text has to be the same to the
 letter. Then it counts as a checked answer for every server that listed it. Otherwise, it
 counts as a mismatch against each ([page 9](../09-earned-trust.md): evidence, and the
@@ -133,8 +133,9 @@ only when it is the source's own page for the album
 so no server can send a listener anywhere else. At most 5,000 a bucket, and only ratings
 the server looked up itself, never one it received from the network.
 
-Taken as texts are: of servers with standing, a bucket of a server once a week at most,
-only albums the asker has, eight servers' word an album and source at most.
+Ratings are requested as texts are: only of servers with standing, one bucket of one
+server once a week at most, and only for albums the asker has. The asker keeps at most
+eight servers' word for each album and source.
 
 **Agreeing**: each network's rating is the middle of what its servers say, and likewise
 its votes. With the middle of those as the reference, the networks within half a point
@@ -152,8 +153,8 @@ replaced. When a server is stopped, the ratings that came with its word go.
 *Written; not yet in use between servers.*
 
 Paired servers ([page 4](../04-pairing.md)) share texts and ratings with each other too, in signed
-requests ([page 2](../02-signed-requests.md)). Between them it isn't agreement but one
-server's word, accepted because an admin chose to. Each side has a switch for each pairing,
+requests ([page 2](../02-signed-requests.md)). Between them, one server's word is
+enough, because an admin chose to accept it. Each side has a switch for each pairing,
 as for the analysis ([page 6.1](1-analysis.md#between-paired-servers)): shared until the
 admin turns it off, requested once the admin turns it on. Texts are still held up against
 the source.
@@ -194,8 +195,9 @@ another paired server. 403 when it shares nothing with the asker.
 
 - **Requesting**: every hour at most, the keys the asker has a use for that the summary may
   hold: texts as [above](#requesting), and ratings of its albums from sources it hasn't
-  switched off, where it found none itself. Not what a paired server shared already. A
-  bucket's leftovers aren't asked for again for a week, unless the summary changes.
+  switched off, where it found none itself. It doesn't ask for what a paired server has
+  already shared. Keys in a bucket that the server had nothing for aren't asked for again
+  for a week, unless the summary changes.
 - **Read strictly**, as above. A text's page has to be the source's, and its licence one
   it can be shown under. A rating has to be above 0 and at most 10, with at least one
   vote. Its page is kept only when it's the source's page for the album.
@@ -211,8 +213,8 @@ another paired server. 403 when it shares nothing with the asker.
   the source's own replaces them once it's asked.
 - **Removed** when the admin turns off requesting, or the pairing ends from either side.
 
-Asking names the artists and albums the asker has no text or rating for: the same price
-as above, paid to a server its admin chose.
+As above, asking names the artists and albums the asker has no text or rating for, but here
+it's to a server the asker's admin chose.
 
 ## Not yet
 

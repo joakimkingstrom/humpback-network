@@ -2,20 +2,21 @@
 
 *In use between paired servers.*
 
-What one server has looked up at a source, another needn't. A server asks the servers it
-is paired with before it asks the source, and shares what it has looked up itself.
+Once one server has looked something up at a source, another doesn't need to. A server
+asks the servers it is paired with before it asks the source, and shares what it has
+looked up itself.
 
 A **source** is anywhere a server looks metadata up. Today every kind below comes from
 MusicBrainz; other sources (LRCLIB for lyrics, SecondHandSongs for covers, and so on) get
 kinds of their own as they're added. Nothing about claims, packs, or checks is particular
-to one source: a kind says which address it's asked at, and that's all.
+to one source: a kind only says which address it's asked at.
 
 Requesting another server's metadata is a choice its admin makes, server by server, and is
 off until then. Sharing needs no switch: a paired server may always ask.
 
 ## Claims
 
-A **claim** is one answer of a source's, with where it came from.
+A **claim** is one answer from a source, along with where it came from.
 
 ```json
 {
@@ -147,7 +148,7 @@ optional; see passing on). The answer:
 ```
 
 The pack holds the server's own claims for the keys it has; keys it has nothing for are
-simply absent.
+left out.
 
 ## Reading a pack
 
@@ -163,7 +164,7 @@ The receiver refuses the whole answer, and keeps nothing from it, unless:
 *Added in draft 0.1.*
 
 A server also shares what it received from other servers, once it has had it for a while. The
-time matters: it is how long that server's own checks had to catch a wrong answer.
+wait gives that server's own checks time to catch a wrong answer.
 
 The asking server says how many days it wants (`held`, in the summary's query and the
 claims request; 0 or absent means "only your own"). The reference server asks for 30 days
@@ -192,7 +193,7 @@ passed on, and the claims answer may carry three more fields:
 - it didn't make it itself;
 - it wouldn't be sending it back to its maker, or to the server it came from.
 
-It passes on only for keys it has no claim of its own for.
+It passes packs on only for keys it has no claim of its own for.
 
 **A server takes a passed pack only if:**
 
@@ -213,7 +214,7 @@ waiting out the days at each server on the way.
 
 ## Checks
 
-A server doesn't take another's word blindly.
+A server checks some of what it receives:
 
 - About one claim in 100 is also asked of the source, and a server's first claim
   always is.
@@ -223,8 +224,8 @@ A server doesn't take another's word blindly.
 - A server with three or more mismatches that are more than a tenth of what was checked is
   stopped: nothing more is requested until its admin says so. The signed packs with the
   mismatches are kept as evidence.
-- Everything a server shared can be removed whole, because every claim keeps the server it
-  came from and the pack it came in.
+- Everything a server shared can be removed together, because every claim keeps the server
+  it came from and the pack it came in.
 
 ### What counts as matching
 
@@ -235,7 +236,7 @@ A server doesn't take another's word blindly.
 | `release` | Title, artist, label, and each track's title are the same *text* (below); the type is the same; the first release date is the same or one says more of it than the other (`1997` and `1997-05-21`); the tracks are as many, with the same numbers; and at least half the genres given are still there (genres are votes, and drift) |
 | `cover` | `cover` and `work` are the same, and the artist named is among those the source lists |
 
-A check has three outcomes, not two:
+A check has one of three outcomes:
 
 - **same:** the rows above hold to the letter (genres aside);
 - **near:** they hold only by the looser reading below. The claim isn't right, so the
@@ -260,6 +261,6 @@ A text against no text is never near. A server may be stricter than this, never 
 
 ## Using it
 
-What a server does with a claim is its own business and not part of this protocol. The
+What a server does with a claim is up to that server, and not part of this protocol. The
 reference server lets its admin choose, field by field and separately for its own lookups
 and for other servers': never, fill blanks, suggest, or replace.

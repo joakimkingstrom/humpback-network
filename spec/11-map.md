@@ -3,8 +3,8 @@
 *In use, as each server's own view. Asking what would fill a gap, and making a new world
 from the network's records, are still to come.*
 
-What kinds of music the network has much of, and which of them one library has little of,
-found by sound, with nobody saying what is in their library.
+The map shows which kinds of music the network has a lot of, and which of those one library
+has little of. It's worked out from sound, and nobody says what is in their library.
 
 Servers share **counts, never tracks**: each says what share of its albums falls in each
 part of a map every server has. A gap is worked out at home.
@@ -63,7 +63,7 @@ may make a record of its library's shape and sign it:
 - **`shares`** is one unsigned 16-bit number a cell, base64. They add up to exactly 65,535.
 - **An album counts once.** Each of an album's tracks carries an equal part of it, to the
   cell the track falls in; a track with no album counts as one. A 40-track box set
-  weighs what a single does.
+  weighs the same as a single.
 - **`albums`** is how many albums were counted. A library with fewer than 50 makes no
   record: its shape would say too much about what is in it.
 - The record is JSON with sorted keys and no spaces. The signature is Ed25519, by the
@@ -80,10 +80,10 @@ than five minutes ahead.
 
 **The middle value** (the median) of that cell's share across the records a server holds
 from servers with [standing](09-earned-trust.md) there, of the same world, no older than
-30 days. Not the sum:
+30 days. It's the middle value and not the sum, so that:
 
-- a few servers can't make a cell look full, whatever they say of themselves,
-- a library of a million albums weighs what one of 1,000 does.
+- a few servers can't make a cell look full, whatever they say about themselves;
+- a library of a million albums weighs the same as one of 1,000.
 
 A server keeps at most 1,000 records. That many give the world's shares as well as
 all of them would, so what a server holds doesn't grow with the network.
@@ -94,7 +94,7 @@ Fewer than three records make no world to compare with.
 
 A cell is a gap for a library when the world's share of it is at least twice the library's
 and at least half of what an even spread would give a cell. Which gaps a library has is
-worked out on its own server and is nobody else's business: nothing of it is sent.
+worked out on its own server, and nothing about it is sent.
 
 ## Between paired servers
 
@@ -113,9 +113,9 @@ their shapes.
 
 ## What a record tells
 
-What kinds of music a library has much of, to about a thousandth of the map. Not which
-albums, artists, or tracks, and not how many tracks. It is as public as the census record:
-any server of the network may come to hold it.
+A record tells which kinds of music a library has a lot of, to about a thousandth of the
+map. It doesn't tell which albums, artists, or tracks it has, or how many tracks. It is as
+public as the census record: any server of the network may come to hold it.
 
 ## Still to come
 

@@ -3,9 +3,9 @@
 *In use. Proving from two signed packs alone that a server told two servers different
 things is still to come.*
 
-A server of [humpback.network](07-humpback-network.md) is believed about nothing. This page is
-how one comes to have **standing**: by giving answers that keep turning out to be what the
-source says, over weeks. Standing is each server's own judgement of another, made from its
+A server of [humpback.network](07-humpback-network.md) is believed about nothing to begin
+with. This page explains how one earns **standing**: by giving answers, over weeks, that
+keep matching the source. Standing is each server's own judgement of another, made from its
 own checks. It is never passed on and never accepted on anyone's word.
 
 ## Buckets
@@ -112,8 +112,8 @@ An answer that is only *near* (a spelling, an accent, a date's exactness) is nev
 against a server. One that doesn't match at all may still be an honest edit at the source
 since. A run of them isn't. A server is **stopped** at three mismatches that are more than
 a tenth of what was checked. It's also stopped at five mismatches within 14 days, however
-many of its answers matched before: a long good record doesn't buy a run of lies. Stopped
-means:
+many of its answers matched before: a long good record doesn't make up for a run of wrong
+answers. Stopped means:
 
 - what it shared is removed;
 - it is no neighbour, and isn't taken up again when another server tells of it;
@@ -140,10 +140,9 @@ with standing give it alike, from unrelated networks**:
   the group the buoy puts it in ([page 12](12-buoys.md)), and by no name; one the buoy
   gives no group doesn't count.
 
-This is only what a server can see for itself. One person running servers on different
-networks under different names looks unrelated; what holds that back is the cost of
-standing, earned by each server by itself over weeks, and lost by each at its first
-mismatches.
+This is only what a server can see for itself. If one person runs servers on different
+networks under different names, they look unrelated. What holds that back is the cost of
+standing: each server has to earn it over weeks, and loses it at its first mismatches.
 
 Three is the reference server's figure; a server may ask for more, never fewer than two.
 
@@ -154,7 +153,7 @@ it would have without the network. So three servers that earned standing and the
 together can't outvote the honest ones. The most a server with standing can do by lying is
 make others look things up themselves, until its own answers are checked and it's stopped.
 
-What a server does with an agreed answer is its own business. The reference server is
+What a server does with an agreed answer is up to that server. The reference server is
 cautious with it:
 
 - it is only ever for what an album's tags hold (genres, dates, labels, release types),
@@ -167,7 +166,7 @@ cautious with it:
 - when a server that agreed loses its standing or is stopped, the agreement is worked
   out again without it.
 
-## More servers, more time, more sure
+## Established answers
 
 An agreed answer becomes **established** when:
 
@@ -180,7 +179,7 @@ could have found the answer wrong and said so.
 
 **What counts as evidence** is a server having asked the source itself. A check is that
 too: what a server finds when it checks becomes its own answer, which it shares with others
-in its buckets like any other. A copy of another server's answer is nobody's evidence,
+in its buckets like any other. A copy of another server's answer isn't evidence,
 which is why buckets hold only what a server fetched itself.
 
 "Held for 30 days" is measured from when the judging server first got that answer
@@ -211,7 +210,7 @@ it's there, the teller keeps that pack as evidence and shares it on request
 
 - **First-hand only.** A server tells of mismatches its own checks found. It never passes
   on a doubt it merely heard. So a doubt travels no faster than real lookups confirm it.
-- **Acted on, not believed.** A server hearing a doubt from a server with standing sets
+- **A reason to check.** A server hearing a doubt from a server with standing sets
   that maker's answer to that key aside: it counts towards no agreement. It then asks the
   source itself, ahead of its other checks, and judges the answer by what it finds. Nothing
   counts against the maker on another server's word.
@@ -245,7 +244,7 @@ again in another way (after an upgrade, say) means asking the source again.
 standing: nothing more is asked of it or answered to it, and what it shared is removed.
 Both packs are kept.
 
-**Told on.** Unlike a doubt, a proof may be passed on, by anyone. The answer to a meeting
+**Passed on.** Unlike a doubt, a proof may be passed on by anyone. The answer to a meeting
 may carry up to five, the newest first, from the last 30 days:
 
 ```json
@@ -282,16 +281,16 @@ shared counts against the day's budget. The answers are:
 
 ## Three attacks
 
-What the rules above are for. The reference server's trial script
+The rules above are there to stop three attacks. The reference server's trial script
 (`backend/scripts/open_network_trial.py`) runs all three between real servers.
 
-- **A burst of new servers** that all say the same wrong thing. None has standing. So
-  their answers are agreed by nobody, however many they are and however long they're held.
+- **A burst of new servers** that all say the same wrong thing. None has standing, so
+  their answers never count as agreed, however many they are and however long they're held.
   They aren't in the network's figures ([page 10](10-census.md)), and they can't fill the
   places kept for a key against servers with standing. Their answers are checked like any
   others, and each is stopped at its third mismatch.
-- **A server that earns standing, then lies.** While it stands, whatever it says
-  differently from the others with standing is agreed by nobody. Five mismatches in
+- **A server that earns standing, then lies.** While it stands, anything it says
+  differently from the others with standing isn't agreed. Five mismatches in
   14 days stop it, whatever its record.
 - **A server that tells different servers different things.** Each server judges what it
   was itself told, against the source. The servers it lied to stop it. If it gave the

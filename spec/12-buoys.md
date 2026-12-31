@@ -9,7 +9,7 @@ anyone. Buoys are relays; the name is for what's moored out on the water, where 
 can find it.
 
 The bytes a server signs and seals with here, `humpback-echo-box:` and `humpback-echo:`,
-keep the word buoys were first called by: what keys sign is never renamed.
+still use the first name buoys had, because what keys sign is never renamed.
 
 A server uses a key of its own for the network with a buoy, never the key its paired
 servers know it by.
@@ -64,7 +64,7 @@ Binary WebSocket messages, in both directions:
 | the rest | Sealed (below) |
 
 The buoy puts the sender's key id in place of the receiver's and passes it on. It doesn't
-look at the rest. When it can't, it tells the sender, in a text message:
+look at the rest. When it can't pass a message on, it tells the sender, in a text message:
 
 ```json
 { "refused": { "to": "<key id>", "kind": 1, "id": 7, "why": "away" } }
@@ -104,9 +104,9 @@ answer is chosen again, so asking again usually brings other servers. An introdu
 is only a server to try: the asker meets it, checks it, and takes it up like any other
 server it was told of ([page 7](07-humpback-network.md#meeting)).
 
-`group` is which network the server connects from, as a group and nothing more. It's the
-same for every server connecting from one /16 (IPv4) or /48 (IPv6), and told apart by a
-keyed hash whose key never leaves the buoy. So the address can't be worked out from it.
+`group` stands for the network the server connects from. It's the same for every server
+connecting from one /16 (IPv4) or /48 (IPv6). It's made with a keyed hash whose key never
+leaves the buoy, so the address can't be worked out from it.
 It's what servers go by to tell whether servers reached through the buoy are unrelated
 ([page 9](09-earned-trust.md)); `null` when the buoy can't tell.
 
@@ -152,13 +152,13 @@ the server known elsewhere. `open` is in `supports` while it takes part in humpb
 Where other servers write it down, it's its buoy address ([page 7](07-humpback-network.md#addresses)).
 
 What may be asked is what servers ask each other anyway, within the sizes each page
-gives. Never music and never images: artwork goes as a reference that each server
-fetches itself.
+gives. Music and images never go through a buoy: artwork goes as a reference that
+each server fetches itself.
 
 ## What a buoy sees, keeps, and shows
 
 **Sees**: which keys connect and from which IP address (a VPN's, when the server uses
-one), which keys send to which, how much, and when. Not what is said.
+one), which keys send to which, how much, and when. It doesn't see what is said.
 
 **Keeps**: for each key, today's counts; nonces, for ten minutes; the key it makes groups
 with. For each server connected with `Humpback-Open: 1`, its key id and when it was first
@@ -177,10 +177,11 @@ GET /stats
   "connected": 412, "today": { "keys": 530, "messages": 1200000, "bytes": 9100000000 } }
 ```
 
-Never key ids or addresses.
+It never shows key ids or addresses.
 
 ## Running one
 
 Anyone may run a buoy; a server chooses which it uses. `buoy.humpback.network` is the
-first, and this repository holds one for Cloudflare ([`buoy/`](../buoy/)). A buoy may refuse a key, and says what it allows in `hello`. Nothing in the
-network needs one: it's a service somebody runs for others.
+first, and this repository holds one for Cloudflare ([`buoy/`](../buoy/)). A buoy may
+refuse a key, and says what it allows in `hello`. The network doesn't depend on them: a
+buoy is a service somebody runs for others.

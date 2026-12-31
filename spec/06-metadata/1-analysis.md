@@ -21,8 +21,8 @@ the **kind** it is and the **model** that made it:
 A model's name is the analyser's own name for it (for example
 `discogs_track_embeddings-effnet-bs64-1`). Besides the models, an analysis has a
 **version**: a number raised whenever the measurements or styles would come out
-differently. A server may hold several models' numbers for a track; it goes by one of
-them for each kind, and that is the one it shares.
+differently. A server may hold several models' numbers for a track; it uses one of
+them for each kind, and shares that one.
 
 ## What's on offer
 
@@ -37,11 +37,11 @@ A server that shares its analysis says so in its record of itself
 }
 ```
 
-`tracks` is how many recordings it has analysed and can share. The field is left out by a
-server that shares none. Since records are passed on ([page 6.5](5-records.md)), a server
-learns which ways of analysing exist on the network, and how much there is of each,
-without asking anyone. Like everything in that record it is the server's word about
-itself, counted once the server has standing.
+`tracks` is how many recordings it has analysed and can share. A server that
+shares none leaves the field out. Since records are passed on ([page 6.5](5-records.md)),
+a server learns which ways of analysing exist on the network, and how much there is of
+each, without asking anyone. Like everything in that record, it's the server's word about
+itself, and counts once the server has standing.
 
 ## Asking
 
@@ -86,7 +86,7 @@ asker goes by for each kind (left out, or empty, by an asker that has none yet):
 ```
 
 `numbers` are little-endian 16-bit floats, base64. A kind is left out when the asker
-named another model for it than the giver's.
+named another model for it than the sharing server's.
 
 A server shares **only its own analysis of its own files**. What others shared with it
 isn't passed on, so a wrong analysis can't travel further than the server that made it.
@@ -106,7 +106,7 @@ isn't passed on, so a wrong analysis can't travel further than the server that m
 
 **What asking gives away.** The list request names only a bucket. The second request
 names recordings: the server asked learns that the asker holds them and hasn't analysed
-them. That is the price of not fetching whole buckets of numbers that aren't needed.
+them. The alternative would be to fetch whole buckets of numbers that aren't needed.
 
 ## Until the asker's own
 
@@ -116,30 +116,30 @@ What's shared stands in until the asker's own analyser has heard the track. Then
 2. The shared `effnet_track` numbers are held up against its own for the track, among up
    to 50 other tracks of its own. If hardly any of those (a tenth at most) are more like
    the track than the shared numbers are, the answer was **right**, and counts for the
-   giver as a checked answer does. If half or more are, the numbers were some other
-   music's: a **mismatch**, counted against the giver like a wrong answer from a source,
-   with the same rules for stopping a server ([page 9](../09-earned-trust.md)). In between,
-   nothing is said either way.
+   sharing server as a checked answer does. If half or more are, the numbers belonged to
+   some other music: a **mismatch**, counted against the sharing server like a wrong answer
+   from a source, with the same rules for stopping a server
+   ([page 9](../09-earned-trust.md)). Anything in between counts neither way.
 
 A server that is stopped has everything it shared removed; those tracks wait for the
 asker's own analyser, or for another server.
 
-A server that has analysed nothing of its own can't check, so one giver isn't enough for
-it. It holds what each server shares apart, under the sharing server's own key. It goes by
-none of it until servers with standing on three unrelated networks ([page
+A server that has analysed nothing of its own can't check, so one server's numbers aren't
+enough for it. It keeps what each server shares apart, under the sharing server's own key.
+It uses none of it until servers with standing on three unrelated networks ([page
 9](../09-earned-trust.md)) have shared numbers alike for the track: a cosine of 0.9 or
 more between their numbers of the same model. It then uses the numbers most like the
-others'. The numbers needn't be the same to the letter: two masters of one recording
-differ a little. Once the server has analysed music of its own, one giver is enough again,
-since it can check.
+others'. The numbers needn't be exactly the same: two masters of one recording
+differ a little. Once the server has analysed music of its own, one server's numbers are
+enough again, since it can check them.
 
 ## What listeners taught the dials
 
 Two dials every server has, soft to heavy (`heavy`) and calm to energetic (`energy`), are
 taught by listening rounds: which of two tracks is heavier, or more energetic. The answers
-are about one library's tracks, so they don't travel. What they taught does: the dial's
-**direction** in one model's numbers (CLAP's, `clap` on the models' list), which holds for
-any track analysed by that model.
+are about one library's tracks, so they don't travel. What travels is what they taught:
+the dial's **direction** in one model's numbers (CLAP's, `clap` on the models' list),
+which holds for any track analysed by that model.
 
 ```
 POST /federation/open/dials
@@ -162,18 +162,18 @@ CLAP's numbers alone agrees with 70% or more of the answers held back from it. I
 **only what its own listeners taught**: the dial taught by its own answers alone, never
 one that went by the network.
 
-**Requesting**: of servers with standing, once a week each. Kept are only the two dials, in the
-model the asker goes by, with 20 answers or more and an agreement of 0.6 or more; between
-16 and 4,096 numbers, finite, and at length one when kept. What a server said before is
-replaced.
+**Requesting**: of servers with standing, once a week each. The asker keeps only the two
+dials, in the model it goes by, with 20 answers or more and an agreement of 0.6 or more. A
+direction must have between 16 and 4,096 numbers, all finite, and is scaled to length one
+when it's kept. It replaces what the server said before.
 
 **Agreeing**: each network's direction is the mean of its servers', at length one. The
 networks whose direction has a cosine of 0.5 or more with the mean of all of them agree;
 when they are three or more, their mean is used.
 
-**Using it**: never more than a start. A dial with too few answers of its own goes by it
-as a first guess. A dial with answers tries it as one more way, scored by every one of
-them, and goes by it only while nothing taught at home agrees better.
+**Using it**: a dial with too few answers of its own goes by it only as a first guess. A
+dial with answers tries it as one more way, scored by every one of them, and goes by it
+only while nothing taught at home agrees better.
 
 ## Between paired servers
 
@@ -243,12 +243,12 @@ A server that shares nothing with the asker answers 403.
   track, and counted for or against the pairing. When three or more were mismatches, and
   more than a tenth of what was checked, everything the server shared is removed and
   nothing more is requested from it until the admin turns it on again.
-- **Removed** whole too when the admin turns off requesting, or the pairing ends from
+- **Removed** as a whole, too, when the admin turns off requesting, or the pairing ends from
   either side.
 
 As on humpback.network, a server shares only its own analyser's work, so nothing shared
-between paired servers goes further. Asking tells the paired server which recordings the
-asker holds and hasn't analysed: the same price as above, paid to a server its admin
+between paired servers goes further. As above, asking tells the other server which
+recordings the asker holds and hasn't analysed, but here it's a server the asker's admin
 chose.
 
 ### What listeners taught the dials

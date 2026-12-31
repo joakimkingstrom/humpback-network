@@ -6,11 +6,11 @@ Servers meet in two ways. Paired servers know each other because their admins ch
 
 ## Paired servers
 
-An admin sends an [invite link](/spec/04-pairing/) however they like. The link names the inviting server's key, so nobody in between can answer in its place. From then on, every request is [signed](/spec/02-signed-requests/) and addressed to one key. Pairing shares nothing by itself: [libraries](/spec/05-shared-libraries/), [metadata](/spec/06-metadata/), and the rest are each switched on separately.
+An admin sends an [invite link](/spec/04-pairing/) however they like. The link names the inviting server's key, so nobody in between can answer in its place. From then on, every request is [signed](/spec/02-signed-requests/) and addressed to one key. Pairing alone shares nothing: [libraries](/spec/05-shared-libraries/), [metadata](/spec/06-metadata/), and the rest are each switched on separately.
 
 ## humpback.network
 
-A server that [joins](/spec/07-humpback-network/) keeps about eight neighbours. In each [round](/spec/08-rounds/), every five minutes, it compares notes with two of them. That's enough for news to reach a thousand servers in about six rounds, without any server doing much.
+A server that [joins](/spec/07-humpback-network/) keeps about eight neighbours. In each [round](/spec/08-rounds/), every five minutes, it compares notes with two of them. That's enough for news to reach 1,000 servers in about six rounds, without any server doing much.
 
 ## How an answer earns trust
 

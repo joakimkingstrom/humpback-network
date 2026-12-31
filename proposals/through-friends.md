@@ -25,14 +25,14 @@ itself ([page 4](../spec/04-pairing.md)).
 
 ## What's there already
 
-- **Pairing, signed requests and limits** ([pages 4 to 4](../spec/04-pairing.md)).
+- **Pairing, signed requests and limits** ([pages 1 to 4](../spec/04-pairing.md)).
 - **Metadata passed on** ([page 6](../spec/06-metadata.md#passing-on)). A server gives
   its friends what it looked up itself, and what it took from its other friends once it
   has held it for the days they ask for (`held`). Each pack goes exactly as its maker
   signed it, with the sender's word for since when it has had it. What's taken this way
   counts as the sender's: a wrong one counts against the friend it came from.
 
-That last part is the whole idea, for one kind. This proposal does the same for the rest.
+This proposal does the same for every other kind.
 
 ## Every kind between friends
 

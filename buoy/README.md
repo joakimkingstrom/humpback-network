@@ -29,7 +29,7 @@ and back.
 
 ## Setting it up
 
-Once, from this folder. `wrangler` opens a browser the first time, to sign in to Cloudflare.
+Do this once, from this folder. `wrangler` opens a browser the first time, to sign in to Cloudflare.
 
 1. **The tools.**
 
@@ -45,7 +45,7 @@ Once, from this folder. `wrangler` opens a browser the first time, to sign in to
 3. **On the Paid plan**: Account → Billing: a spending limit for Workers and one for
    Durable Objects, and a notification well below each.
 
-4. **Send it up.** This also adds the DNS record for `buoy.humpback.network`, and sets
+4. **Deploy it.** This also adds the DNS record for `buoy.humpback.network`, and sets
    `BUILD` to the commit it was built from, shown at `/stats`.
 
    ```sh
@@ -70,7 +70,7 @@ can vouch for them ([Out of sight, 7](../proposals/out-of-sight.md#7-buoys)).
 ## Looking after it
 
 - **`https://buoy.humpback.network/stats`**: the build, how many servers are connected,
-  and today's keys, messages and bytes. Never key ids or addresses.
+  and today's keys, messages and bytes. It never shows key ids or addresses.
 - **The limits** are in `wrangler.jsonc`: messages and megabytes a key may send in a day,
   connections a key may make in a day, servers connected at once. Change them and deploy
   again; connected servers stay connected.

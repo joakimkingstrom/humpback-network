@@ -11,8 +11,8 @@ never leaves the server.
 - **The key's id** is the first 32 hex characters (the first half) of the SHA-256 of those
   32 bytes. A key is always named by its id.
 
-Because the id is made from the key, anything signed by a key proves which key signed it
-to anyone who is handed the public key, whether or not they have met the server before.
+Because the id is made from the key, anyone who has the public key can check which key
+signed something, even if they've never met the server.
 
 ## A person
 
@@ -22,7 +22,7 @@ because that person's server signed it (see [signed requests](02-signed-requests
 
 A person's name is 1 to 255 characters with no whitespace, `@`, `"`, or `\`.
 
-## What a server says of itself
+## What a server says about itself
 
 `GET /.well-known/humpback`, unsigned, answered to anyone:
 

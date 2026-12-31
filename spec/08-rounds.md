@@ -4,8 +4,8 @@
 servers of [humpback.network](07-humpback-network.md) finding each other. Packs don't travel
 in rounds yet.*
 
-Between a handful of paired servers, each simply asks the others. A network of hundreds or
-thousands needs news to spread without any server doing much. It spreads in rounds.
+A handful of paired servers can simply ask each other. In a network of hundreds or
+thousands, news has to spread without any server doing much, so it spreads in rounds.
 
 ## The rules
 

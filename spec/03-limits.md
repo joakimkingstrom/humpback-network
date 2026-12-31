@@ -7,8 +7,8 @@ Each server protects itself. No limit depends on another server behaving.
 ## Requests an hour
 
 A server answers each paired server a set number of requests an hour (600 unless its admin
-changes it; 0 answers nothing). Requests that come many at a time by their nature (a
-picture, a link to play a track) have an allowance of their own, 20 times that.
+changes it; 0 answers nothing). Requests that naturally come many at a time (a picture,
+a link to play a track) have an allowance of their own, 20 times that.
 
 ## Busy, try later
 
@@ -32,4 +32,4 @@ A server that receives `429` or `503` from another server:
 - need not wait longer than a day, whatever it was told;
 - **may** still ask for what a person is waiting for (a track to play, saying hello).
 
-A server that keeps asking is within its rights to be answered `429` every time.
+A server may answer `429` every time to one that keeps asking.
