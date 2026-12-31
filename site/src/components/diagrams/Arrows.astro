@@ -1,0 +1,14 @@
+---
+// The two arrowheads, under names of their own in each picture.
+const { id } = Astro.props
+---
+
+<defs>
+	{
+		['', 'key'].map((kind) => (
+			<marker id={`${id}${kind}`} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth={kind ? 11 : 9} markerHeight={kind ? 11 : 9} orient="auto">
+				<path d="M0 0.5 L10 5 L0 9.5 z" class={`head ${kind}`} />
+			</marker>
+		))
+	}
+</defs>

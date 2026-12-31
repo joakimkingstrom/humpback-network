@@ -2,11 +2,11 @@
 
 *Written; not yet in use between servers.*
 
-An album's cover is the one thing servers send each other as a picture, not a fact or an
-id. It goes only **between paired servers** ([page 4](../04-pairing.md)), in signed
-requests ([page 2](../02-signed-requests.md)), straight from one to the other: never
-through a buoy ([page 12](../12-buoys.md)), never passed on, and never to a server it isn't
-paired with.
+An album's cover is the only metadata servers send each other as a picture, not as a fact
+or an id. A cover goes only **between paired servers** ([page 4](../04-pairing.md)), in
+signed requests ([page 2](../02-signed-requests.md)), straight from one to the other:
+never through a buoy ([page 12](../12-buoys.md)), never passed on, and never to a server
+it isn't paired with.
 
 A cover isn't a fact either, so nothing is agreed on. A server says which covers its
 people chose for its albums; a paired server uses them to fill its own gaps, and offers
@@ -85,9 +85,9 @@ drops anything that isn't a picture.
 
 ## Requesting
 
-- **Requesting**: every hour at most, the albums the asker has that the summary may hold. A
-  bucket's leftovers aren't asked for again for a week, unless the summary changes. What
-  the server no longer says is let go.
+- **Requesting**: every hour at most, the albums the asker has that the summary may hold.
+  Keys in a bucket that the server had nothing for aren't asked for again for a week,
+  unless the summary changes. What the server no longer says is let go.
 - A picture is fetched only when it's used: for one of the asker's gaps, below, or when
   one of its people chooses it.
 
@@ -103,7 +103,7 @@ A cover is used where the asker has a **gap**:
 
 The paired server's cover fills a gap only when it's **bigger** on its shorter side than
 the cover there, and from the biggest one offered. It's then kept as if chosen there, and
-noted as from that server. A cover a person marked as fine as it is is never replaced,
+noted as from that server. A cover that a person has marked as fine is never replaced,
 and one not measured yet waits until it is. The reference server fills at most 200
 albums an hour.
 

@@ -75,12 +75,12 @@ The receiver must refuse a request unless all of these hold:
 7. The nonce hasn't been seen from that server before. (Nonces need keeping for 20
    minutes.)
 
-Whatever is wrong, the answer is the same `401`, so nothing is given away about which
-servers are paired.
+The answer is the same `401` whatever is wrong, so it doesn't give away which servers are
+paired.
 
 Pairing itself is the one exception to step 6: see [pairing](04-pairing.md).
 
 ## Answers
 
-Answers are not signed. What must be believed beyond the connection is signed in the body
-(see [metadata](06-metadata.md)).
+Answers are not signed. Anything that must be believed beyond the connection is signed in
+the body (see [metadata](06-metadata.md)).

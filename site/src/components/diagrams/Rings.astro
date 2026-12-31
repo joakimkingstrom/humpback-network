@@ -1,0 +1,33 @@
+---
+// The three rings of Rounds.astro, at one size.
+const { rounds, known, count, at: centres, cy, r, dot, text, short } = Astro.props
+const names = ['one round', 'two rounds', 'three rounds']
+const ring = (cx: number, cy: number, r: number) =>
+	Array.from({ length: count }, (_, k) => {
+		const a = (k / count) * 2 * Math.PI - Math.PI / 2
+		return { x: +(cx + r * Math.cos(a)).toFixed(1), y: +(cy + r * Math.sin(a)).toFixed(1) }
+	})
+const rings = centres.map((cx: number, i: number) => {
+	const at = ring(cx, cy, r)
+	const has = known[i + 1]
+	return {
+		cx,
+		title: short ? `Round ${i + 1}` : `After ${names[i]}`,
+		sub: has.size === count ? 'all have it' : `${has.size} have it`,
+		links: rounds[i].map(([a, b]: number[]) => ({ x1: at[a].x, y1: at[a].y, x2: at[b].x, y2: at[b].y })),
+		dots: at.map((p, k) => ({ ...p, key: has.has(k) })),
+	}
+})
+---
+
+{
+	rings.map((g: any) => (
+		<g>
+			<circle cx={g.cx} cy={cy} r={r} class="faint" />
+			{g.links.map((l: any) => <line {...l} class="wire key" />)}
+			{g.dots.map((d: any) => <circle cx={d.x} cy={d.y} r={dot} class:list={['dot', { key: d.key }]} />)}
+			<text x={g.cx} y={text} class="title" text-anchor="middle">{g.title}</text>
+			<text x={g.cx} y={text + 20} text-anchor="middle">{g.sub}</text>
+		</g>
+	))
+}

@@ -4,7 +4,7 @@ An artist's page has a wide picture behind its name, often with the artist's log
 it, and a small round picture shown in lists. People spend time choosing them: which
 picture, which part of it shows, which logo, and how a round picture is made from it.
 
-A picture isn't a fact. Nothing is agreed on and nothing is checked: servers say which
+A picture isn't a fact, so there's nothing to agree on or check. Servers say which
 pictures their people chose, and the choices are **counted**. The most chosen are the
 **popular** ones. A server offers them first when someone chooses, and uses them where
 nobody on it has chosen, as its admin decides.
@@ -53,8 +53,8 @@ Any of the three may be missing; a value with none of them is nothing.
   with any other field, or a value out of bounds, is nothing.
 
 A server shares **only the choices made on it**: never one it received from other servers,
-so a count can't feed itself. A logo a server put on every artist by itself isn't a
-person's choice of it, and isn't said.
+so a count can't feed itself. A logo a server put on every artist
+automatically isn't a person's choice, and isn't said.
 
 ## Asking
 
@@ -80,8 +80,8 @@ artist, so nothing in it says what the asker holds.
   paired with (a paired server counts once, by the pairing, below).
 - One bucket of one server once a week at most, the buckets with most of the asker's
   artists first.
-- Kept are only keys for artists the asker has, read strictly as above. Fifty servers'
-  choices an artist at most.
+- The asker keeps only keys for artists it has, read strictly as above, and at most 50
+  servers' choices for each artist.
 - What a server no longer says in a bucket is let go.
 
 ## Counting
@@ -154,6 +154,7 @@ The text is `{"from": "<its key id>", "made": "<time>", "items": [["pictures/<id
 403 when it shares nothing with the asker.
 
 - **Requesting**: every hour at most, the artists the asker has that the summary may hold.
-  A bucket's leftovers aren't asked for again for a week, unless the summary changes.
+  Keys in a bucket that the server had nothing for aren't asked for again for a week,
+  unless the summary changes.
 - **Removed** when the admin turns off requesting, or the pairing ends: the server's
   choices go, and everything is counted again without them.

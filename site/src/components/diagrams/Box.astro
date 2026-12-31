@@ -1,0 +1,9 @@
+---
+// A server, or (with `person`) somebody: a title, and a line under it.
+const { x, y, w, h = 56, title, sub, person, strong } = Astro.props
+const mid = y + h / 2
+---
+
+<rect x={x} y={y} width={w} height={h} rx={person ? h / 2 : 10} class:list={['box', { strong }]} />
+<text x={x + w / 2} y={sub ? mid - 4 : mid + 5} class="title" text-anchor="middle">{title}</text>
+{sub && <text x={x + w / 2} y={mid + 15} text-anchor="middle">{sub}</text>}

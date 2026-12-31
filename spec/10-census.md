@@ -3,8 +3,8 @@
 *In use, as each server's own view, with records passed on. A public page fed by an
 observer is still to come.*
 
-How many servers take part, and how many different tracks, albums, and artists they hold
-between them, counted with no centre.
+The figures say how many servers take part, and how many different tracks, albums, and
+artists they hold between them. They're counted without any central service.
 
 ## A record each
 
@@ -33,12 +33,12 @@ record of itself about once an hour:
 | `analysis` | Left out, or what sound analysis the server has to share: its version, its models, and how many recordings ([page 6.1](06-metadata/1-analysis.md)) |
 
 The record is JSON text, signed like a pack ([page 6](06-metadata.md)) but over
-`humpback-census:` followed by the text. It carries counts and sketches only: no name, no
-address, nothing of what the library holds.
+`humpback-census:` followed by the text. It carries counts and sketches only, with no
+name, no address, and nothing about what the library holds.
 
 ## Sketches
 
-Adding up every server's track count would count one track 1,000 times. A sketch
+Adding up every server's track count could count one track 1,000 times. A sketch
 lets different things be counted across servers without anyone listing theirs.
 
 A sketch is a HyperLogLog with 1,024 registers, one byte each (so 1,024 bytes, then
@@ -68,7 +68,7 @@ a server it has never met, it's checked with the record's own `key`, which must 
 met is accepted only from a server with standing ([below](#vouched-for)), and accepting it
 doesn't make that server one to meet or ask.
 
-A server that would sooner not be counted leaves `census` out. That changes nothing else.
+A server that would rather not be counted leaves `census` out. Nothing else changes.
 
 ## Adding up
 

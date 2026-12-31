@@ -17,8 +17,8 @@ The Humpback network joins self-hosted music servers:
 - **Friends can play from each other's libraries**, once their servers are paired and a
   library is shared with them by name.
 - **Servers that haven't been paired can find each other** on humpback.network.
-- **There's no central service**: no directory, no accounts anywhere but on your own
-  server, and nothing the network needs in order to work.
+- **There's no central service**: no directory, no accounts except on your own server,
+  and no service the network depends on.
 
 **The aim.** Add your music to an app that speaks the network, and leave the fiddly part
 to the app. If your files or folders say which recordings they are (their MusicBrainz
@@ -33,22 +33,22 @@ first.
 **What it's for.**
 
 - **Going easy on the sources.** Communities keep sources like MusicBrainz and fanart.tv
-  going, and every music server leans on them. On the network, they stay the source of
-  truth: every answer began at one of them, and is checked against it. A thing is looked
-  up once and then travels from server to server, so the source isn't asked again by
-  every server.
-- **Making your own music server easier to keep.** What one server has looked up, the
-  next needn't. A new library fills in faster, a server asks less and waits less, and the
-  work one self-hoster's server has done is there for the rest.
+  going, and every music server leans on them. They stay the source of truth on the
+  network: every answer began at one of them, and is checked against it. But once one
+  server has looked something up, the answer can travel from server to server, so they
+  don't all have to ask the source.
+- **Making your own music server easier to keep.** Your server doesn't need to look up
+  what another has already found, so a new library fills in faster and there's less
+  waiting for sources.
 - **Making something good to listen with, together.** People who run their own music
-  servers, helping each other to a way of listening that's their own: a library that's
-  yours, with the extras a streaming service offers. What's out there, what's on near you,
-  and what you're missing come from each other, not from a company that decides what gets
-  heard and what an artist is paid for it.
+  servers can help each other to the extras a streaming service offers, with a library
+  that's still their own. They tell each other what's out there, what's on nearby, and
+  what they're missing, so it isn't up to a company to decide what gets heard and what an
+  artist is paid for it.
 - **Sharing what the music sounds like.** Working out what a track sounds like takes a
-  computer a while. Once that's done, servers can share it, and what people have taught
-  their servers about sound, so everyone's radios and playlists get better. Today the
-  analysis travels between friends' libraries. The rest is where this is going.
+  computer a while. Once that's done, servers can share it, along with what people have
+  taught their servers about sound, so everyone's radios and playlists get better. Today
+  the analysis travels between friends' libraries. The rest is still to come.
 
 This repository holds the specification, worked examples, and a small checker. It's for
 anyone writing a server, a plug-in, or a tool that speaks the same protocol.
@@ -104,7 +104,7 @@ it reads and signs as this specification says.
 ## The site
 
 [humpback.network](https://humpback.network) is this specification as a website. It's
-made from these files on every change (see `site/`), so nothing is written twice.
+made from these files on every change (see `site/`).
 
 ```sh
 cd site && npm install && npm run dev

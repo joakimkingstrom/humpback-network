@@ -84,8 +84,9 @@ The answers are:
 - A record made later than the one it holds. One that came by way of others need not be
   fetched for every small step: the reference server asks for a passed-on census record only when
   it's twelve hours newer.
-- **Taking isn't believing.** A record is counted or shown only once its server has
-  standing with the server that holds it, exactly as if it had been shared directly.
+- **Accepting a record doesn't mean believing it.** It's counted or shown only once its
+  server has standing with the server that holds it, exactly as if it had been shared
+  directly.
 
 A server should ask for the answering server's own records first, then ones it has none
 of, then the ones it is furthest behind on.
@@ -102,7 +103,7 @@ of, then the ones it is furthest behind on.
 
 ## What this doesn't do
 
-It doesn't reach strangers. A record reaches a server only through servers that trust its
+Records don't reach strangers. One reaches a server only through servers that trust its
 maker, and is used only by servers that trust its maker themselves. The one exception is
 the figures, counted on the word of three servers with standing on unrelated networks
 ([page 10](../10-census.md#vouched-for)). The map and gigs aren't shown that way.

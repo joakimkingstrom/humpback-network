@@ -315,8 +315,7 @@ starts its standing again.
 
 ## 7. Buoys
 
-*Rewritten 13 December 2026 with your design. Relays are called buoys; "buoy" is kept for
-something else.*
+*Rewritten 13 December 2026 with your design. Relays are called buoys.*
 
 For reaching the rest of the network without a domain, a tunnel or an open port, and
 without giving away an address. Paired servers still reach each other directly. A buoy is
@@ -349,14 +348,14 @@ key published beside its network key and signed by it. The buoy sees only:
 - which network keys talk to each other,
 - how much, and when.
 
-Not paths, not what's asked, not what's answered. Each end talks only to the buoy, so
+It doesn't see paths, questions, or answers. Each end talks only to the buoy, so
 neither sees the other's IP. The buoy sees the container's IP, or a VPN's exit when the
 container uses one (3).
 
 **What goes through.** Metadata only: packs, records, the analysis, texts and ratings,
 dials. Never music, and never images: artwork goes as a reference (the source and the
 image's id there, at iTunes or the Cover Art Archive, say), and each server fetches the
-image itself. Friends who can't reach each other can give each other metadata through an
+image itself. Friends who can't reach each other can give each other metadata through a
 buoy, but not play each other's music.
 
 - A message is at most 8 MB, the largest pack the spec allows. (A Durable Object takes

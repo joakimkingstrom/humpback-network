@@ -4,7 +4,7 @@
 
 Pairing is for servers whose admins know each other. humpback.network is for the rest:
 servers that find each other by themselves. A server takes part only when its admin says
-so, and says it does with `open` in the `supports` of
+so, and shows it with `open` in the `supports` of
 [what it publishes of itself](01-servers-and-keys.md).
 
 Two things hold for every server of humpback.network, whatever is added later:
@@ -27,8 +27,8 @@ shares ([census](10-census.md), [map](11-map.md), [gigs](06-metadata/4-gigs.md))
 signed with it, and name it as `from`. Below, "its key" means that key. What paired
 servers exchange stays signed with the key they're paired by.
 
-A server that is both paired and met on humpback.network is the one server: the reference
-server takes the one met at the address it's paired at to be it, and counts it once.
+A server that is both paired and met on humpback.network is one server. The reference
+server recognises it by its address, the same one it's paired at, and counts it once.
 
 ## Addresses
 
@@ -44,11 +44,11 @@ key id. A request to `<buoy address>/federation/…` goes through that buoy, sea
 key, as the path `/federation/…` (page 12). A server that can't reach that buoy can't reach
 the server; the reference server reaches servers on the buoy it uses itself.
 
-Which way it's reached is the server's own choice. Taken through a buoy, it ties its
-network key to nothing: it gives its buoy address where an address goes, no name, and
-doesn't show the network key or `open` in what it publishes at its own address. It needs no
-address of its own that others can reach, and no port open. The reference server takes part
-through the buoy unless its admin chooses otherwise.
+Which way it's reached is the server's own choice. A server reached through a buoy ties
+its network key to nothing. It gives its buoy address where an address goes, leaves out
+its name, and doesn't show the network key or `open` in what it publishes at its own
+address. It needs no open port, and no address that others can reach. The reference server
+takes part through the buoy unless its admin chooses otherwise.
 
 ## Meeting
 
@@ -92,16 +92,17 @@ server reached through a buoy.
 
 A request is answered once. The answering server keeps the SHA-256 of each answered
 request's signature for 20 minutes, and answers the same signature again with `401`. That
-keeps nothing of the asker: a signature is new with each request. Every other request of the
-open network is answered once in the same way.
+still keeps nothing about the asker, since a signature is new with each request. Every
+other request of the open network is answered once in the same way.
 
-**The answering server keeps nothing of the asker.** Not its address, not its name. A
+**The answering server keeps nothing about the asker**, neither its address nor its name. A
 server learns of others only from the ones it chose to ask, and from its buoy's
 introductions ([Getting in](#getting-in)).
 
 ## Taking a server up
 
-A server told of becomes a neighbour only after the asking server has:
+When the asking server is told of another server, it takes it as a neighbour only after it
+has:
 
 1. checked the address is `https`, with a host and no query, or a buoy address naming
    the key id it was told;
@@ -113,7 +114,7 @@ A server told of becomes a neighbour only after the asking server has:
 A server reached through a buoy has no name to show; the reference server shows the first
 twelve characters of its key id.
 
-It then asks it in later rounds like any other neighbour.
+The asking server then meets it in later rounds, like any other neighbour.
 
 ## Addresses from strangers
 
@@ -127,7 +128,7 @@ asked through the buoy it names, never looked up. Any other a server must fetch 
 - without following redirects;
 - with short time limits and a cap on the size of the answer.
 
-Otherwise any server of the network could point another at its own home network.
+Otherwise any server of the network could point another at that server's own home network.
 
 ## Neighbours
 
@@ -156,9 +157,10 @@ the same rules as any other: found at its address, with its key, saying it takes
 ## Blocking
 
 A server's admin may block another server by its key (by its address too, before it's met:
-the key found there is what's blocked; a buoy address names it). A blocked server is treated as one stopped for its
-answers ([page 9](09-earned-trust.md)): it's no neighbour, it's asked nothing, what it shared
-is removed, and its requests are answered `403`, `meet` included. Unlike a stop, a block
+the key found there is what's blocked; a buoy address names it). A blocked server is treated
+like one stopped for its answers ([page 9](09-earned-trust.md)): it isn't a neighbour or
+asked anything, what it shared is removed, and its requests are answered `403`, `meet`
+included. Unlike a stop, a block
 can be undone. A block is the admin's own: it isn't passed on.
 
 ## The day's budget
@@ -190,7 +192,7 @@ it has itself seen of it ([page 9](09-earned-trust.md)):
 | `doubted` | An answer of its didn't match the source there in the last 14 days |
 
 A server stopped there is answered `403` and told nothing more. The word is the answering
-server's own view; there is no rank for all. Counts aren't told: a server that knew how
+server's own view, and there's no shared ranking. Counts aren't told: a server that knew how
 many of its answers were found wrong could stay just short of being stopped. The asking
 server may keep the word, to show its admin where it stands.
 
@@ -198,9 +200,9 @@ After a meeting the asking server may ask for signed records: the answering serv
 (its figures, its library's shape, the gigs its people share) and those it passes on
 ([page 6.5](06-metadata/5-records.md)).
 
-Leaving is turning it off: `open` goes from `supports`, `meet` answers `404`, and the
-server asks nothing of the others. They let it go after three rounds unanswered. Whether
-it keeps what it learnt of them is its own business. One that means to come back may keep
-the list. When it comes back, it tries each server afresh, and checks one it had let go as
-it would a server newly told of. The reference server keeps the list until its admin
-chooses to forget it.
+A server leaves by turning it off: `open` goes from `supports`, `meet` answers `404`, and
+the server asks nothing of the others. They let it go after three rounds unanswered.
+Whether it keeps what it learnt about them is up to its admin. One that means to come back
+may keep the list. When it comes back, it tries each server afresh, and checks one it had
+let go as it would a server newly told of. The reference server keeps the list until its
+admin chooses to forget it.

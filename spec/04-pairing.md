@@ -2,8 +2,8 @@
 
 *In use.*
 
-Two servers know each other because their admins paired them. Pairing shares nothing by
-itself; everything else is switched on separately.
+Two servers know each other because their admins paired them. Pairing alone shares
+nothing. Everything else is switched on separately.
 
 ## The invite link
 
@@ -17,8 +17,8 @@ An admin makes a link on their server and sends it however they like:
   inviting server keeps only its SHA-256.
 - `key id`: the inviting server's key id.
 
-The link travels outside the network, and it names the inviter's key. So the first contact
-can't be answered by someone in the middle.
+The link travels outside the network and names the inviter's key, so someone in the middle
+can't answer the first contact.
 
 ## Using a link
 
@@ -49,7 +49,7 @@ Both servers now hold each other's key. A malformed request is answered `400`.
 
 ## Saying hello
 
-`GET /federation/hello`, signed. Answers whether the pairing still stands:
+`GET /federation/hello`, signed. The answer says whether the pairing still stands:
 
 ```json
 {"name": "Anna's music", "you": "Ben's music", "person": "ben", "may": ["library"]}
@@ -60,9 +60,10 @@ person may do here.
 
 ## What's on offer
 
-`GET /federation/offer`, signed. How much of each kind of metadata
-([page 6](06-metadata.md)) the server shares with the asking one, so its admin can decide what
-to request before requesting any of it. Asked after a hello, and now and then after that:
+`GET /federation/offer`, signed. The answer says how much of each kind of metadata
+([page 6](06-metadata.md)) the server shares with the asking one. The asking server's admin
+can then decide what to request before requesting any of it. A server asks after a hello,
+and now and then after that:
 
 ```json
 {"analysis": 97462, "said": 21380, "texts": 8204, "dials": 2, "gigs": 100, "figures": 2, "pictures": 1000,
@@ -82,12 +83,13 @@ to request before requesting any of it. Asked after a hello, and now and then af
 | `people` | Its people's accounts: only when it lets the asking server see who they are ([page 5](05-shared-libraries.md)) |
 
 A count is a whole number from 0 to 10⁹. `null` means the server doesn't share that kind
-to the asking one. A kind the asking server doesn't know is left out; one that's missing
-is unknown, not none. Anything but an object of these is refused.
+to the asking one. The asking server ignores a kind it doesn't know, and takes a missing
+one as unknown, not as zero. Anything but an object of these is refused.
 
 ## Ending a pairing
 
-Ending is deleting the other server's key. From that moment nothing it signs is believed.
+To end a pairing, a server deletes the other server's key. From then on, it believes
+nothing that key signs.
 
 The server ending it tells the other with a signed `DELETE /federation/pairing` (answered
 `204`), which ends it there too. If the other can't be reached, it finds out at its next

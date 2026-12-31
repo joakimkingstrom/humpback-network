@@ -100,10 +100,10 @@ write(
   ['Examples', 'Conventions', 'Licence'].map((title) => `## ${title}\n\n${links(section(title), '')}`).join('\n\n'),
 )
 
-// How the network works: written in src/extra/, with its picture (src/components/).
+// How the network works: written in src/extra/, with its pictures (src/components/diagrams/).
 write(
   'how-it-works.mdx',
-  { title: 'How the network works', description: quoted('Paired servers, humpback.network, how an answer earns trust, and buoys, in one picture.') },
+  { title: 'How the network works', description: quoted('Paired servers, humpback.network, how an answer earns trust, and buoys, with a picture of each.') },
   fs.readFileSync(path.resolve(here, '../src/extra/how-it-works.mdx'), 'utf8'),
 )
 

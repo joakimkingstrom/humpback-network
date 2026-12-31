@@ -8,8 +8,8 @@ Upcoming gigs that people chose to share, passed between servers.
 A gig here is whatever a person chose to share: one they typed in, one from a calendar, or
 one a gig service found for them. The protocol doesn't say where a gig came from and puts
 no rule on it. Listings from a gig service come under that service's terms, which often
-don't allow passing them on. Whether to share those is for the person sharing and the
-server's admin to answer for. Software should tell them so where they choose.
+don't allow passing them on. The person sharing and the server's admin are
+responsible for whether to share those, and software should tell them so where they choose.
 
 ## A server's record
 
@@ -54,13 +54,13 @@ A server gathers the gigs its people share into one record and signs it:
 | `url` | | An `http` or `https` link about it |
 
 - At most 200 gigs: the soonest. Gigs that are over are left out.
-- **Nothing of who shared it**: no person's name, and nothing of where anybody is.
+- **Nothing about who shared it**: no person's name, and nothing about where anybody is.
 - The record is JSON with sorted keys and no spaces. The signature is Ed25519, by the
   server's key, over `humpback-gigs:` followed by the record's bytes.
 
 It is shared with servers that meet this one and passed on by them as it was signed
-([page 6.5](5-records.md)), as kind `gigs`: so a gig reaches the network in a few rounds,
-not one meeting at a time.
+([page 6.5](5-records.md)), as kind `gigs`. That way a gig reaches the network in a few
+rounds, not one meeting at a time.
 
 - A server signs its record again only when what's shared has changed, or once a day.
 - A server that stops sharing signs a record with **no gigs**, which takes the place of
@@ -68,7 +68,7 @@ not one meeting at a time.
 
 A reader must refuse a record that isn't signed by the server named in `from`, that doesn't
 read as above, or whose time has no time zone or is more than five minutes ahead. It
-keeps the newest record a server.
+keeps the newest record from each server.
 
 ## What a gig is worth
 
@@ -77,7 +77,7 @@ ever the word of the server that signed it.
 
 - Gigs are shown only from servers with [standing](../09-earned-trust.md), from records no
   older than a week, and marked as shared by another server.
-- The same gig told of by several servers (the same day, first act, and venue) is shown
+- The same gig shared by several servers (the same day, first act, and venue) is shown
   once.
 - A gig from another server is never put in a server's **own** record: that holds only
   what its own people shared. The other server's record is passed on whole, under that
@@ -85,9 +85,9 @@ ever the word of the server that signed it.
 
 ## Who sees what
 
-Which gigs are near a person, and by artists they listen to, is worked out on that
-person's own server from the records it holds. Nothing is asked of anybody, so no server
-learns where anyone is or what they listen to.
+A person's own server works out which gigs are near them and by artists they listen to,
+from the records it holds. Nothing is asked of anybody, so no server learns where anyone
+is or what they listen to.
 
 ## Between paired servers
 
@@ -115,14 +115,15 @@ The answer is the server's own record, exactly as [above](#a-servers-record), si
 - **Requesting**: every hour at most, read as above, signed with the paired server's own key,
   and kept when it's newer than the one held.
 - **Shown** as gigs from servers with standing are: from records no older than a week,
-  marked as shared by another server, once where several tell of the same gig.
+  marked as shared by another server, and once where several share the same gig.
 - **Let go** when the admin turns off requesting, or the pairing ends.
 - Never passed on from there.
 
 ## Each person's choice
 
-In the reference server each person chooses what they share: source by source (gigs they add
-themselves, gigs from their calendar links, gigs a service found) and gig by gig, the
-gig's own choice winning. Nothing is shared until they say so. The server's admin has a switch over all of it, and
-each person can choose not to be shown other servers' gigs. Other software needn't offer
-the same choices, but must not share a person's gigs without their say.
+In the reference server each person chooses what they share: source by source (gigs they
+add themselves, gigs from their calendar links, gigs a service found) and gig by gig, the
+gig's own choice winning. Nothing is shared until they say so. The server's admin has a
+switch over all of it, and each person can choose not to be shown other servers' gigs.
+Other software needn't offer the same choices, but must not share a person's gigs without
+their say.
