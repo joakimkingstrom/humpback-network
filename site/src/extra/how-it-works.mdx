@@ -16,7 +16,7 @@ A server that [joins](/spec/07-humpback-network/) keeps about eight neighbours. 
 
 A server only shares what it looked up at the source itself, in a pack it signs. Whoever holds the pack can tell who vouched for it, however many servers it passed through.
 
-- **Checked:** about one answer in 100 is asked of the source again. A server's first answer always is.
+- **Checked:** some answers are asked of the source again. Between paired servers it's about one in 100, and always a server's first. On humpback.network it's a few of each server's answers a day.
 - **Standing:** a server [earns it](/spec/09-earned-trust/) with 50 answers that matched the source, over at least 21 days. Each server judges this for itself.
 - **Agreed:** an answer from servers nobody introduced is used once three with standing, on unrelated networks, give it alike.
 - **Stopped:** a run of mismatches stops a server, and what it shared is removed.
