@@ -26,7 +26,7 @@ def key_id(text: str) -> str:
 
 
 def base(request: dict) -> bytes:
-    """The signature base of a request (spec/03-signed-requests.md)."""
+    """The signature base of a request (spec/02-signed-requests.md)."""
     headers = request["headers"]
     params = headers["signature-input"].removeprefix("hb=")
     covered = params[1 : params.index(")")].replace('"', "").split(" ")
@@ -82,7 +82,7 @@ key(vouch["signer_key"]).verify(
 )
 assert pack["hash"] in json.loads(vouch["vouch"])["held"]
 
-# A pack of analysis, made and signed by b for a paired server (spec/15-analysis.md).
+# A pack of analysis, made and signed by b for a paired server (spec/06-metadata/1-analysis.md).
 analysis = v["analysis_pack"]
 key(analysis["maker_key"]).verify(
     base64.b64decode(analysis["signature"]), b"humpback-analysis:" + analysis["pack"].encode()
